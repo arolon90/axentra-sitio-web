@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXENTRA AI · Implementación de Odoo en Paraguay</title>
-<meta name="description" content="AXENTRA AI implementa Odoo en empresas paraguayas de todos los rubros: diagnóstico, normativa DNIT, facturación electrónica SIFEN, nómina con IPS, inteligencia de negocios y soporte.">
+<title>AXENTRA AI · Odoo, IA y capacitación para empresas en Paraguay</title>
+<meta name="description" content="AXENTRA AI: Odoo, consultoría en procesos, datos e IA, y capacitación en IA para empresas paraguayas. Normativa DNIT, SIFEN, IPS y soporte.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AXENTRA AI">
 <meta property="og:locale" content="es_PY">
-<meta property="og:title" content="AXENTRA AI · Implementación de Odoo en Paraguay">
-<meta property="og:description" content="AXENTRA AI implementa Odoo en empresas paraguayas de todos los rubros: diagnóstico, normativa DNIT, facturación electrónica SIFEN, nómina con IPS, inteligencia de negocios y soporte.">
+<meta property="og:title" content="AXENTRA AI · Odoo, IA y capacitación para empresas en Paraguay">
+<meta property="og:description" content="AXENTRA AI: Odoo, consultoría en procesos, datos e IA, y capacitación en IA para empresas paraguayas. Normativa DNIT, SIFEN, IPS y soporte.">
 <meta property="og:url" content="https://www.axentra-ai.com.py/">
 <meta property="og:image" content="https://www.axentra-ai.com.py/assets/arandu/arandu-ai-poster.jpg">
 <link rel="icon" href="assets/axentra-x.png">
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/14-equipo-arandu-video.css">
 <link rel="stylesheet" href="css/15-pasos-contacto-pie-base.css">
 <link rel="stylesheet" href="css/16-marco-paginas.css">
+<link rel="stylesheet" href="css/17-capacitaciones.css">
 <script>/* enlaces viejos de la página única (ej. /#contacto) llevan a su página nueva */
 (function () { var m = { odoo: 'odoo.html', 'en-accion': 'odoo.html#en-accion', asistente: 'arandu-ai.html', caminos: 'consultoria.html', 'como-trabajamos': 'consultoria.html',
   automatizacion: 'automatizacion.html', servicios: 'implementacion.html', normativa: 'implementacion.html#normativa', equipo: 'equipo.html',
@@ -40,12 +41,12 @@
 <section class="portada" id="inicio">
   <div class="contenedor">
     <div>
-      <span class="etiqueta" style="color: var(--celeste)">Odoo ERP en Paraguay · Implementación y soporte</span>
+      <span class="etiqueta" style="color: var(--celeste)">Odoo · Consultoría · IA · Capacitación en Paraguay</span>
       <h1>Gestioná toda tu empresa <span>desde un solo sistema</span></h1>
-      <p>Odoo, implementado por AXENTRA AI: contabilidad con la normativa DNIT, facturación electrónica SIFEN, firma digital, nómina con IPS, ventas e inventario. Sencillo, integrado y hecho para Paraguay.</p>
+      <p>Odoo, implementado por AXENTRA AI: contabilidad con la normativa DNIT, facturación electrónica SIFEN, firma digital, nómina con IPS, ventas e inventario. Sencillo, integrado y hecho para Paraguay. Y si tu equipo quiere empezar por la IA, te capacitamos con Claude, Copilot y Gemini sobre tu trabajo real.</p>
       <div class="acciones">
         <a href="contacto.html?motivo=diagnostico" class="boton primario">Pedir un diagnóstico</a>
-        <a href="odoo.html" class="boton secundario">Conocé Odoo</a>
+        <a href="capacitaciones.html" class="boton secundario">Ver capacitaciones</a>
       </div>
       <div class="nota-mano">
         <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M70 6 C 40 4, 18 18, 12 46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M4 36 L12 48 L22 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -89,6 +90,20 @@
   </div>
 </section>
 
+<section class="seccion proximas-inicio" id="proximas-capacitaciones">
+  <div class="contenedor">
+    <div class="prox-cabeza">
+      <div>
+        <span class="etiqueta">Próximas capacitaciones</span>
+        <h2>Capacitaciones en IA para <em>tu equipo</em></h2>
+        <p class="intro">Claude, Copilot y Gemini aplicados a la contabilidad, la administración y la gestión. En grupo abierto o en tu empresa: presencial, virtual o híbrido.</p>
+      </div>
+      <a class="boton primario" href="capacitaciones.html">Ver todas las capacitaciones</a>
+    </div>
+    <div class="prox-lista" id="proximas-lista"></div>
+  </div>
+</section>
+
 <section class="seccion" id="clientes">
   <div class="contenedor">
     <span class="etiqueta" id="clientes-etiqueta">Clientes</span>
@@ -124,10 +139,12 @@
 <script src="datos/clientes.js"></script>
 <script src="datos/equipo.js"></script>
 <script src="datos/preguntas.js"></script>
+<script src="datos/capacitaciones.js"></script>
 <script src="js/base.js"></script>
 <script src="js/marco.js"></script>
 <script src="js/secciones/portada.js"></script>
 <script src="js/secciones/inicio.js"></script>
+<script src="js/secciones/capacitaciones.js"></script>
 <script src="js/secciones/clientes.js"></script>
 <script src="js/whatsapp-flotante.js"></script>
 <script src="js/pestanas.js"></script>

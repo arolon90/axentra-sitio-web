@@ -11,8 +11,9 @@ Object.assign(window.SITIO, {
     motivos: [
       { clave: "diagnostico", texto: "Un diagnóstico de mi empresa" },
       { clave: "implementacion", texto: "Implementar Odoo" },
-      { clave: "consultoria", texto: "Consultoría y procesos" },
+      { clave: "consultoria", texto: "Consultoría en procesos, datos e IA" },
       { clave: "automatizacion", texto: "IA y automatizaciones" },
+      { clave: "capacitacion", texto: "Capacitación para mi equipo" },
       { clave: "dnit", texto: "Normativa DNIT y SIFEN" },
       { clave: "arandu", texto: "Arandu AI" },
       { clave: "otro", texto: "Otra consulta" }

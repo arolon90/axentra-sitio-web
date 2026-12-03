@@ -3,6 +3,20 @@
 window.SITIO = window.SITIO || {};
 Object.assign(window.SITIO, {
 
+  /* Los tres frentes de la consultoría (arriba de todo en consultoria.html).
+     enlace (opcional) = adónde lleva el texto del final · color = color del borde y del ícono */
+  consultoriaFrentes: [
+    { icono: "i:flujo", color: "#0056ff", titulo: "Procesos",
+      texto: "Relevamiento por área, procesos escritos y firmados, y quién hace qué. Es la base de todo lo demás.",
+      enlace: { texto: "Ver cómo trabajamos ↓", url: "#como-trabajamos" } },
+    { icono: "i:bi", color: "#16a34a", titulo: "Datos para decidir",
+      texto: "Ordenamos tus planillas y armamos los tableros e indicadores que necesitás para gestionar.",
+      enlace: { texto: "Indicadores que llegan solos →", url: "automatizacion.html" } },
+    { icono: "i:ia", color: "#00c4e0", titulo: "Hoja de ruta de IA",
+      texto: "Revisamos tus áreas y te decimos qué tareas conviene automatizar o pasar por IA, con qué herramienta y con qué reglas de uso para cuidar los datos.",
+      enlace: { texto: "Y si tu equipo tiene que aprender a usarla: Capacitaciones en IA →", url: "capacitaciones.html" } }
+  ],
+
   /* Consultoría y análisis de procesos: los pasos del método y lo que se entrega por escrito */
   metodo: {
     /* "Antes y después": lo que solemos encontrar y lo que dejamos */

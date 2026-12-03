@@ -13,9 +13,11 @@
 
   /* ---------- encabezado ---------- */
   var m = d.menu || { opciones: [] };
+  /* una página que también está suelta en el menú (ej. Capacitaciones) se marca ahí, no en el desplegable */
+  var sueltas = m.opciones.filter(function (o) { return o.pagina; }).map(function (o) { return o.pagina; });
   var opciones = m.opciones.map(function (o, n) {
     if (!o.sub) { return enlace(o); }
-    var dentro = o.sub.indexOf(actual) >= 0;
+    var dentro = o.sub.indexOf(actual) >= 0 && sueltas.indexOf(actual) < 0;
     return '<div class="desplegable' + (dentro ? ' activo' : '') + '">' +
       '<button type="button" class="desp-boton" aria-expanded="false" aria-controls="desp-' + n + '">' + esc(o.texto) + flecha + '</button>' +
       '<div class="desp-lista" id="desp-' + n + '">' + o.sub.map(function (id) { return enlace({ pagina: id }); }).join('') + '</div></div>';

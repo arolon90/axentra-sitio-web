@@ -14,7 +14,7 @@
 .menu > a:hover, .desp-boton:hover { color: var(--azul); }
 .menu > a.activo, .desplegable.activo > .desp-boton { color: var(--azul); font-weight: 600; }
 .menu .boton { padding: 10px 20px; font-size: .92rem; color: #fff; }
-.menu .boton.activo { box-shadow: 0 0 0 3px rgba(0, 86, 255, .25); }
+.menu .boton.activo, .menu > a.boton.activo { color: #fff; box-shadow: 0 0 0 3px rgba(0, 86, 255, .25); }   /* en Contacto, el botón no se pinta de azul sobre azul */
 
 /* Desplegable "Servicios" */
 .desplegable { position: relative; }
@@ -28,7 +28,7 @@
 .desp-lista a.activo { color: var(--azul); font-weight: 600; background: rgba(0, 86, 255, .06); }
 .desplegable.abierto .desp-lista { display: block; }
 .desplegable.abierto .desp-boton svg { transform: rotate(180deg); }
-@media (hover: hover) and (min-width: 1041px) {
+@media (hover: hover) and (min-width: 1101px) {
   .desplegable:hover .desp-lista { display: block; }
   .desplegable:hover .desp-boton svg { transform: rotate(180deg); }
 }
@@ -36,7 +36,7 @@
 
 /* Menú de celular (☰) */
 .menu-boton { display: none; }
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   .menu-boton { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; }
   .menu-boton span { width: 24px; height: 2px; border-radius: 2px; background: var(--marino); transition: transform .25s ease, opacity .2s ease; }
   .menu-abierto .menu-boton span:nth-child(1) { transform: translateY(7px) rotate(45deg); }

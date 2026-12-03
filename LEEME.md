@@ -8,12 +8,13 @@ no hace falta tocar el diseño (`css/`) ni la programación (`js/`).
 
 | Página                   | Archivo               | Qué tiene                                              |
 |--------------------------|-----------------------|--------------------------------------------------------|
-| Inicio                   | `index.html`          | Portada, partners, "¿Qué hacemos?", clientes y testimonios |
+| Inicio                   | `index.html`          | Portada, partners, "¿Qué hacemos?", próximas capacitaciones, clientes y testimonios |
 | ¿Qué es Odoo?            | `odoo.html`           | Qué es Odoo, sus áreas y "Así se ve en Odoo"           |
 | Arandu AI                | `arandu-ai.html`      | Presentación con video, capacidades y app de ejemplo   |
-| Consultoría y procesos   | `consultoria.html`    | Antes y después, método y entregables                  |
+| Consultoría en procesos, datos e IA | `consultoria.html` | Los tres frentes (procesos, datos, IA), antes y después, método y entregables |
 | Implementaciones y soporte | `implementacion.html` | Servicios y, como último apartado, normativa DNIT y SIFEN |
 | IA y automatización      | `automatizacion.html` | Casos por industria                                    |
+| Capacitaciones en IA     | `capacitaciones.html` | Cursos, próximas fechas, tip del mes, uso responsable y preguntas |
 | Nuestro equipo           | `equipo.html`         | Equipo y Arandu AI                                     |
 | Preguntas frecuentes     | `preguntas.html`      | Preguntas frecuentes y consulta por WhatsApp           |
 | Contacto                 | `contacto.html`       | Formulario, WhatsApp y correo                          |
@@ -42,7 +43,7 @@ assets/                 imágenes, logos, fotos, tipografías e íconos
 | WhatsApp, correo, ciudad, motivos del formulario y carruseles | `datos/general.js` |
 | Módulos y aplicaciones de la portada                  | `datos/portada.js`         |
 | Áreas de Odoo, recorrido de una venta, pantallas      | `datos/odoo.js`            |
-| Consultoría: método, entregables y ejemplos           | `datos/consultoria.js`     |
+| Consultoría: los tres frentes, método, entregables y ejemplos | `datos/consultoria.js` |
 | Arandu AI (textos, pantallas de ejemplo, video)       | `datos/asistente.js`       |
 | Casos de IA y automatizaciones por industria          | `datos/automatizacion.js`  |
 | Servicios                                             | `datos/servicios.js`       |
@@ -50,6 +51,7 @@ assets/                 imágenes, logos, fotos, tipografías e íconos
 | Clientes, partners y testimonios                      | `datos/clientes.js`        |
 | Equipo (personas, fotos, CV)                          | `datos/equipo.js`          |
 | Preguntas frecuentes                                  | `datos/preguntas.js`       |
+| Capacitaciones: próximas fechas, cursos, tip del mes, comentarios y sus preguntas | `datos/capacitaciones.js` |
 
 ## Reglas generales
 
@@ -65,17 +67,36 @@ assets/                 imágenes, logos, fotos, tipografías e íconos
 - **Video de Arandu AI**: va en `assets/arandu/` y su ruta en `video` (MP4), `videoWebm` (versión liviana, opcional) y
   `videoPoster` (imagen mientras carga), en `datos/asistente.js`. Se muestra en la página de Arandu AI.
 
+## Capacitaciones: lo que se actualiza seguido (`datos/capacitaciones.js`)
+
+- **Próximas capacitaciones** (`proximas`): se ven en el inicio y en la página de capacitaciones. Cada tarjeta lleva
+  el código del curso, la fecha de inicio (`"2027-02-10"`), el horario y la modalidad. Sin fecha dice
+  **"Próxima edición: consultá fechas"**. Una fecha vencida no se muestra nunca: la tarjeta vuelve sola a
+  "consultá fechas", pero igual hay que cambiarla o sacarla ese mismo día.
+- **Tip del mes** (`tip`): título, texto corto y una instrucción para copiar. Se cambia una vez por mes.
+- **Lo que aprendieron** (`aprendieron`): comentarios de participantes. La sección no aparece hasta que haya uno
+  con `visible: true`, y eso **solo con permiso por escrito** de la empresa y de la persona.
+- **Cursos** (`cursos`): sin precios. El botón "Quiero este curso" lleva al formulario con el curso ya elegido.
+  Con los cursos y las preguntas se arman solos los datos para buscadores (Course y FAQPage).
+- **No** usar logos de Claude, Copilot ni Gemini (solo el nombre) ni decir que somos certificados por Anthropic,
+  Microsoft o Google sin el certificado en mano.
+
 ## Botones y formulario de contacto
 
 Los botones que invitan a consultar llevan a `contacto.html?motivo=<clave>` (por ejemplo `?motivo=dnit`): el
 formulario llega con ese motivo ya elegido y el mensaje de WhatsApp lo incluye. Las claves y sus textos están en
 `motivos` (`datos/general.js`).
 
+Con `?motivo=capacitacion` aparecen además unos datos opcionales (curso, cantidad de personas, área, herramienta y
+modalidad) que también viajan en el mensaje de WhatsApp. `&curso=CAP-01` deja el curso elegido y `&temario=1`
+completa el mensaje pidiendo el temario en PDF (el PDF se manda a mano por WhatsApp).
+
 ## Página nueva
 
 1. Copiar una página parecida (por ejemplo `equipo.html`), cambiar `<title>`, la descripción, `data-pagina` y
    las secciones de adentro de `<main>`.
 2. Sumarla en `paginas` de `datos/menu.js` (con el mismo id que `data-pagina`) y, si va en el menú, en `menu.opciones`.
+3. Sumarla en `sitemap.xml` y avisar en Google Search Console.
 
 ## Antes de publicar
 

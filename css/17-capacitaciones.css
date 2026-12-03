@@ -1,0 +1,204 @@
+/* ================= Capacitaciones en IA (página propia, banda del inicio, tarjeta destacada),
+   consultoría en procesos, datos e IA, y campos de capacitación del formulario de contacto ================= */
+
+/* ---------- Portada de capacitaciones: texto + ejemplo de una práctica de clase ---------- */
+.portada-cap .contenedor { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.portada-cap p b { color: #fff; font-weight: 600; }
+.cap-vinetas { grid-template-columns: repeat(2, auto); }
+.clase-demo { justify-self: end; width: min(470px, 100%); padding: 22px; border-radius: 20px; background: #fff; color: var(--texto); font-size: .9rem;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .35); transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); }
+.clase-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--borde); }
+.clase-cab b { font: 700 .95rem var(--titulos); color: var(--marino); }
+.clase-herr { display: flex; gap: 6px; }
+.clase-herr i { font-style: normal; font-size: .72rem; font-weight: 600; color: var(--marino); padding: 2px 9px; border-radius: 999px; border: 1px solid var(--borde); background: var(--gris); }
+.portada .clase-demo p.clase-rotulo { margin: 0 0 6px; max-width: none; font: 700 .7rem var(--cuerpo); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.portada .clase-demo p.clase-rotulo.ia { color: #00758a; margin-top: 14px; }
+.portada .clase-demo p.clase-pedido { margin: 0; padding: 12px 14px; border-radius: 14px 14px 14px 4px; background: var(--gris); color: var(--texto); font-size: .9rem; line-height: 1.5; max-width: none; }
+.clase-tabla { width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.clase-tabla th { text-align: left; font-size: .7rem; font-weight: 700; color: var(--suave); padding: 6px 8px; border-bottom: 1px solid var(--borde); }
+.clase-tabla td { padding: 7px 8px; border-bottom: 1px dashed var(--borde); color: var(--texto); }
+.clase-tabla td:nth-child(2) { text-align: right; white-space: nowrap; }
+.clase-tabla th:nth-child(2) { text-align: right; }
+.clase-revisar { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #92400e; background: #fef3c7; }
+.portada .clase-demo p.clase-check { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: .85rem; font-weight: 600; color: #15803d; }
+.clase-check svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 860px) {
+  .portada-cap .contenedor { grid-template-columns: 1fr; }
+  .clase-demo { justify-self: stretch; width: 100%; transform: none; padding: 18px; }
+  .cap-vinetas { grid-template-columns: 1fr; }
+}
+
+/* ---------- ¿Por qué ahora? ---------- */
+.cap-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.cap-dato { display: flex; flex-direction: column; padding: 26px 24px; border-radius: 18px; border: 1px solid var(--borde); background: #fff; }
+.cap-dato b { font: 800 2.2rem/1.1 var(--titulos); letter-spacing: -.02em; background: linear-gradient(90deg, var(--azul), var(--celeste)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 10px; }
+.cap-dato p { margin: 0 0 14px; color: var(--texto); }
+.cap-dato small { margin-top: auto; color: var(--suave); font-size: .78rem; line-height: 1.45; }
+@media (max-width: 860px) { .cap-datos { grid-template-columns: 1fr; } }
+
+/* ---------- Para quién es ---------- */
+.cap-perfiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.cap-perfil { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--azul);
+  color: var(--texto); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.cap-perfil:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0, 31, 64, .14); }
+.cap-perfil .qh-icono { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: var(--azul); background: rgba(0, 86, 255, .1); }
+.cap-perfil .qh-icono svg { width: 26px; height: 26px; }
+.cap-perfil h3 { margin: 4px 0 0; }
+.cap-perfil p { margin: 0; flex: 1; color: var(--suave); font-size: .95rem; line-height: 1.5; }
+.cap-perfil .ver-mas { margin-top: 6px; }
+@media (max-width: 860px) { .cap-perfiles { grid-template-columns: 1fr; } }
+
+/* ---------- Herramientas (solo el nombre: sin logos de las marcas) ---------- */
+.cap-herramientas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.cap-herramienta { padding: 24px; border-radius: 18px; border: 1px solid var(--borde); background: linear-gradient(180deg, #fff, #f7fbff); }
+.cap-herramienta h3 { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; font-size: 1.3rem; }
+.cap-herramienta h3 small { font: 600 .72rem var(--cuerpo); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.cap-herramienta p { margin: 0; color: var(--suave); font-size: .95rem; }
+@media (max-width: 860px) { .cap-herramientas { grid-template-columns: 1fr; } }
+
+/* ---------- Catálogo de cursos ---------- */
+#cursos-catalogo .pestanas { margin-top: 30px; }
+.cursos-grupo-texto { margin: 22px 0 0; color: var(--suave); }
+.cursos-grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.curso { display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 18px; background: #fff; border: 1px solid var(--borde); scroll-margin-top: 90px; }
+.curso:target { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(0, 86, 255, .15); }
+.curso-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.curso-codigo { font: 700 .75rem var(--titulos); letter-spacing: .06em; color: var(--azul); background: rgba(0, 86, 255, .08); padding: 3px 9px; border-radius: 999px; }
+.curso-horas { font-size: .82rem; font-weight: 600; color: var(--suave); }
+.curso h3 { margin: 8px 0 0; font-size: 1.2rem; }
+.curso-sub { margin: 0; color: var(--suave); font-size: .92rem; }
+.curso-datos { margin: 10px 0 4px; display: grid; gap: 8px; font-size: .9rem; }
+.curso-datos div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
+.curso-datos dt { font-weight: 700; color: var(--marino); }
+.curso-datos dd { margin: 0; color: var(--texto); }
+.curso-temas { margin: 6px 0 0; padding-top: 12px; border-top: 1px dashed var(--borde); color: var(--suave); font-size: .92rem; }
+.curso-temario { margin-top: 6px; border-top: 1px dashed var(--borde); padding-top: 10px; }
+.curso-temario summary { cursor: pointer; font-weight: 600; color: var(--azul); font-size: .92rem; padding: 4px 0; }
+.curso-temario summary:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+.curso-temario ol { margin: 10px 0 0; padding-left: 20px; font-size: .9rem; color: var(--texto); display: grid; gap: 6px; }
+.curso-llevan { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--gris); font-size: .88rem; }
+.curso-llevan b { color: var(--marino); }
+.curso-temas, .curso-temario { margin-bottom: 14px; }
+.curso-boton { margin-top: auto; align-self: flex-start; }
+.cap-temario { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 30px 0 0; }
+.cap-temario span { color: var(--suave); font-size: .92rem; }
+@media (max-width: 960px) { .cursos-grilla { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .cursos-grilla { grid-template-columns: 1fr; } }
+
+/* ---------- Próximas capacitaciones (inicio y página) ---------- */
+.prox-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.prox-tarjeta { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; padding: 22px; border-radius: 18px; background: #fff; border: 1px solid var(--borde); }
+.prox-fecha { grid-row: 1 / span 2; width: 64px; height: 70px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--marino), #0b3a78); color: #fff; }
+.prox-fecha b { font: 800 1.7rem/1 var(--titulos); }
+.prox-fecha span { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--celeste); }
+.prox-fecha.sin-fecha { background: rgba(0, 196, 224, .12); color: #0089a0; }
+.prox-fecha.sin-fecha svg { width: 30px; height: 30px; }
+.prox-cuando { margin: 0 0 2px; font-weight: 700; color: var(--marino); font-size: .95rem; }
+.a-coordinar .prox-cuando { color: #0089a0; }
+.prox-cuerpo { grid-column: 2; display: flex; flex-direction: column; align-items: flex-start; }
+.prox-codigo { font-size: .76rem; font-weight: 600; color: var(--suave); }
+.prox-tarjeta h3 { margin: 2px 0 6px; font-size: 1.1rem; }
+.prox-datos { list-style: none; margin: 0 0 14px; padding: 0; color: var(--suave); font-size: .9rem; }
+.prox-cuerpo .boton { margin-top: auto; padding: 10px 18px; font-size: .92rem; }
+.prox-pie { margin: 26px 0 0; }
+@media (max-width: 960px) { .prox-lista { grid-template-columns: 1fr; max-width: 560px; } }
+
+/* ---------- Cómo trabajamos: 5 pasos ---------- */
+.cap-pasos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cap-pasos .paso { background: #fff; }
+@media (max-width: 1040px) { .cap-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .cap-pasos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .cap-pasos { grid-template-columns: 1fr; } }
+
+/* ---------- Modalidades ---------- */
+.cap-modalidades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.cap-modalidad { padding: 22px; border-radius: 16px; border: 1px solid var(--borde); border-left: 4px solid var(--celeste); background: #fff; }
+.cap-modalidad h3 { margin-bottom: 8px; font-size: 1.08rem; }
+.cap-modalidad p { margin: 0; color: var(--suave); font-size: .93rem; }
+@media (max-width: 960px) { .cap-modalidades { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .cap-modalidades { grid-template-columns: 1fr; } }
+
+/* ---------- Por qué con nosotros ---------- */
+#por-que-nosotros h2 { max-width: 900px; }
+.cap-razones { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 14px; max-width: 900px; }
+.cap-razones li { position: relative; padding: 18px 20px 18px 54px; border-radius: 16px; background: #fff; border: 1px solid var(--borde); }
+.cap-razones li::before { content: ""; position: absolute; left: 20px; top: 22px; width: 20px; height: 20px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--celeste)) center / 100% no-repeat; -webkit-mask: radial-gradient(circle, #000 66%, transparent 67%); }
+.cap-razones a { display: inline-block; margin-left: 4px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cap-razones a:hover { text-decoration: underline; }
+
+/* ---------- Uso responsable (banda oscura) ---------- */
+.cap-responsable { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.cap-responsable .aviso { margin-top: 18px; }
+@media (max-width: 860px) { .cap-responsable { grid-template-columns: 1fr; gap: 10px; } }
+
+/* ---------- Tip del mes ---------- */
+.tip-mes { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+.tip-texto p { color: var(--suave); font-size: 1.05rem; margin: 0; }
+.tip-instruccion { margin: 0; padding: 24px; border-radius: 20px; background: var(--gris); border: 1px solid var(--borde); }
+.tip-instruccion figcaption { font: 700 .72rem var(--cuerpo); letter-spacing: .08em; text-transform: uppercase; color: #0089a0; margin-bottom: 10px; }
+.tip-instruccion blockquote { margin: 0; padding: 16px 18px; border-radius: 14px; background: #fff; border-left: 3px solid var(--celeste); font-size: .98rem; line-height: 1.6; color: var(--texto); }
+.tip-copiar { margin-top: 14px; cursor: pointer; background: #fff; font: inherit; font-weight: 600; }
+.tip-aviso { display: block; margin-top: 8px; min-height: 1.4em; font-size: .88rem; color: #15803d; }
+@media (max-width: 860px) { .tip-mes { grid-template-columns: 1fr; gap: 20px; } }
+
+/* ---------- Lo que aprendieron (oculta hasta tener permisos por escrito) ---------- */
+.apr-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 34px; }
+.apr-tarjeta { margin: 0; padding: 24px; border-radius: 18px; border: 1px solid var(--borde); background: #fff; display: flex; flex-direction: column; gap: 16px; }
+.apr-tarjeta blockquote { margin: 0; font-size: 1rem; }
+.apr-tarjeta figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; color: var(--suave); font-size: .88rem; }
+.apr-tarjeta figcaption b { display: block; color: var(--marino); }
+.apr-cara { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; background: var(--azul); color: #fff; font: 800 1.1rem var(--titulos); font-style: normal; }
+.apr-cara img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Cierre ---------- */
+.cap-cierre { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 32px; align-items: center; padding: 40px 44px; border-radius: 28px;
+  background: radial-gradient(700px 300px at 100% 0%, rgba(0, 196, 224, .25), transparent 60%), linear-gradient(135deg, var(--marino), #0b3a78); color: #fff; }
+.cap-cierre h2 { color: #fff; margin-bottom: 10px; }
+.cap-cierre h2 em { color: var(--celeste); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9C45 3 120 2 197 6' fill='none' stroke='%230056ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.cap-cierre p { margin: 0; color: #c9d6e8; font-size: 1.08rem; }
+.cap-cierre-acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.cap-cierre-temario { color: #c9d6e8; font-size: .95rem; }
+.cap-cierre-temario:hover { color: #fff; }
+@media (max-width: 860px) { .cap-cierre { grid-template-columns: 1fr; padding: 30px 24px; } }
+
+/* ---------- Inicio: tarjeta destacada en "¿Qué hacemos?" y banda de próximas capacitaciones ---------- */
+.qh-tarjeta.destacada { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 22px; align-items: center;
+  border: 0; color: #fff; background: radial-gradient(600px 240px at 100% 0%, rgba(0, 196, 224, .28), transparent 60%), linear-gradient(135deg, var(--marino), #0b3a78); }
+.qh-tarjeta.destacada .qh-icono { grid-row: 1 / span 2; width: 58px; height: 58px; color: var(--celeste); background: rgba(0, 196, 224, .14); }
+.qh-tarjeta.destacada .qh-icono svg { width: 32px; height: 32px; }
+.qh-tarjeta.destacada h3 { color: #fff; margin: 0; }
+.qh-tarjeta.destacada p { color: #c9d6e8; grid-column: 2; }
+.qh-tarjeta.destacada .ver-mas { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 12px 20px; border-radius: 10px; background: var(--azul); color: #fff; font-weight: 600; white-space: nowrap; }
+@media (max-width: 760px) {
+  .qh-tarjeta.destacada { display: flex; }
+  .qh-tarjeta.destacada .ver-mas { align-self: flex-start; margin-top: 8px; }
+}
+.proximas-inicio .prox-cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.proximas-inicio .prox-cabeza .intro { margin-bottom: 0; }
+.proximas-inicio .prox-cabeza .boton { flex: none; }
+
+/* ---------- Consultoría: tres frentes ---------- */
+.cons-frentes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.cons-frente { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--borde); border-top: 4px solid var(--c, var(--azul)); }
+.cons-frente .qh-icono { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: var(--c, var(--azul)); background: color-mix(in srgb, var(--c, #0056ff) 12%, transparent); }
+.cons-frente .qh-icono svg { width: 26px; height: 26px; }
+.cons-frente h3 { margin: 4px 0 0; }
+.cons-frente p { margin: 0; color: var(--suave); font-size: .95rem; line-height: 1.5; }
+.cons-frente .ver-mas { margin-top: auto; padding-top: 6px; color: var(--c, var(--azul)); }
+@media (max-width: 860px) { .cons-frentes { grid-template-columns: 1fr; } }
+
+/* ---------- Contacto: datos extra cuando el motivo es una capacitación ---------- */
+.cf-capacitacion { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 0; min-width: 0; padding: 16px; border-radius: 14px; border: 1px dashed rgba(0, 196, 224, .6); background: rgba(0, 196, 224, .06); }
+.cf-capacitacion[hidden] { display: none; }
+.cf-capacitacion legend { float: left; grid-column: 1 / -1; width: 100%; padding: 0; font-size: .85rem; font-weight: 700; color: #00758a; }
+.cf-capacitacion legend small { font-weight: 400; color: var(--suave); }
+.contacto .formulario .cf-capacitacion input { border: 1.5px solid var(--borde); background: #fff; }
+.contacto .formulario .cf-capacitacion select { background-color: #fff; }
+@media (max-width: 560px) { .cf-capacitacion { grid-template-columns: 1fr; } }
+
+/* ---------- Preguntas frecuentes: grupo de capacitaciones ---------- */
+.faq-grupo-titulo { margin: 44px 0 16px; font-size: 1.3rem; scroll-margin-top: 90px; }
+#preguntas-capacitacion .preguntas { margin-top: 30px; }
+.faq-grupo-titulo a { font: 600 .9rem var(--cuerpo); margin-left: 10px; text-decoration: none; }

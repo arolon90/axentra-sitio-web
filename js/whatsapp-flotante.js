@@ -2,7 +2,8 @@
 (function () {
   var b = document.getElementById('wa-flotante'), c = (window.SITIO || {}).contacto || {};
   if (!b) { return; }
-  b.href = 'https://wa.me/' + (c.whatsapp || '') + '?text=' + encodeURIComponent('Hola, quiero consultar por Odoo para mi empresa.');
+  var enCapacitaciones = document.body.getAttribute('data-pagina') === 'capacitaciones';
+  b.href = 'https://wa.me/' + (c.whatsapp || '') + '?text=' + encodeURIComponent(enCapacitaciones ? 'Hola, quiero consultar por una capacitación en IA para mi equipo.' : 'Hola, quiero consultar por Odoo para mi empresa.');
   var portada = document.querySelector('.portada'), contacto = document.getElementById('contacto');
   var revisar = function () {
     var pasada = portada ? portada.getBoundingClientRect().bottom < 0 : true;

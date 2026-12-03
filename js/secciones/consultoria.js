@@ -1,6 +1,11 @@
 /* Consultoría: antes y después, método, entregables y ejemplos */
 (function () {
   var AX = window.AX, d = AX.d, visibles = AX.visibles, icono = AX.icono, paleta = AX.paleta, colorDe = AX.colorDe, dos = AX.dos, esc = AX.esc, armarCarrusel = AX.armarCarrusel, marca = AX.marca, pestanasDe = AX.pestanasDe;
+  /* los tres frentes: procesos, datos e IA */
+  var frentes = document.getElementById('cons-frentes');
+  if (frentes) { frentes.innerHTML = visibles(d.consultoriaFrentes).map(function (x) {
+    return '<div class="cons-frente" style="--c:' + esc(x.color || '#0056ff') + '"><span class="qh-icono" aria-hidden="true">' + icono(x.icono) + '</span><h3>' + esc(x.titulo) + '</h3><p>' + esc(x.texto) + '</p>' +
+      (x.enlace ? '<a class="ver-mas" href="' + esc(x.enlace.url) + '">' + esc(x.enlace.texto) + '</a>' : '') + '</div>'; }).join(''); }
   var metodo = d.metodo || {};
   var ad = document.getElementById('antes-despues');
   if (ad && metodo.antes && metodo.despues) {

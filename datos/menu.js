@@ -9,21 +9,23 @@ Object.assign(window.SITIO, {
   paginas: [
     { id: "inicio",         url: "index.html",          nombre: "Inicio" },
     { id: "odoo",           url: "odoo.html",           nombre: "¿Qué es Odoo?" },
-    { id: "arandu",         url: "arandu-ai.html",      nombre: "Arandu AI" },
-    { id: "consultoria",    url: "consultoria.html",    nombre: "Consultoría y procesos" },
+    { id: "consultoria",    url: "consultoria.html",    nombre: "Consultoría en procesos, datos e IA" },
     { id: "implementacion", url: "implementacion.html", nombre: "Implementaciones y soporte" },
     { id: "automatizacion", url: "automatizacion.html", nombre: "IA y automatización" },
+    { id: "capacitaciones", url: "capacitaciones.html", nombre: "Capacitaciones en IA" },
+    { id: "arandu",         url: "arandu-ai.html",      nombre: "Arandu AI" },
     { id: "equipo",         url: "equipo.html",         nombre: "Nuestro equipo" },
     { id: "preguntas",      url: "preguntas.html",      nombre: "Preguntas frecuentes" },
     { id: "contacto",       url: "contacto.html",       nombre: "Contacto" }
   ],
 
-  /* Menú de arriba, en este orden. "sub" arma un desplegable. */
+  /* Menú de arriba, en este orden. "sub" arma un desplegable. "texto" cambia el nombre que se ve en el menú. */
   menu: {
     opciones: [
       { pagina: "odoo" },
+      { texto: "Servicios", sub: ["consultoria", "implementacion", "automatizacion", "capacitaciones"] },
+      { pagina: "capacitaciones", texto: "Capacitaciones" },
       { pagina: "arandu" },
-      { texto: "Servicios", sub: ["consultoria", "implementacion", "automatizacion"] },
       { pagina: "equipo" },
       { pagina: "preguntas" }
     ],
@@ -32,10 +34,10 @@ Object.assign(window.SITIO, {
 
   /* Pie de página: columnas con enlaces (pagina = id de arriba · url = enlace directo) */
   pie: {
-    texto: "Consultoría de procesos e implementación de Odoo para empresas paraguayas: relevamiento, normativa DNIT, inteligencia artificial y soporte.",
+    texto: "Implementación de Odoo, consultoría en procesos, datos e IA, y capacitación en IA para empresas paraguayas: normativa DNIT, automatizaciones y soporte.",
     columnas: [
       { titulo: "Conocé", enlaces: [{ pagina: "odoo" }, { pagina: "arandu" }, { pagina: "preguntas" }] },
-      { titulo: "Servicios", enlaces: [{ pagina: "consultoria" }, { pagina: "implementacion" }, { texto: "Normativa DNIT y SIFEN", url: "implementacion.html#normativa" }, { pagina: "automatizacion" }] },
+      { titulo: "Servicios", enlaces: [{ pagina: "consultoria" }, { pagina: "implementacion" }, { texto: "Normativa DNIT y SIFEN", url: "implementacion.html#normativa" }, { pagina: "automatizacion" }, { pagina: "capacitaciones" }] },
       { titulo: "La empresa", enlaces: [{ texto: "Clientes", url: "index.html#clientes" }, { pagina: "equipo" }] }
     ]
   }
