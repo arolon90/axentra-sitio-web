@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="css/14-equipo-arandu-video.css">
 <link rel="stylesheet" href="css/15-pasos-contacto-pie-base.css">
 <link rel="stylesheet" href="css/16-marco-paginas.css">
+<link rel="stylesheet" href="css/17-academy.css">
 </head>
 <body data-pagina="contacto">
 
@@ -57,6 +58,13 @@
       <label class="cf-campo"><span>Empresa</span><input name="empresa" autocomplete="organization"></label>
       <label class="cf-campo"><span>Teléfono</span><input name="telefono" autocomplete="tel" inputmode="tel"></label>
       <label class="cf-campo cf-ancho"><span>¿Sobre qué querés hablar?</span><select name="motivo" id="cf-motivo"></select></label>
+      <fieldset class="cf-academy" id="cf-academy" hidden>
+        <legend>Sobre la academia <small>(opcional, nos ayuda a responderte mejor)</small></legend>
+        <label class="cf-campo"><span>Nivel</span><select name="nivel" id="cf-nivel"></select></label>
+        <label class="cf-campo"><span>Tu equipo o área</span><select name="equipo" id="cf-equipo"></select></label>
+        <label class="cf-campo"><span>Modalidad</span><select name="modalidad" id="cf-modalidad"><option value="">Elegí una opción</option><option value="abierto">Grupo abierto</option><option value="empresa">Para mi empresa</option></select></label>
+        <label class="cf-campo"><span>Cantidad de personas</span><input name="personas" type="number" min="1" max="999" inputmode="numeric"></label>
+      </fieldset>
       <label class="cf-campo cf-ancho"><span>¿Qué necesitás?</span><textarea name="mensaje" rows="3" required></textarea></label>
       <button class="boton whatsapp" type="submit">Enviar por WhatsApp</button>
     </form>
@@ -78,6 +86,7 @@
 <script src="datos/clientes.js"></script>
 <script src="datos/equipo.js"></script>
 <script src="datos/preguntas.js"></script>
+<script src="datos/academy.js"></script>
 <script src="js/base.js"></script>
 <script src="js/marco.js"></script>
 <script src="js/secciones/contacto.js"></script>

@@ -8,12 +8,13 @@ no hace falta tocar el diseño (`css/`) ni la programación (`js/`).
 
 | Página                   | Archivo               | Qué tiene                                              |
 |--------------------------|-----------------------|--------------------------------------------------------|
-| Inicio                   | `index.html`          | Portada, partners, "¿Qué hacemos?", clientes y testimonios |
+| Inicio                   | `index.html`          | Portada, partners, "¿Qué hacemos?", AXENTRA Academy, clientes y testimonios |
 | ¿Qué es Odoo?            | `odoo.html`           | Qué es Odoo, sus áreas y "Así se ve en Odoo"           |
 | Arandu AI                | `arandu-ai.html`      | Presentación con video, capacidades y app de ejemplo   |
 | Consultoría y procesos   | `consultoria.html`    | Antes y después, método y entregables                  |
 | Implementaciones y soporte | `implementacion.html` | Servicios y, como último apartado, normativa DNIT y SIFEN |
 | IA y automatización      | `automatizacion.html` | Casos por industria                                    |
+| AXENTRA Academy          | `academy.html`        | Niveles (la malla), equipos, comparativa de IA, modalidades y preguntas |
 | Nuestro equipo           | `equipo.html`         | Equipo y Arandu AI                                     |
 | Preguntas frecuentes     | `preguntas.html`      | Preguntas frecuentes y consulta por WhatsApp           |
 | Contacto                 | `contacto.html`       | Formulario, WhatsApp y correo                          |
@@ -50,6 +51,7 @@ assets/                 imágenes, logos, fotos, tipografías e íconos
 | Clientes, partners y testimonios                      | `datos/clientes.js`        |
 | Equipo (personas, fotos, CV)                          | `datos/equipo.js`          |
 | Preguntas frecuentes                                  | `datos/preguntas.js`       |
+| AXENTRA Academy: niveles, materias, fechas, equipos y sus preguntas | `datos/academy.js` |
 
 ## Reglas generales
 
@@ -65,17 +67,36 @@ assets/                 imágenes, logos, fotos, tipografías e íconos
 - **Video de Arandu AI**: va en `assets/arandu/` y su ruta en `video` (MP4), `videoWebm` (versión liviana, opcional) y
   `videoPoster` (imagen mientras carga), en `datos/asistente.js`. Se muestra en la página de Arandu AI.
 
+## AXENTRA Academy: lo que se actualiza seguido
+
+Todo está en `datos/academy.js`:
+
+- **Fecha de la próxima cohorte**: en cada nivel, `inicio: "2027-03-02"` (año-mes-día) y, si querés, `horario`.
+  Vacío (`""`) muestra «Consultá fechas». Una fecha que ya pasó no se muestra: vuelve sola a «Consultá fechas»,
+  pero conviene cambiarla ese mismo día.
+- **Materias**: cada una con sus `semanas`; las de un nivel tienen que sumar 12 (si no, la consola del navegador avisa).
+  `tipo: "comparativa"` la destaca en celeste y `tipo: "area"` es la que cambia según el equipo.
+- **Equipos** (ventas, marketing, administración…): qué hace cada uno en cada nivel y un ejemplo de práctica.
+  `corto` es el nombre en la pestaña. Para sumar uno, copiar un bloque y cambiar la `clave`.
+- **Comparativa**: las IA que se comparan y los criterios de la grilla. Solo nombres: sin logos ni puntajes.
+- **Preguntas**: se muestran en la página de la academia y en Preguntas frecuentes.
+
 ## Botones y formulario de contacto
 
 Los botones que invitan a consultar llevan a `contacto.html?motivo=<clave>` (por ejemplo `?motivo=dnit`): el
 formulario llega con ese motivo ya elegido y el mensaje de WhatsApp lo incluye. Las claves y sus textos están en
 `motivos` (`datos/general.js`).
 
+Con `?motivo=academy` aparecen campos de la academia (nivel, equipo, modalidad y cantidad de personas) y se suman al
+mensaje. Los botones de la academia los completan solos: `&nivel=basico`, `&equipo=ventas`, `&modalidad=empresa`
+(o `abierto`).
+
 ## Página nueva
 
 1. Copiar una página parecida (por ejemplo `equipo.html`), cambiar `<title>`, la descripción, `data-pagina` y
    las secciones de adentro de `<main>`.
 2. Sumarla en `paginas` de `datos/menu.js` (con el mismo id que `data-pagina`) y, si va en el menú, en `menu.opciones`.
+3. Sumarla en `sitemap.xml` (la lista de páginas para los buscadores) y avisar en Google Search Console.
 
 ## Antes de publicar
 

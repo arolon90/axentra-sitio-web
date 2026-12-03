@@ -13,6 +13,7 @@ Object.assign(window.SITIO, {
       { clave: "implementacion", texto: "Implementar Odoo" },
       { clave: "consultoria", texto: "Consultoría y procesos" },
       { clave: "automatizacion", texto: "IA y automatizaciones" },
+      { clave: "academy", texto: "AXENTRA Academy (cursos de IA)" },
       { clave: "dnit", texto: "Normativa DNIT y SIFEN" },
       { clave: "arandu", texto: "Arandu AI" },
       { clave: "otro", texto: "Otra consulta" }

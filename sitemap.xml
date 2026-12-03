@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas del sitio para los buscadores. Al sumar una página nueva, agregala acá y avisá en Google Search Console. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.axentra-ai.com.py/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/odoo.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/consultoria.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/implementacion.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/automatizacion.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/academy.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/arandu-ai.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/equipo.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/preguntas.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://www.axentra-ai.com.py/contacto.html</loc><lastmod>2026-12-03</lastmod></url>
+</urlset>

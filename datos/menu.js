@@ -13,17 +13,19 @@ Object.assign(window.SITIO, {
     { id: "consultoria",    url: "consultoria.html",    nombre: "Consultoría y procesos" },
     { id: "implementacion", url: "implementacion.html", nombre: "Implementaciones y soporte" },
     { id: "automatizacion", url: "automatizacion.html", nombre: "IA y automatización" },
+    { id: "academy",        url: "academy.html",        nombre: "AXENTRA Academy" },
     { id: "equipo",         url: "equipo.html",         nombre: "Nuestro equipo" },
     { id: "preguntas",      url: "preguntas.html",      nombre: "Preguntas frecuentes" },
     { id: "contacto",       url: "contacto.html",       nombre: "Contacto" }
   ],
 
-  /* Menú de arriba, en este orden. "sub" arma un desplegable. */
+  /* Menú de arriba, en este orden. "sub" arma un desplegable. "texto" cambia el nombre que se ve en el menú. */
   menu: {
     opciones: [
       { pagina: "odoo" },
       { pagina: "arandu" },
       { texto: "Servicios", sub: ["consultoria", "implementacion", "automatizacion"] },
+      { pagina: "academy", texto: "Academy" },
       { pagina: "equipo" },
       { pagina: "preguntas" }
     ],
@@ -35,7 +37,7 @@ Object.assign(window.SITIO, {
     texto: "Consultoría de procesos e implementación de Odoo para empresas paraguayas: relevamiento, normativa DNIT, inteligencia artificial y soporte.",
     columnas: [
       { titulo: "Conocé", enlaces: [{ pagina: "odoo" }, { pagina: "arandu" }, { pagina: "preguntas" }] },
-      { titulo: "Servicios", enlaces: [{ pagina: "consultoria" }, { pagina: "implementacion" }, { texto: "Normativa DNIT y SIFEN", url: "implementacion.html#normativa" }, { pagina: "automatizacion" }] },
+      { titulo: "Servicios", enlaces: [{ pagina: "consultoria" }, { pagina: "implementacion" }, { texto: "Normativa DNIT y SIFEN", url: "implementacion.html#normativa" }, { pagina: "automatizacion" }, { pagina: "academy" }] },
       { titulo: "La empresa", enlaces: [{ texto: "Clientes", url: "index.html#clientes" }, { pagina: "equipo" }] }
     ]
   }
