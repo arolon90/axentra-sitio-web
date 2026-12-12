@@ -18,26 +18,30 @@
   /* Fechas: día y mes fijos, o una función que da la fecha de ese año.
      img: la pose de Arandu (o dos que se turnan); ico: el adorno; hace: lo que está preparando. */
   var FECHAS = [
-    { n: 'Año Nuevo', f: [1, 1], ico: '🎆', img: ['hola-grande'], hace: 'Preparando los fuegos artificiales', hoy: '¡Feliz Año Nuevo!' },
-    { n: 'Día de Reyes', f: [1, 6], ico: '👑', img: ['robot-sentado'], hace: 'Dejando los zapatitos con pasto y agua', hoy: '¡Llegaron los Reyes Magos!' },
-    { n: 'Día de la Mujer Paraguaya', f: [2, 24], ico: '💐', img: ['robot-saluda'], hace: 'Preparando flores para las mujeres paraguayas', hoy: '¡Feliz día, mujeres paraguayas!' },
-    { n: 'Día Internacional de la Mujer', f: [3, 8], ico: '🌷', img: ['robot-saluda'], hace: 'Preparando un saludo para todas las mujeres', hoy: '¡Feliz Día de la Mujer!' },
-    { n: 'Pascua', f: function (y) { return pascua(y); }, ico: '🥖', img: ['robot-pulgar'], hace: 'Ayudando a preparar la chipa', hoy: '¡Felices Pascuas!' },
-    { n: 'Día del Maestro', f: [4, 30], ico: '🍎', img: ['arandu-profesor-pizarra'], hace: 'Preparando una manzana para los profes', hoy: '¡Feliz día, maestros!' },
-    { n: 'Día del Trabajador', f: [5, 1], ico: '🛠️', img: ['robot-pulgar'], hace: 'Preparando un saludo para todos los trabajadores', hoy: '¡Feliz Día del Trabajador!' },
-    { n: 'Independencia y Día de la Madre', f: [5, 15], ico: '🇵🇾', img: ['orgulloso'], hace: 'Preparando la bandera y flores para mamá', hoy: '¡Felicidades, Paraguay, y feliz día, mamás!' },
-    { n: 'Día del Padre', f: function (y) { return segundoDomingo(y, 6); }, ico: '👔', img: ['robot-saluda'], hace: 'Eligiendo una corbata para papá', hoy: '¡Feliz día, papás!' },
-    { n: 'Paz del Chaco', f: [6, 12], ico: '🕊️', img: ['orgulloso'], hace: 'Recordando a los héroes del Chaco', hoy: 'Hoy recordamos la Paz del Chaco' },
-    { n: 'San Juan', f: [6, 24], ico: '🔥', img: ['robot-pulgar'], hace: 'Preparando la pelota tata y el kambuchí', hoy: '¡Feliz San Juan!' },
-    { n: 'Día de la Amistad', f: [7, 30], ico: '🤝', img: ['robot-saluda'], hace: 'Preparando abrazos para los amigos', hoy: '¡Feliz Día de la Amistad!' },
-    { n: 'Fundación de Asunción', f: [8, 15], ico: '🏛️', img: ['orgulloso'], hace: 'Preparando el cumpleaños de Asunción', hoy: '¡Feliz cumpleaños, Asunción!' },
-    { n: 'Día del Niño', f: [8, 16], ico: '🎈', img: ['robot-pulgar'], hace: 'Inflando globos para los chicos', hoy: '¡Feliz Día del Niño!' },
-    { n: 'Primavera y Día de la Juventud', f: [9, 21], ico: '🌸', img: ['robot-saluda'], hace: 'Juntando flores para la primavera', hoy: '¡Feliz primavera y Día de la Juventud!' },
-    { n: 'Victoria de Boquerón', f: [9, 29], ico: '🎖️', img: ['orgulloso'], hace: 'Recordando la Victoria de Boquerón', hoy: 'Hoy recordamos la Victoria de Boquerón' },
-    { n: 'Día Internacional del Hombre', f: [11, 19], ico: '🧔', img: ['robot-saluda'], hace: 'Preparando un saludo para todos los hombres', hoy: '¡Feliz Día del Hombre!' },
-    { n: 'Virgen de Caacupé', f: [12, 8], ico: '🙏', img: ['robot-sentado'], hace: 'Preparándose para ir a Caacupé', hoy: 'Hoy es el día de la Virgen de Caacupé' },
-    { n: 'Navidad', f: [12, 25], ico: '🎄', img: ['arbolito', 'pesebre'], hace: 'Armando el arbolito y el pesebre con flor de coco', hoy: '¡Feliz Navidad!' }
+    { n: 'Año Nuevo', f: [1, 1], ico: '🎆', img: ['hola-grande'], hace: 'Preparando los fuegos artificiales', hoy: '¡Feliz Año Nuevo!', c: 'FELIZ AÑO NUEVO' },
+    { n: 'Día de Reyes', f: [1, 6], ico: '👑', img: ['robot-sentado'], hace: 'Dejando los zapatitos con pasto y agua', hoy: '¡Llegaron los Reyes Magos!', c: 'FELIZ DÍA DE REYES' },
+    { n: 'Día de la Mujer Paraguaya', f: [2, 24], ico: '💐', img: ['robot-saluda'], hace: 'Preparando flores para las mujeres paraguayas', hoy: '¡Feliz día, mujeres paraguayas!', c: 'FELIZ DÍA, MUJERES' },
+    { n: 'Día Internacional de la Mujer', f: [3, 8], ico: '🌷', img: ['robot-saluda'], hace: 'Preparando un saludo para todas las mujeres', hoy: '¡Feliz Día de la Mujer!', c: 'FELIZ DÍA, MUJERES' },
+    { n: 'Pascua', f: function (y) { return pascua(y); }, ico: '🥖', img: ['robot-pulgar'], hace: 'Ayudando a preparar la chipa', hoy: '¡Felices Pascuas!', c: 'FELICES PASCUAS' },
+    { n: 'Día del Maestro', f: [4, 30], ico: '🍎', img: ['arandu-profesor-pizarra'], hace: 'Preparando una manzana para los profes', hoy: '¡Feliz día, maestros!', c: 'FELIZ DÍA, PROFES' },
+    { n: 'Día del Trabajador', f: [5, 1], ico: '🛠️', img: ['robot-pulgar'], hace: 'Preparando un saludo para todos los trabajadores', hoy: '¡Feliz Día del Trabajador!', c: 'FELIZ DÍA' },
+    { n: 'Independencia y Día de la Madre', f: [5, 15], ico: '🇵🇾', img: ['orgulloso'], hace: 'Preparando la bandera y flores para mamá', hoy: '¡Felicidades, Paraguay, y feliz día, mamás!', c: 'FELIZ DÍA, PARAGUAY' },
+    { n: 'Día del Padre', f: function (y) { return segundoDomingo(y, 6); }, ico: '👔', img: ['robot-saluda'], hace: 'Eligiendo una corbata para papá', hoy: '¡Feliz día, papás!', c: 'FELIZ DÍA, PAPÁS' },
+    { n: 'Paz del Chaco', f: [6, 12], ico: '🕊️', img: ['orgulloso'], hace: 'Recordando a los héroes del Chaco', hoy: 'Hoy recordamos la Paz del Chaco', c: 'PAZ DEL CHACO' },
+    { n: 'San Juan', f: [6, 24], ico: '🔥', img: ['robot-pulgar'], hace: 'Preparando la pelota tata y el kambuchí', hoy: '¡Feliz San Juan!', c: 'FELIZ SAN JUAN' },
+    { n: 'Día de la Amistad', f: [7, 30], ico: '🤝', img: ['robot-saluda'], hace: 'Preparando abrazos para los amigos', hoy: '¡Feliz Día de la Amistad!', c: 'FELIZ DÍA, AMIGOS' },
+    { n: 'Fundación de Asunción', f: [8, 15], ico: '🏛️', img: ['orgulloso'], hace: 'Preparando el cumpleaños de Asunción', hoy: '¡Feliz cumpleaños, Asunción!', c: 'FELIZ DÍA, ASUNCIÓN' },
+    { n: 'Día del Niño', f: [8, 16], ico: '🎈', img: ['robot-pulgar'], hace: 'Inflando globos para los chicos', hoy: '¡Feliz Día del Niño!', c: 'FELIZ DÍA DEL NIÑO' },
+    { n: 'Primavera y Día de la Juventud', f: [9, 21], ico: '🌸', img: ['robot-saluda'], hace: 'Juntando flores para la primavera', hoy: '¡Feliz primavera y Día de la Juventud!', c: 'FELIZ PRIMAVERA' },
+    { n: 'Victoria de Boquerón', f: [9, 29], ico: '🎖️', img: ['orgulloso'], hace: 'Recordando la Victoria de Boquerón', hoy: 'Hoy recordamos la Victoria de Boquerón', c: 'BOQUERÓN' },
+    { n: 'Día Internacional del Hombre', f: [11, 19], ico: '🧔', img: ['robot-saluda'], hace: 'Preparando un saludo para todos los hombres', hoy: '¡Feliz Día del Hombre!', c: 'FELIZ DÍA' },
+    { n: 'Virgen de Caacupé', f: [12, 8], ico: '🙏', img: ['robot-sentado'], hace: 'Preparándose para ir a Caacupé', hoy: 'Hoy es el día de la Virgen de Caacupé', c: 'CAACUPÉ' },
+    { n: 'Navidad', f: [12, 25], ico: '🎄', img: ['arbolito', 'pesebre'], hace: 'Armando el arbolito y el pesebre con flor de coco', hoy: '¡Feliz Navidad!', c: 'FELIZ NAVIDAD', prep: 24 }
   ];
+  // Días antes de cada fecha en que Arandu ya la está preparando (Navidad: desde el 1 de diciembre)
+  var PREP = 10;
+  // Sin una fecha cerca, Arandu va cambiando de pose con todas sus imágenes
+  var POSES = ['hola-grande', 'robot-saluda', 'orgulloso', 'robot-pulgar', 'robot-piensa', 'robot-sentado', 'robot-senala', 'robot-hoja', 'arandu-lupa', 'arandu-auricular', 'arandu-maestro', 'arandu-rayo', 'arandu-casco', 'arandu-profesor-diploma', 'senala-arriba'];
   function fechaDe(e, y) { return typeof e.f === 'function' ? e.f(y) : new Date(y, e.f[0] - 1, e.f[1]); }
   // Las fechas que vienen (incluye la de hoy), ordenadas
   function proximas(t) {
@@ -64,9 +68,9 @@
         '<rect x="156" y="26" width="18" height="34" rx="2" fill="#0A2F5E" stroke="#00C4E0" stroke-opacity=".5"/>' +
         '<rect x="30" y="74" width="160" height="92" rx="6" fill="url(#rgP)" stroke="#00C4E0" stroke-opacity=".55"/>' +
         '<path d="M10 80 L110 12 L210 80 Z" fill="url(#rgT)" stroke="#00C4E0" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<rect x="62" y="44" width="96" height="22" rx="5" fill="#04152B" stroke="#00C4E0"/>' +
-        '<text x="110" y="59" text-anchor="middle" class="roga-cartel">ARANDU RÓGA</text>' +
-        '<g class="roga-luces"><circle cx="30" cy="80" r="3"/><circle cx="54" cy="64" r="3"/><circle cx="78" cy="48" r="3"/><circle cx="142" cy="48" r="3"/><circle cx="166" cy="64" r="3"/><circle cx="190" cy="80" r="3"/></g>' +
+        '<rect x="46" y="44" width="128" height="22" rx="5" fill="#04152B" stroke="#00C4E0"/>' +
+        '<text x="110" y="59" text-anchor="middle" class="roga-cartel" textLength="112" lengthAdjust="spacingAndGlyphs">ARANDU RÓGA</text>' +
+        '<g class="roga-luces"><circle cx="30" cy="80" r="3"/><circle cx="54" cy="64" r="3"/><circle cx="78" cy="48" r="3"/><circle cx="142" cy="48" r="3"/><circle cx="166" cy="64" r="3"/><circle cx="190" cy="80" r="3"/><circle cx="52" cy="104" r="2.6"/><circle cx="56" cy="90" r="2.6"/><circle cx="66" cy="80" r="2.6"/><circle cx="80" cy="76" r="2.6"/><circle cx="94" cy="80" r="2.6"/><circle cx="104" cy="90" r="2.6"/><circle cx="108" cy="104" r="2.6"/><circle cx="52" cy="122" r="2.6"/><circle cx="108" cy="122" r="2.6"/><circle cx="52" cy="140" r="2.6"/><circle cx="108" cy="140" r="2.6"/><circle cx="52" cy="158" r="2.6"/><circle cx="108" cy="158" r="2.6"/><circle cx="140" cy="93" r="2.4"/><circle cx="140" cy="129" r="2.4"/><circle cx="151" cy="93" r="2.4"/><circle cx="151" cy="129" r="2.4"/><circle cx="163" cy="93" r="2.4"/><circle cx="163" cy="129" r="2.4"/><circle cx="174" cy="93" r="2.4"/><circle cx="174" cy="129" r="2.4"/><circle cx="137" cy="104" r="2.4"/><circle cx="177" cy="104" r="2.4"/><circle cx="137" cy="118" r="2.4"/><circle cx="177" cy="118" r="2.4"/></g>' +
         '<rect x="140" y="96" width="34" height="30" rx="4" fill="url(#rgL)" class="roga-ventana"/><path d="M157 96 V126 M140 111 H174" stroke="#7A4A2A" stroke-width="2.5"/>' +
         '<path d="M52 166 V104 a28 28 0 0 1 56 0 V166 Z" fill="#04152B" stroke="#00C4E0" stroke-opacity=".7"/>' +
       '</svg>' +
@@ -75,7 +79,7 @@
     '<div class="roga-panel">' +
       '<div class="roga-cuenta" aria-live="off"></div>' +
       '<p class="roga-para"></p>' +
-      '<p class="roga-pie"><span class="roga-reloj"></span><button class="roga-mas" type="button" aria-expanded="false" title="Próximas fechas">📅</button></p>' +
+      '<p class="roga-pie"><span class="roga-reloj"></span><button class="roga-mas" type="button" aria-expanded="false" title="Próximas fechas" aria-label="Ver las próximas fechas">📅</button></p>' +
       '<ol class="roga-lista" hidden></ol>' +
     '</div>';
   lugar.appendChild(casa);
@@ -91,12 +95,18 @@
     if (actual !== p.e) {
       actual = p.e; pose = 0;
       $('.roga-ico').textContent = p.e.ico;
-      casa.classList.toggle('roga-navidad', p.e.n === 'Navidad');
       lista.innerHTML = l.slice(0, 6).map(function (x) { return '<li><span>' + x.e.ico + '</span><b>' + x.e.n + '</b><small>' + x.d.getDate() + ' de ' + MESES[x.d.getMonth()] + '</small></li>'; }).join('');
     }
-    // Si hay dos poses (Navidad: arbolito y pesebre), se turnan cada 6 segundos
-    if (cuentaPose++ % 6 === 0) { $('.roga-bot').src = IMG(p.e.img[pose % p.e.img.length]); pose++; }
-    $('.roga-globo').textContent = esHoy ? p.e.hoy : p.e.hace + '…';
+    var faltan = Math.round((p.d - hoy0) / 864e5), prepara = !esHoy && faltan <= (p.e.prep || PREP);
+    // El día de la fecha: pulgar arriba todo el día. Preparándola: sus poses. Si no: cambia entre todas sus poses.
+    var poses = esHoy ? ['robot-pulgar'] : prepara ? p.e.img : POSES;
+    if (cuentaPose++ % 6 === 0) { $('.roga-bot').src = IMG(poses[pose % poses.length]); pose++; }
+    $('.roga-globo').textContent = esHoy ? p.e.hoy : prepara ? p.e.hace + '…' : 'En casa, esperando ' + (p.e.n.indexOf('Día') === 0 ? 'el ' : '') + p.e.n + ' ' + p.e.ico;
+    var cartel = esHoy && p.e.c ? p.e.c : 'ARANDU RÓGA', ct = $('.roga-cartel');
+    if (ct.textContent !== cartel) { ct.textContent = cartel; ct.setAttribute('textLength', Math.min(118, cartel.length * 9)); }
+    casa.classList.toggle('roga-fiesta', esHoy);
+    casa.classList.toggle('roga-navidad', p.e.n === 'Navidad' && (esHoy || prepara));
+    $('.roga-ico').hidden = !(esHoy || prepara);
     if (esHoy) { $('.roga-cuenta').innerHTML = '<span class="roga-hoy">¡Es hoy! ' + p.e.ico + '</span>'; $('.roga-para').textContent = p.e.n; }
     else {
       var s = Math.max(0, Math.floor((p.d - t) / 1000));
