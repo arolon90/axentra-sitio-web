@@ -1,5 +1,12 @@
 # Página de AXENTRA AI: cómo está organizada y cómo se edita
 
+> **Diciembre de 2026 · sitio nuevo.** El inicio (`index.html`), `odoo.html`, `equipo.html`, `nosotros.html`,
+> `balantia.html` y la carpeta `academy/` (AXENTRA AI Academy) usan el diseño nuevo: `estilo.css`, `sitio.js`
+> y el anfitrión Arandu (`anfitrion.css` y `anfitrion.js`, con el chat guiado y el calendario temático), con
+> imágenes en `img/` y tipografías en `fuentes/`. Sus textos están en el HTML, no en `datos/`: lo que se cambie
+> desde el panel no se ve en esas páginas. Las demás páginas siguen igual y se editan como explica este archivo.
+> Los enlaces viejos de la página única (`/#contacto`) ya no redirigen desde el inicio.
+
 El sitio tiene **una página por tema** y todas comparten el mismo encabezado (menú) y pie, que se arman solos
 desde `datos/menu.js`. Para cambiar textos, clientes, personas o servicios, se edita **solo la carpeta `datos/`**:
 no hace falta tocar el diseño (`css/`) ni la programación (`js/`).

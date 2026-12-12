@@ -36,7 +36,7 @@ Object.assign(window.SITIO, {
     columnas: [
       { titulo: "Conocé", enlaces: [{ pagina: "odoo" }, { pagina: "arandu" }, { pagina: "preguntas" }] },
       { titulo: "Servicios", enlaces: [{ pagina: "consultoria" }, { pagina: "implementacion" }, { texto: "Normativa DNIT y SIFEN", url: "implementacion.html#normativa" }, { pagina: "automatizacion" }] },
-      { titulo: "La empresa", enlaces: [{ texto: "Clientes", url: "index.html#clientes" }, { pagina: "equipo" }] }
+      { titulo: "La empresa", enlaces: [{ texto: "Clientes", url: "nosotros.html#clientes" }, { pagina: "equipo" }] }
     ]
   }
 });
