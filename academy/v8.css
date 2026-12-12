@@ -189,7 +189,9 @@ footer a { color: var(--suave); }
   .panel { padding: 24px 22px; }
   .panel svg.icono { width: 54px; height: 54px; right: 18px; top: 18px; }
   .industrias { grid-template-columns: 1fr; }
-  .marca span { display: none; }
+  .marca { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .marca span { display: block; font-size: 0; padding: 0; border: 0; line-height: 1; }
+  .marca span::after { content: "ACADEMY"; font: 800 .74rem/1 var(--titulos); letter-spacing: .42em; color: #0056FF; }
 }
 .panel { background: linear-gradient(160deg, #FFFFFF, #F1F5FA); }
 .portada .ancho { padding-block: 36px 8px; }
@@ -903,7 +905,7 @@ html, body { scroll-behavior: auto; }
 
 /* Celular (sobre todo Safari del iPhone): el texto con degradado no admite desenfoque ni sombra con filtro: queda borroso */
 @media (max-width: 900px), (hover: none) {
-  .portada h1 .academy { filter: none !important; animation: academy-entra-cel .9s ease both, titulo-destello 6s ease-in-out 1.6s infinite !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; -webkit-text-fill-color: #fff; text-shadow: 0 0 24px rgba(0, 196, 224, .45); }
+  .portada h1 .academy { filter: none !important; animation: academy-entra-cel .9s ease both, titulo-destello 6s ease-in-out 1.6s infinite !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; text-shadow: 0 0 24px rgba(0, 196, 224, .45); }
 }
 @keyframes academy-entra-cel { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
@@ -912,4 +914,4 @@ html, body { scroll-behavior: auto; }
 .barra nav a.volver-ax:hover { background: var(--azul); color: #fff; }
 @media (max-width: 1000px) { .barra nav a.volver-ax { justify-content: center; margin: 0 0 6px; padding: 12px 14px; } }
 
-@keyframes titulo-destello { 0%, 70%, 100% { text-shadow: 0 0 24px rgba(0, 196, 224, .45); color: #fff; } 82% { text-shadow: 0 0 10px #fff, 0 0 28px #00C4E0, 0 0 60px rgba(0, 120, 255, .9); color: #E6FBFF; } }
+@keyframes titulo-destello { 0%, 70%, 100% { text-shadow: 0 0 24px rgba(0, 196, 224, .45); -webkit-text-fill-color: #fff; } 82% { text-shadow: 0 0 10px #fff, 0 0 28px #00C4E0, 0 0 60px rgba(0, 120, 255, .9); -webkit-text-fill-color: #E6FBFF; } }
