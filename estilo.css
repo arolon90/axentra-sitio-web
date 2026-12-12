@@ -862,47 +862,54 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
   .au-pag .au-ag, .au-pag .au-pasos li { opacity: 1; }
 }
 
-/* ===== Arandu Róga: la casita de Arandu en la esquina de la portada ===== */
-.roga-lugar { position: absolute; top: 96px; right: max(16px, calc((100vw - 1200px) / 2)); z-index: 2; }
-.roga { width: 178px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); animation: roga-flota 5s ease-in-out infinite; }
-@keyframes roga-flota { 50% { transform: translateY(-6px); } }
-.roga-techo { position: relative; height: 54px; display: grid; place-items: end center; padding-bottom: 6px; }
-.roga-techo::before { content: ""; position: absolute; inset: 0 -10px; background: linear-gradient(160deg, #0A4C8F, #062F5C); clip-path: polygon(50% 0, 100% 100%, 0 100%); border-bottom: 2px solid #00C4E0; }
-.roga-techo::after { content: ""; position: absolute; top: 12px; right: 30px; width: 14px; height: 22px; background: #0A3A6B; }
-.roga-techo b { position: relative; z-index: 1; font: 800 .66rem var(--titulos); letter-spacing: .14em; color: #5FD6EC; text-shadow: 0 0 12px rgba(0, 196, 224, .8); }
-.roga-cuerpo { position: relative; padding: 10px 12px 10px; border-radius: 0 0 16px 16px; background: rgba(6, 24, 48, .88); border: 1px solid rgba(0, 196, 224, .45); border-top: 0; backdrop-filter: blur(8px); text-align: center; }
-.roga-ico { position: absolute; top: 6px; left: 10px; font-size: 1.3rem; animation: roga-late 2.4s ease-in-out infinite; }
-@keyframes roga-late { 50% { transform: scale(1.18) rotate(-8deg); } }
-.roga-bot { display: block; height: 92px; width: auto; margin: 0 auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5)); }
-.roga-hace { margin-top: 6px; color: #DCEBFA; font-size: .74rem; line-height: 1.3; }
-.roga-cuenta { margin-top: 6px; color: #fff; font: 600 .8rem var(--letra); }
-.roga-cuenta b { font: 800 1rem var(--titulos); color: #5FD6EC; font-variant-numeric: tabular-nums; }
-.roga-para { color: #A9BCD3; font-size: .7rem; margin-top: 2px; }
-.roga-mas { margin-top: 8px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #DCEBFA; font: 600 .7rem var(--letra); cursor: pointer; }
-.roga-mas:hover { border-color: #00C4E0; }
-.roga-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; text-align: left; }
-.roga-lista li { display: grid; grid-template-columns: 20px 1fr; column-gap: 4px; font-size: .7rem; color: #DCEBFA; }
-.roga-lista span { grid-row: span 2; }
-.roga-lista b { font-weight: 700; line-height: 1.2; }
-.roga-lista small { color: #8FA6C2; }
-.roga-reloj { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, .1); color: #8FA6C2; font-size: .66rem; font-variant-numeric: tabular-nums; }
+/* ===== Arandu Róga: Arandu en su casita, en la esquina de la portada ===== */
+.roga-lugar { position: absolute; top: 92px; right: max(16px, calc((100vw - 1200px) / 2)); z-index: 2; }
+.roga { width: 210px; }
+.roga-escena { position: relative; height: 196px; }
+.roga-casa { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .5)) drop-shadow(0 0 18px rgba(0, 196, 224, .18)); }
+.roga-cartel { font: 800 10.5px var(--titulos); letter-spacing: .12em; fill: #5FD6EC; }
+.roga-humo circle { fill: rgba(200, 225, 255, .25); animation: roga-humo 4s ease-in-out infinite; }
+.roga-humo circle:nth-child(2) { animation-delay: .8s; } .roga-humo circle:nth-child(3) { animation-delay: 1.6s; }
+@keyframes roga-humo { 0% { opacity: 0; transform: translateY(10px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+.roga-ventana { animation: roga-luz 3s ease-in-out infinite; }
+@keyframes roga-luz { 50% { opacity: .75; } }
+.roga-luces circle { fill: #FFD54F; opacity: 0; }
+.roga-navidad .roga-luces circle { opacity: 1; animation: roga-titila 1.2s steps(2) infinite; }
+.roga-navidad .roga-luces circle:nth-child(2n) { fill: #FF4F7B; animation-delay: .6s; }
+.roga-navidad .roga-luces circle:nth-child(3n) { fill: #00C4E0; }
+@keyframes roga-titila { 50% { opacity: .25; } }
+/* Arandu, parado en la puerta */
+.roga-bot { position: absolute; left: 18%; bottom: 2px; height: 104px; width: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); animation: roga-respira 3.5s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes roga-respira { 50% { transform: translateY(-3px) scale(1.02); } }
+.roga-ico { position: absolute; right: 6px; bottom: 4px; font-size: 1.5rem; animation: roga-late 2.4s ease-in-out infinite; }
+@keyframes roga-late { 50% { transform: scale(1.15) rotate(-8deg); } }
+/* Lo que dice Arandu, en un globito */
+.roga-globo { position: absolute; left: -6px; right: -6px; top: 0; z-index: 1; padding: 6px 10px; border-radius: 12px; background: #fff; color: #001F40; font: 600 .7rem/1.3 var(--letra); text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+.roga-globo::after { content: ""; position: absolute; left: 30%; bottom: -6px; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); }
+/* Cartel con la cuenta regresiva */
+.roga-panel { margin-top: 8px; padding: 10px; border-radius: 16px; background: rgba(6, 24, 48, .9); border: 1px solid rgba(0, 196, 224, .45); box-shadow: 0 0 24px rgba(0, 196, 224, .15); backdrop-filter: blur(8px); }
+.roga-cuenta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.roga-cuenta > span { display: grid; justify-items: center; padding: 6px 0 4px; border-radius: 9px; background: #031326; border: 1px solid rgba(95, 214, 236, .25); }
+.roga-cuenta b { font: 800 1.15rem/1 var(--titulos); color: #5FD6EC; font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(0, 196, 224, .6); }
+.roga-cuenta small { margin-top: 3px; font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; color: #8FA6C2; }
+.roga-cuenta .roga-hoy { grid-column: 1 / -1; padding: 8px; font: 800 1.05rem var(--titulos); color: #fff; }
+.roga-para { margin-top: 8px; text-align: center; color: #DCEBFA; font-weight: 700; font-size: .76rem; }
+.roga-pie { margin-top: 6px; display: flex; justify-content: space-between; align-items: center; color: #6F87A3; font-size: .66rem; font-variant-numeric: tabular-nums; }
+.roga-mas { padding: 2px 6px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); cursor: pointer; font-size: .8rem; }
+.roga-mas:hover, .roga-mas[aria-expanded="true"] { border-color: #00C4E0; }
+.roga-lista { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid rgba(255, 255, 255, .1); display: grid; gap: 4px; }
 .roga-lista[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) { .roga, .roga-ico { animation: none; } }
+.roga-lista li { display: grid; grid-template-columns: 20px 1fr; column-gap: 4px; font-size: .7rem; color: #DCEBFA; }
+.roga-lista span { grid-row: span 2; } .roga-lista b { font-weight: 700; line-height: 1.2; } .roga-lista small { color: #8FA6C2; }
+@media (prefers-reduced-motion: reduce) { .roga *, .roga *::before { animation: none !important; } .roga-navidad .roga-luces circle { opacity: 1; } }
 @media (max-width: 1100px) {
-  .portada2 .ancho.p2 { padding-top: 300px; }
-  .roga-cuerpo { background: #061830; }
-  .roga-lugar { top: 78px; left: 50%; right: auto; translate: -50% 0; }
-  .roga { width: min(330px, calc(100vw - 32px)); animation: none; }
-  .roga-techo { height: 34px; }
-  .roga-techo::before { inset: 0 -6px; }
-  .roga-techo::after { display: none; }
-  .roga-cuerpo { display: grid; grid-template-columns: 76px 1fr; column-gap: 10px; align-items: center; text-align: left; padding: 8px 12px; }
-  .roga-bot { grid-row: span 3; height: 78px; }
-  .roga-ico { top: 4px; left: 4px; font-size: 1rem; }
-  .roga-hace { margin: 0; font-size: .72rem; }
-  .roga-cuenta { margin-top: 2px; }
-  .roga-para { margin: 0; }
-  .roga-mas, .roga-lista, .roga-reloj { grid-column: 1 / -1; }
-  .roga-mas { justify-self: start; margin-top: 6px; }
-  .roga-reloj { margin-top: 6px; text-align: center; }
+  .portada2 .ancho.p2 { padding-top: 330px; }
+  .roga-lugar { top: 76px; left: 50%; right: auto; translate: -50% 0; }
+  .roga { width: min(340px, calc(100vw - 32px)); display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: end; }
+  .roga-escena { height: auto; display: flex; flex-direction: column; gap: 8px; }
+  .roga-casa { position: relative; }
+  .roga-bot { height: 70px; }
+  .roga-globo { position: relative; left: 0; right: 0; padding: 5px 8px; font-size: .66rem; }
+  .roga-panel { margin: 0; background: #061830; }
+  .roga-cuenta b { font-size: 1rem; }
 }

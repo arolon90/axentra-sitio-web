@@ -51,36 +51,59 @@
   var dos = function (n) { return (n < 10 ? '0' : '') + n; };
 
   var casa = document.createElement('aside');
-  casa.className = 'roga'; casa.setAttribute('aria-label', 'Arandu Róga: la próxima fecha especial');
-  casa.innerHTML = '<div class="roga-techo"><b>ARANDU RÓGA</b></div>' +
-    '<div class="roga-cuerpo"><span class="roga-ico" aria-hidden="true"></span><img class="roga-bot" alt="" width="120" height="180">' +
-    '<p class="roga-hace"></p><p class="roga-cuenta" aria-live="off"></p><p class="roga-para"></p>' +
-    '<button class="roga-mas" type="button" aria-expanded="false">Próximas fechas ▾</button><ol class="roga-lista" hidden></ol>' +
-    '<p class="roga-reloj"></p></div>';
+  casa.className = 'roga'; casa.setAttribute('aria-label', 'Arandu Róga, la casa de Arandu: la próxima fecha especial');
+  // La casita: techo con cartel, chimenea con humo, ventana con luz y Arandu en la puerta
+  casa.innerHTML =
+    '<div class="roga-escena">' +
+      '<p class="roga-globo"></p>' +
+      '<svg class="roga-casa" viewBox="0 0 220 170" aria-hidden="true">' +
+        '<defs><linearGradient id="rgT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A5BD6"/><stop offset="1" stop-color="#06306E"/></linearGradient>' +
+        '<linearGradient id="rgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D2B52"/><stop offset="1" stop-color="#081B36"/></linearGradient>' +
+        '<radialGradient id="rgL" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#F5B400"/></radialGradient></defs>' +
+        '<g class="roga-humo"><circle cx="166" cy="20" r="6"/><circle cx="172" cy="8" r="8"/><circle cx="180" cy="-6" r="10"/></g>' +
+        '<rect x="156" y="26" width="18" height="34" rx="2" fill="#0A2F5E" stroke="#00C4E0" stroke-opacity=".5"/>' +
+        '<rect x="30" y="74" width="160" height="92" rx="6" fill="url(#rgP)" stroke="#00C4E0" stroke-opacity=".55"/>' +
+        '<path d="M10 80 L110 12 L210 80 Z" fill="url(#rgT)" stroke="#00C4E0" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<rect x="62" y="44" width="96" height="22" rx="5" fill="#04152B" stroke="#00C4E0"/>' +
+        '<text x="110" y="59" text-anchor="middle" class="roga-cartel">ARANDU RÓGA</text>' +
+        '<g class="roga-luces"><circle cx="30" cy="80" r="3"/><circle cx="54" cy="64" r="3"/><circle cx="78" cy="48" r="3"/><circle cx="142" cy="48" r="3"/><circle cx="166" cy="64" r="3"/><circle cx="190" cy="80" r="3"/></g>' +
+        '<rect x="140" y="96" width="34" height="30" rx="4" fill="url(#rgL)" class="roga-ventana"/><path d="M157 96 V126 M140 111 H174" stroke="#7A4A2A" stroke-width="2.5"/>' +
+        '<path d="M52 166 V104 a28 28 0 0 1 56 0 V166 Z" fill="#04152B" stroke="#00C4E0" stroke-opacity=".7"/>' +
+      '</svg>' +
+      '<img class="roga-bot" alt="" width="120" height="180"><span class="roga-ico" aria-hidden="true"></span>' +
+    '</div>' +
+    '<div class="roga-panel">' +
+      '<div class="roga-cuenta" aria-live="off"></div>' +
+      '<p class="roga-para"></p>' +
+      '<p class="roga-pie"><span class="roga-reloj"></span><button class="roga-mas" type="button" aria-expanded="false" title="Próximas fechas">📅</button></p>' +
+      '<ol class="roga-lista" hidden></ol>' +
+    '</div>';
   lugar.appendChild(casa);
   var $ = function (s) { return casa.querySelector(s); };
   var mas = $('.roga-mas'), lista = $('.roga-lista');
-  mas.addEventListener('click', function () { var abre = lista.hidden; lista.hidden = !abre; mas.setAttribute('aria-expanded', abre); mas.textContent = abre ? 'Cerrar ▴' : 'Próximas fechas ▾'; });
+  mas.addEventListener('click', function () { var abre = lista.hidden; lista.hidden = !abre; mas.setAttribute('aria-expanded', abre); });
 
   var actual = null, pose = 0, cuentaPose = 0;
+  function caja(n, et) { return '<span><b>' + n + '</b><small>' + et + '</small></span>'; }
   function pintar() {
     var t = ahora(), l = proximas(t), p = l[0], hoy0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
     var esHoy = p.d.getTime() === hoy0.getTime();
     if (actual !== p.e) {
       actual = p.e; pose = 0;
       $('.roga-ico').textContent = p.e.ico;
+      casa.classList.toggle('roga-navidad', p.e.n === 'Navidad');
       lista.innerHTML = l.slice(0, 6).map(function (x) { return '<li><span>' + x.e.ico + '</span><b>' + x.e.n + '</b><small>' + x.d.getDate() + ' de ' + MESES[x.d.getMonth()] + '</small></li>'; }).join('');
     }
     // Si hay dos poses (Navidad: arbolito y pesebre), se turnan cada 6 segundos
     if (cuentaPose++ % 6 === 0) { $('.roga-bot').src = IMG(p.e.img[pose % p.e.img.length]); pose++; }
-    $('.roga-hace').textContent = esHoy ? p.e.hoy : p.e.hace + '…';
-    if (esHoy) { $('.roga-cuenta').textContent = '¡Es hoy! ' + p.e.ico; $('.roga-para').textContent = p.e.n; }
+    $('.roga-globo').textContent = esHoy ? p.e.hoy : p.e.hace + '…';
+    if (esHoy) { $('.roga-cuenta').innerHTML = '<span class="roga-hoy">¡Es hoy! ' + p.e.ico + '</span>'; $('.roga-para').textContent = p.e.n; }
     else {
-      var s = Math.max(0, Math.floor((p.d - t) / 1000)), dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
-      $('.roga-cuenta').innerHTML = (dd ? '<b>' + dd + '</b>' + (dd === 1 ? ' día ' : ' días ') : '') + '<b>' + dos(hh) + ':' + dos(mm) + ':' + dos(ss) + '</b>';
-      $('.roga-para').textContent = 'para ' + p.e.n + ' · ' + p.d.getDate() + ' de ' + MESES[p.d.getMonth()];
+      var s = Math.max(0, Math.floor((p.d - t) / 1000));
+      $('.roga-cuenta').innerHTML = caja(Math.floor(s / 86400), 'días') + caja(dos(Math.floor(s % 86400 / 3600)), 'horas') + caja(dos(Math.floor(s % 3600 / 60)), 'min') + caja(dos(s % 60), 'seg');
+      $('.roga-para').textContent = p.e.ico + ' ' + p.e.n + ' · ' + p.d.getDate() + ' de ' + MESES[p.d.getMonth()];
     }
-    $('.roga-reloj').textContent = DIAS[t.getDay()] + ' ' + t.getDate() + ' de ' + MESES[t.getMonth()] + ' · ' + dos(t.getHours()) + ':' + dos(t.getMinutes()) + ':' + dos(t.getSeconds());
+    $('.roga-reloj').textContent = DIAS[t.getDay()] + ' ' + t.getDate() + '/' + (t.getMonth() + 1) + ' · ' + dos(t.getHours()) + ':' + dos(t.getMinutes());
   }
   pintar(); setInterval(pintar, 1000);
 })();
