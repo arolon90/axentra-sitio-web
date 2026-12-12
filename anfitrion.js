@@ -153,13 +153,19 @@
     pose('orgulloso'); gesto();
     await decir('(Son unos genios mis jefes 😎)', 'izq');
     callar();
-    var nav = document.querySelector('[data-ar-menu]');
-    if (nav && !cortado && getComputedStyle(nav).display !== 'none') {
+    var nav = document.querySelector('[data-ar-menu]'), esBoton = false;
+    if (nav && getComputedStyle(nav).display === 'none') {
+      // En el celular el menú está escondido: Arandu señala el botón ☰
+      nav = document.querySelector('.menu-boton'); esBoton = true;
+      if (nav && getComputedStyle(nav).display === 'none') nav = null;
+    }
+    if (nav && !cortado) {
       var n = centroDe(nav); pose('vuela', true);
-      await mover({ x: n.x - n.r.width * .25, y: n.r.bottom + 150, s: .8, r: 0 }, 800);
+      await mover(esBoton ? { x: Math.min(n.x - 30, W - 80), y: n.r.bottom + 75, s: .6, r: 0 } : { x: n.x - n.r.width * .25, y: n.r.bottom + 150, s: .8, r: 0 }, 800);
       pose('senala-arriba'); aterrizar(); nav.classList.add('ar-resalta');
-      await decir('¿En qué te puedo ayudar? Acá arriba tenés el menú con todo lo que hacemos.', 'izq');
-      nav.classList.remove('ar-resalta'); callar();
+      var cab = esBoton && nav.closest('header'); if (cab) cab.classList.add('ar-sobre');
+      await decir(esBoton ? '¿En qué te puedo ayudar? Tocá este botón de acá arriba y vas a ver todo lo que hacemos.' : '¿En qué te puedo ayudar? Acá arriba tenés el menú con todo lo que hacemos.', 'izq');
+      nav.classList.remove('ar-resalta'); if (cab) cab.classList.remove('ar-sobre'); callar();
     } else if (!cortado) {
       pose('senala-arriba');
       await decir('¿En qué te puedo ayudar? En el menú de arriba tenés todo lo que hacemos.', 'izq'); callar();
