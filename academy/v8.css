@@ -190,8 +190,8 @@ footer a { color: var(--suave); }
   .panel svg.icono { width: 54px; height: 54px; right: 18px; top: 18px; }
   .industrias { grid-template-columns: 1fr; }
   .marca { flex-direction: column; align-items: flex-start; gap: 3px; }
-  .marca span { display: block; font-size: 0; padding: 0; border: 0; line-height: 1; }
-  .marca span::after { content: "ACADEMY"; font: 800 .74rem/1 var(--titulos); letter-spacing: .42em; color: #0056FF; }
+  .marca span { display: block; width: 130px; box-sizing: border-box; padding: 0 9px 0 32px; text-align: center; font-size: 0; border: 0; line-height: 1; }
+  .marca span::after { content: "ACADEMY"; display: inline-block; margin-right: -.32em; font: 800 .74rem/1 var(--titulos); letter-spacing: .32em; color: #3A4250; }
 }
 .panel { background: linear-gradient(160deg, #FFFFFF, #F1F5FA); }
 .portada .ancho { padding-block: 36px 8px; }
