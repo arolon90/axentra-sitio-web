@@ -86,7 +86,7 @@
     '</div>';
   lugar.appendChild(casa);
   // En la computadora flota sobre toda la página (va al final del body); en el celular queda en la portada
-  var casaPortada = lugar.parentNode, pc = matchMedia('(min-width: 1281px)');
+  var casaPortada = lugar.parentNode, pc = matchMedia('(min-width: 1400px)');
   function ubicar() { var destino = pc.matches ? document.body : casaPortada; if (lugar.parentNode !== destino) destino.appendChild(lugar); }
   ubicar(); if (pc.addEventListener) pc.addEventListener('change', ubicar); else if (pc.addListener) pc.addListener(ubicar);
   var $ = function (s) { return casa.querySelector(s); };
