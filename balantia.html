@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BalantIA · AXENTRA</title>
-<meta name="description" content="BalantIA: agentes contables para estudios, by AXENTRA AI Paraguay.">
+<title>BalantIA · Sistema contable para estudios · AXENTRA</title>
+<meta name="description" content="BalantIA: sistema contable para estudios de Paraguay. IVA, contabilidad y vencimientos de todos tus clientes en un solo lugar, by AXENTRA AI Paraguay.">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="anfitrion.css">
 </head>
-<body>
+<body class="au-pag bl-pag">
 <header class="barra">
   <div class="ancho">
     <a class="marca" href="index.html" aria-label="AXENTRA AI Paraguay, inicio"><img src="img/axentra-logo-blanco.png" alt="AXENTRA" width="180" height="40"></a>
@@ -19,32 +19,56 @@
 </header>
 
 <main>
-<section class="interior-cab"><div class="ancho"><p class="eti" style="color:#5FD6EC">Producto propio de AXENTRA</p><h1>Balant<span class="grad">IA.</span></h1><p>Agentes contables para estudios. Un sistema en la nube donde el estudio gestiona a todos sus clientes en un solo lugar: comprobantes, impuestos, contabilidad y vencimientos. Los agentes hacen el trabajo repetitivo; el contador revisa y firma.</p></div></section>
-<section class="bloque"><div class="ancho">
-  <div class="cab entra"><p class="eti">Qué hace hoy</p><h2>Todo el estudio, <span class="grad">en una pantalla.</span></h2></div>
-  <div class="servicios">
-    <div class="servicio entra"><h3>Inicio</h3><p>Vencidos, lo que vence en 7 días, lo que marcó el agente y el avance del mes por cliente.</p></div>
-    <div class="servicio entra"><h3>Clientes</h3><p>Cartera con semáforo rojo, amarillo y verde, con el RUC validado.</p></div>
-    <div class="servicio entra"><h3>Agente Fiscal</h3><p>Importás la planilla de Marangatu, revisás lo que propone el agente y confirmás.</p></div>
-    <div class="servicio entra"><h3>Documentos</h3><p>Libros IVA, el archivo de la RG 90 y el borrador del Formulario 120.</p></div>
-    <div class="servicio entra"><h3>Contabilidad</h3><p>Plan de cuentas por cliente, asientos automáticos, libros y estados contables, y cierre del ejercicio.</p></div>
-    <div class="servicio entra"><h3>Vencimientos</h3><p>Calendario de la DNIT por terminación de RUC, con días inhábiles.</p></div>
-  </div>
-  <div class="capturas">
-    <figure class="entra"><img src="img/balantia/02-inicio.webp" alt="Pantalla de inicio de BalantIA" loading="lazy"><figcaption>El inicio del estudio</figcaption></figure>
-    <figure class="entra"><img src="img/balantia/03-clientes.webp" alt="Cartera de clientes en BalantIA" loading="lazy"><figcaption>La cartera de clientes</figcaption></figure>
-    <figure class="entra"><img src="img/balantia/10-vencimientos.webp" alt="Calendario de vencimientos en BalantIA" loading="lazy"><figcaption>Los vencimientos de la DNIT</figcaption></figure>
-    <figure class="entra"><img src="img/balantia/08-estados.webp" alt="Estados contables en BalantIA" loading="lazy"><figcaption>Los estados contables</figcaption></figure>
-  </div>
-  <p class="aviso entra">BalantIA está en su primera versión y se muestra con datos de demostración. Si tenés un estudio contable, escribinos y te la mostramos.</p>
-</div></section>
-<section class="bloque cierre">
-  <div class="ancho">
-    <h2>¿Hablamos de <span class="grad">tu empresa?</span></h2>
-    <p>Contanos qué necesitás. Te responde una persona del equipo, o empezá charlando con Arandu.</p>
-    <div class="acciones"><a class="boton lleno" href="https://wa.me/595985407809?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20AXENTRA" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="boton linea" href="#" onclick="window.Arandu && Arandu.abrirChat(); return false;">Hablar con Arandu</a></div>
+<section class="au-hero bl-hero">
+  <canvas class="red" aria-hidden="true"></canvas>
+  <div class="ancho au-cab-grid bl-hero-grid">
+    <div class="au-hero-txt"><p class="au-eti-luz">Producto propio · Para estudios contables de Paraguay</p><h1>Balant<span class="grad">IA</span></h1><p class="bl-lema">El IVA, la contabilidad y los vencimientos de <b>todos tus clientes</b>, en un solo lugar.</p><p>El Agente Fiscal hace lo repetitivo, Arandu AI lee tus facturas de papel y responde lo que le preguntes. <b>Vos revisás y firmás.</b></p>
+      <div class="au-chips"><span>Libro IVA</span><span>RG 90</span><span>Formulario 120</span><span>Diario y Mayor</span><span>Vencimientos</span></div>
+      <div class="acciones"><a class="boton lleno" href="https://balantia.axentra-ai.com.py/probar" target="_blank" rel="noopener">Probá 7 días gratis</a><a class="boton linea" href="https://wa.me/595985407809?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20BalantIA" target="_blank" rel="noopener">Pedí una demostración</a></div>
+      <p class="bl-nota">Sin tarjeta y sin compromiso. Si te gusta, seguís con tus datos.</p></div>
+    <div class="bl-lectura" aria-hidden="true">
+      <div class="bl-factura"><img src="img/balantia/portada-factura.webp" alt=""><i class="bl-escaner"></i></div>
+      <div class="bl-leido"><p class="bl-leido-t"><span class="au-punto"></span> Arandu AI · leyendo la factura…</p>
+        <dl><div style="--k:0"><dt>Proveedor</dt><dd>Bulonería Don Cirilo</dd></div><div style="--k:1"><dt>RUC</dt><dd>4455321-8</dd></div><div style="--k:2"><dt>Timbrado</dt><dd>15123456</dd></div><div style="--k:3"><dt>Número</dt><dd>001-001-0000418</dd></div><div style="--k:4"><dt>Total</dt><dd>Gs. 1.281.000</dd></div><div style="--k:5"><dt>IVA 10 %</dt><dd>116.455</dd></div></dl>
+        <p class="bl-cert"><span>Por certificar</span><small>Datos de ejemplo</small></p></div>
+      <img class="bl-bot" src="img/arandu/robot-hoja.webp" alt="">
+    </div>
   </div>
 </section>
+
+<section class="au-blk" id="dolores"><div class="ancho">
+  <div class="cab entra"><p class="eti">¿Te suena?</p><h2>Los dolores de todos los meses, <span class="grad">resueltos.</span></h2><p class="b">Lo que hoy le lleva horas a tu estudio, y cómo queda con BalantIA.</p></div>
+  <div class="bl-dolores"><article class="bl-dolor entra"><p class="bl-q">¿Pasás el Excel de Marangatu a tu planilla, cliente por cliente?</p><div class="bl-ac"><div class="bl-antes"><small>Hoy</small><p>Copiás fila por fila y mirás a ojo que no se repita ninguna.</p></div><div class="bl-con"><small>Con BalantIA</small><p>Subís el archivo como lo bajaste: en segundos está cargado, sin repetidos y con la propuesta del agente.</p></div></div><figure><img src="img/balantia/f-marangatu.webp" alt="Importación del Excel de Marangatu en BalantIA" loading="lazy"></figure></article><article class="bl-dolor entra"><p class="bl-q">¿Tenés que tipear cientos de facturas de papel?</p><div class="bl-ac"><div class="bl-antes"><small>Hoy</small><p>Abrís la foto que te mandó el cliente por WhatsApp y tipeás timbrado, número, RUC, fecha y montos.</p></div><div class="bl-con"><small>Con BalantIA</small><p>Subís las fotos juntas: Arandu AI completa los campos y vos mirás solo lo que marcó.</p></div></div><figure><img src="img/balantia/f-mes.webp" alt="El mes de un cliente en BalantIA" loading="lazy"></figure></article><article class="bl-dolor entra"><p class="bl-q">¿Revisás factura por factura buscando el repetido o el RUC mal escrito?</p><div class="bl-ac"><div class="bl-antes"><small>Hoy</small><p>Buscás el proveedor, te acordás de la cuenta y mirás el RUC a ojo.</p></div><div class="bl-con"><small>Con BalantIA</small><p>La cuenta ya está propuesta y lo raro ya está marcado. Confirmás con S o corregís con N.</p></div></div><figure><img src="img/balantia/f-agente.webp" alt="Revisión con el Agente Fiscal" loading="lazy"></figure></article><article class="bl-dolor entra"><p class="bl-q">¿Armás el libro y el F120 a mano todos los meses?</p><div class="bl-ac"><div class="bl-antes"><small>Hoy</small><p>Copiás los totales del libro al F120 casilla por casilla y armás la RG 90 aparte.</p></div><div class="bl-con"><small>Con BalantIA</small><p>Bajás el Libro IVA, el ZIP de la RG 90 y el borrador del F120, ya armados.</p></div></div><figure><img src="img/balantia/f-documentos.webp" alt="Libros IVA, RG 90 y Formulario 120" loading="lazy"></figure></article><article class="bl-dolor entra"><p class="bl-q">¿Te da miedo que se te pase un vencimiento?</p><div class="bl-ac"><div class="bl-antes"><small>Hoy</small><p>El calendario de la DNIT impreso y una lista de clientes por terminación de RUC.</p></div><div class="bl-con"><small>Con BalantIA</small><p>Cada cliente con su fecha según su RUC, con feriados y traslados, y lo vencido arriba de todo.</p></div></div><figure><img src="img/balantia/f-vencimientos.webp" alt="Vencimientos de la cartera" loading="lazy"></figure></article><article class="bl-dolor entra"><p class="bl-q">¿El cierre del ejercicio te come diciembre?</p><div class="bl-ac"><div class="bl-antes"><small>Hoy</small><p>Refundiciones a mano, saldos que no pasan y el miedo a que alguien toque un año cerrado.</p></div><div class="bl-con"><small>Con BalantIA</small><p>Cinco pasos en orden, con el asiento propuesto y el ejercicio bloqueado al final.</p></div></div><figure><img src="img/balantia/f-cierre.webp" alt="Cierre del ejercicio guiado" loading="lazy"></figure></article></div>
+</div></section>
+
+<section class="au-blk"><div class="ancho">
+  <div class="cab entra"><p class="eti">Cómo funciona</p><h2>Tu mes, <span class="grad">en 5 pasos.</span></h2></div>
+  <ol class="au-linea bl-linea"><li class="entra"><span>1</span><h3>Entran los comprobantes</h3><p>El Excel de Marangatu tal cual lo bajás, los XML o las fotos de las facturas de papel.</p></li><li class="entra"><span>2</span><h3>El Agente Fiscal los revisa</h3><p>Propone el impuesto y la cuenta, y marca repetidos, RUC mal escritos y fechas fuera del mes. Con reglas fijas y el motivo a la vista.</p></li><li class="entra"><span>3</span><h3>Vos decidís, uno por uno</h3><p>«Sí, está bien» o «No, hay que corregir». Nada entra en los libros sin tu sí.</p></li><li class="entra"><span>4</span><h3>Salen los libros, la RG 90 y el F120</h3><p>Libro IVA en PDF y Excel, el ZIP de la RG 90 y el borrador del F120 casilla por casilla.</p></li><li class="entra"><span>5</span><h3>Presentás y queda registrado</h3><p>Con su número de orden, la constancia, quién la registró y el historial de rectificativas.</p></li></ol>
+</div></section>
+
+<section class="au-blk" id="funcionalidades"><div class="ancho">
+  <div class="cab entra"><p class="eti">Funcionalidades</p><h2>Todo lo que necesita <span class="grad">tu estudio.</span></h2><p class="b">16 funcionalidades, desde que entra el comprobante hasta el cierre del ejercicio.</p></div>
+  <div class="bl-func"><div class="bl-grupo entra"><p class="bl-g"><span>📥</span>Cómo entran los comprobantes</p><ul><li><b>Importar de Marangatu</b><small>El Excel, tal cual lo bajás, cargado y revisado.</small></li><li><b>Facturas electrónicas en XML</b><small>Qué compró de verdad tu cliente, ítem por ítem.</small></li><li><b>Fotos de facturas de papel</b><small>La factura de papel, sin tipearla.</small></li><li><b>Carga a mano y planillas propias</b><small>El comprobante suelto o tu planilla también entran.</small></li></ul></div><div class="bl-grupo entra"><p class="bl-g"><span>🔎</span>Revisión</p><ul><li><b>Agente Fiscal</b><small>Lo raro, marcado antes de que lo vea la DNIT.</small></li></ul></div><div class="bl-grupo entra"><p class="bl-g"><span>🧾</span>Impuestos</p><ul><li><b>Libros IVA, RG 90 y Formulario 120</b><small>Desde el mismo lugar, sin volver a tipear.</small></li><li><b>Retenciones recibidas</b><small>La casilla 52, sumada sola.</small></li><li><b>Presentaciones y rectificativas</b><small>Cada presentación con su constancia y quién la registró.</small></li></ul></div><div class="bl-grupo entra"><p class="bl-g"><span>📚</span>Contabilidad</p><ul><li><b>Plan de cuentas y asientos</b><small>Cada cliente con su plan, y los asientos que salen solos.</small></li><li><b>Libro Diario y Libro Mayor</b><small>Con el membrete de tu estudio, listos para bajar.</small></li><li><b>Sumas y saldos y estados financieros</b><small>El balance al día, sin juntar planillas.</small></li><li><b>Cierre del ejercicio</b><small>Guiado paso por paso.</small></li></ul></div><div class="bl-grupo entra"><p class="bl-g"><span>📅</span>Vencimientos</p><ul><li><b>Cartera con semáforo</b><small>Quién está atrasado y quién lo lleva, de un vistazo.</small></li><li><b>Vencimientos</b><small>Del 7 al 25, cada vencimiento de tu cartera a la vista.</small></li></ul></div><div class="bl-grupo entra"><p class="bl-g"><span>✨</span>Arandu AI</p><ul><li><b>Chat de Arandu AI</b><small>Preguntale a tu cartera como a un colega.</small></li></ul></div><div class="bl-grupo entra"><p class="bl-g"><span>👥</span>Estudio</p><ul><li><b>Equipo, roles y varios estudios</b><small>Cada uno ve lo suyo. Vos ves todo.</small></li></ul></div></div>
+  <div class="bl-capturas">
+    <figure class="entra"><img src="img/balantia/f-cartera.webp" alt="Cartera de clientes con semáforo" loading="lazy"><figcaption>Cartera con semáforo</figcaption></figure>
+    <figure class="entra"><img src="img/balantia/f-estados.webp" alt="Estados contables en BalantIA" loading="lazy"><figcaption>Estados contables</figcaption></figure>
+    <figure class="entra"><img src="img/balantia/chat.webp" alt="Chat de Arandu AI" loading="lazy"><figcaption>Chat de Arandu AI</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="au-blk"><div class="ancho au-dos">
+  <div class="au-texto entra"><p class="eti">Por qué confiar</p><h2>Hecho con <span class="grad">cuidado contable.</span></h2><p class="b">Por AXENTRA AI Paraguay, para la normativa de la DNIT, y en alianza con Dino Labs para la factura electrónica.</p>
+    <p class="bl-no-t">Lo que BalantIA <b>no</b> hace:</p><ul class="bl-no"><li>No presenta ante la DNIT</li><li>No te pide la clave de Marangatu de tus clientes</li><li>No confirma nada solo</li><li>La IA no cambia tus datos</li><li>No mezcla estudios</li><li>No te ata con contratos</li><li>No reemplaza al contador</li></ul></div>
+  <div class="bl-resp"><div class="entra"><b>✅</b><h3>F120</h3><p>El borrador del Formulario 120 se controló contra una declaración real presentada en Marangatu, y lo revisó un contador.</p></div><div class="entra"><b>📜</b><h3>Normativa</h3><p>Plazos, casillas y formularios salen de la normativa de la DNIT. Lo no verificado se marca «a confirmar» y no se usa.</p></div><div class="entra"><b>📅</b><h3>Vencimientos</h3><p>El calendario perpetuo de la DNIT por terminación de RUC, con los feriados de la Ley 7544/2025.</p></div><div class="entra"><b>🧪</b><h3>Pruebas</h3><p>Antes de cada cambio, cientos de pruebas vuelven a calcular IVA, libros, vencimientos y asientos.</p></div><div class="entra"><b>🔒</b><h3>Tus datos</h3><p>Cada estudio ve solo lo suyo, no guardamos claves de Marangatu y hay copia de seguridad todos los días.</p></div><div class="entra"><b>🕑</b><h3>Historial</h3><p>Cada comprobante guarda sus datos originales y quién cambió qué, cuándo y de qué a qué.</p></div></div>
+</div></section>
+
+<section class="au-blk bl-final"><div class="ancho">
+  <div class="bl-cta entra">
+    <img src="img/arandu/robot-pulgar.webp" alt="" loading="lazy">
+    <div><h2>Probalo con <span class="grad">tus propios comprobantes.</span></h2><p>7 días gratis, sin tarjeta. Incluye 10 clientes, 5 personas, fotos de facturas sin límite y 200 preguntas a Arandu AI. Si te gusta, seguís con tus datos: no se pierde nada.</p>
+      <div class="acciones"><a class="boton lleno" href="https://balantia.axentra-ai.com.py/probar" target="_blank" rel="noopener">Empezar la prueba gratis</a><a class="boton linea" href="https://wa.me/595985407809?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20BalantIA" target="_blank" rel="noopener">Pedí una demostración</a><a class="boton linea" href="https://balantia.axentra-ai.com.py" target="_blank" rel="noopener">Ir al sitio de BalantIA</a></div></div>
+  </div>
+</div></section>
 </main>
 <footer><div class="ancho"><span>© AXENTRA AI Paraguay · IA · Sistemas · Formación</span><span class="pie-links"><a href="contacto.html">Contacto</a><a href="preguntas.html">Preguntas frecuentes</a><a href="arandu-ai.html">Arandu AI</a><a href="admin/">Ingresar</a></span></div></footer>
 <script src="sitio.js"></script>
