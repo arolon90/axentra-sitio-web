@@ -670,6 +670,8 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 
 /* Celular (Safari del iPhone): sin filtros sobre el texto con degradado */
 @media (max-width: 900px), (hover: none) {
-  .p2-grande { filter: none !important; animation: p2-entra-cel .9s ease both, p2-brillo 6s ease-in-out 1.6s infinite; }
+  .p2-grande { filter: none !important; animation: p2-entra-cel .9s ease both, titulo-destello 6s ease-in-out 1.6s infinite !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; text-shadow: 0 0 24px rgba(0, 196, 224, .45); }
 }
 @keyframes p2-entra-cel { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@keyframes titulo-destello { 0%, 70%, 100% { text-shadow: 0 0 24px rgba(0, 196, 224, .45); -webkit-text-fill-color: #fff; } 82% { text-shadow: 0 0 10px #fff, 0 0 28px #00C4E0, 0 0 60px rgba(0, 120, 255, .9); -webkit-text-fill-color: #E6FBFF; } }

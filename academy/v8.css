@@ -189,7 +189,9 @@ footer a { color: var(--suave); }
   .panel { padding: 24px 22px; }
   .panel svg.icono { width: 54px; height: 54px; right: 18px; top: 18px; }
   .industrias { grid-template-columns: 1fr; }
-  .marca span { display: none; }
+  .marca { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .marca span { display: block; width: 130px; box-sizing: border-box; padding: 0 9px 0 32px; text-align: center; font-size: 0; border: 0; line-height: 1; }
+  .marca span::after { content: "ACADEMY"; display: inline-block; margin-right: -.32em; font: 800 .74rem/1 var(--titulos); letter-spacing: .32em; color: #3A4250; }
 }
 .panel { background: linear-gradient(160deg, #FFFFFF, #F1F5FA); }
 .portada .ancho { padding-block: 36px 8px; }
@@ -903,6 +905,22 @@ html, body { scroll-behavior: auto; }
 
 /* Celular (sobre todo Safari del iPhone): el texto con degradado no admite desenfoque ni sombra con filtro: queda borroso */
 @media (max-width: 900px), (hover: none) {
-  .portada h1 .academy { filter: none !important; animation: academy-entra-cel .9s ease both, academy-brillo 6s ease-in-out 1.6s infinite; text-shadow: none; }
+  .portada h1 .academy { filter: none !important; animation: academy-entra-cel .9s ease both, titulo-destello 6s ease-in-out 1.6s infinite !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; text-shadow: 0 0 24px rgba(0, 196, 224, .45); }
 }
 @keyframes academy-entra-cel { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Botón para volver al sitio de AXENTRA */
+.barra nav a.volver-ax { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--marino); color: #fff; font-weight: 700; margin-right: 6px; }
+.barra nav a.volver-ax:hover { background: var(--azul); color: #fff; }
+@media (max-width: 1000px) { .barra nav a.volver-ax { justify-content: center; margin: 0 0 6px; padding: 12px 14px; } }
+
+@keyframes titulo-destello { 0%, 70%, 100% { text-shadow: 0 0 24px rgba(0, 196, 224, .45); -webkit-text-fill-color: #fff; } 82% { text-shadow: 0 0 10px #fff, 0 0 28px #00C4E0, 0 0 60px rgba(0, 120, 255, .9); -webkit-text-fill-color: #E6FBFF; } }
+
+/* Celular: botón de menú claro, sin aplastarse */
+@media (max-width: 1000px) {
+  .menu-boton { flex-shrink: 0; width: 44px; height: 44px; background: var(--marino); color: #fff; border-color: var(--marino); font-size: 1.25rem; }
+  .barra .boton.mini { padding: 9px 14px; font-size: .86rem; flex-shrink: 0; }
+}
+@media (max-width: 420px) { .barra .ancho { gap: 14px; } .barra .boton.mini { padding: 8px 12px; } }
+@media (max-width: 374px) { .barra .ancho { gap: 8px; } .barra .boton.mini { padding: 7px 10px; font-size: .8rem; } .marca img { height: 24px; } .marca span { width: 111px; padding: 0 8px 0 27px; } .marca span::after { font-size: .64rem; } }
+@media (max-width: 350px) { .pausa { display: none; } .barra .ancho { gap: 12px; } }

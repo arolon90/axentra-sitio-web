@@ -31,8 +31,8 @@
 .navidad .ar-gorro { display: block; }
 
 /* Globo de diálogo */
-.ar-globo { position: absolute; max-width: min(340px, calc(100vw - 32px)); padding: 16px 18px 14px; border-radius: 22px; background: #fff; color: #001F40; font: 600 1.02rem/1.45 "AX Texto", system-ui, sans-serif; box-shadow: 0 20px 50px rgba(0, 20, 50, .35), 0 0 0 2px rgba(0, 196, 224, .5); opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1); pointer-events: auto; }
-.ar-globo.visible { opacity: 1; transform: none; }
+.ar-globo { position: absolute; max-width: min(340px, calc(100vw - 32px)); padding: 16px 18px 14px; border-radius: 22px; background: #fff; color: #001F40; font: 600 1.02rem/1.45 "AX Texto", system-ui, sans-serif; box-shadow: 0 20px 50px rgba(0, 20, 50, .35), 0 0 0 2px rgba(0, 196, 224, .5); opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.ar-globo.visible { opacity: 1; transform: none; pointer-events: auto; }
 .ar-globo b.ar-nombre { display: block; font: 800 .78rem "AX Titulos", system-ui, sans-serif; letter-spacing: .08em; color: #0056FF; margin-bottom: 4px; }
 .ar-globo .ar-texto { min-height: 1.45em; }
 .ar-globo .ar-cursor { display: inline-block; width: 2px; height: 1em; background: #00C4E0; vertical-align: -2px; margin-left: 2px; animation: ar-parpadeo .8s steps(1) infinite; }
