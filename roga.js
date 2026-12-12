@@ -58,6 +58,8 @@
   casa.className = 'roga'; casa.setAttribute('aria-label', 'Arandu Róga, la casa de Arandu: la próxima fecha especial');
   // La casita: techo con cartel, chimenea con humo, ventana con luz y Arandu en la puerta
   casa.innerHTML =
+    '<button class="roga-min" type="button" aria-label="Minimizar Arandu Róga" title="Minimizar">–</button>' +
+    '<button class="roga-pildora" type="button" aria-label="Abrir Arandu Róga"><span class="roga-pildora-ico">🏠</span><span class="roga-pildora-txt"></span></button>' +
     '<div class="roga-escena">' +
       '<p class="roga-globo"></p>' +
       '<svg class="roga-casa" viewBox="0 0 220 170" aria-hidden="true">' +
@@ -83,8 +85,22 @@
       '<ol class="roga-lista" hidden></ol>' +
     '</div>';
   lugar.appendChild(casa);
+  // En la computadora flota sobre toda la página (va al final del body); en el celular queda en la portada
+  var casaPortada = lugar.parentNode, pc = matchMedia('(min-width: 1281px)');
+  function ubicar() { var destino = pc.matches ? document.body : casaPortada; if (lugar.parentNode !== destino) destino.appendChild(lugar); }
+  ubicar(); if (pc.addEventListener) pc.addEventListener('change', ubicar); else if (pc.addListener) pc.addListener(ubicar);
   var $ = function (s) { return casa.querySelector(s); };
   var mas = $('.roga-mas'), lista = $('.roga-lista');
+  // Minimizar: queda una pastilla con la cuenta; se recuerda en este navegador
+  var leer = function () { try { return localStorage.getItem('roga-mini') === '1'; } catch (e) { return false; } };
+  var guardar = function (v) { try { localStorage.setItem('roga-mini', v ? '1' : '0'); } catch (e) {} };
+  function minimizar(v) { lugar.classList.toggle('roga-mini', v); guardar(v); }
+  if (leer()) lugar.classList.add('roga-mini');
+  $('.roga-min').addEventListener('click', function () { minimizar(true); });
+  $('.roga-pildora').addEventListener('click', function () { minimizar(false); });
+  // La fecha y la hora de hoy también van arriba, al lado de «Hablemos» (en la computadora)
+  var hora = document.createElement('span'); hora.className = 'roga-hora'; hora.setAttribute('aria-hidden', 'true');
+  var cab = document.querySelector('.barra .ancho'); if (cab) cab.appendChild(hora);
   mas.addEventListener('click', function () { var abre = lista.hidden; lista.hidden = !abre; mas.setAttribute('aria-expanded', abre); });
 
   var actual = null, pose = 0, cuentaPose = 0;
@@ -114,6 +130,9 @@
       $('.roga-para').textContent = p.e.ico + ' ' + p.e.n + ' · ' + p.d.getDate() + ' de ' + MESES[p.d.getMonth()];
     }
     $('.roga-reloj').textContent = DIAS[t.getDay()] + ' ' + t.getDate() + '/' + (t.getMonth() + 1) + ' · ' + dos(t.getHours()) + ':' + dos(t.getMinutes());
+    hora.textContent = '📅 ' + DIAS[t.getDay()] + ' ' + t.getDate() + '/' + (t.getMonth() + 1) + ' · ' + dos(t.getHours()) + ':' + dos(t.getMinutes());
+    if (esHoy) $('.roga-pildora-txt').textContent = p.e.ico + ' ¡Hoy es ' + p.e.n + '!';
+    else { var s2 = Math.max(0, Math.floor((p.d - t) / 1000)); $('.roga-pildora-txt').textContent = p.e.ico + ' ' + Math.floor(s2 / 86400) + 'd ' + dos(Math.floor(s2 % 86400 / 3600)) + ':' + dos(Math.floor(s2 % 3600 / 60)) + ':' + dos(s2 % 60); }
   }
   pintar(); setInterval(pintar, 1000);
 })();
