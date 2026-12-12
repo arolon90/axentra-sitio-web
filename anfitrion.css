@@ -1,0 +1,125 @@
+/* ===== Arandu AI, el anfitrión del sitio de AXENTRA ===== */
+.ar-escena { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.ar-escena.activa { pointer-events: auto; }
+.ar-velo { position: absolute; inset: 0; background: radial-gradient(60% 60% at 70% 50%, rgba(0, 20, 50, .25), rgba(0, 8, 24, .55)); opacity: 0; transition: opacity .6s ease; }
+.ar-escena.activa .ar-velo { opacity: 1; }
+
+/* La puerta de luz */
+.ar-portal { position: absolute; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; pointer-events: none; transform: scale(0); opacity: 0; transition: transform .9s cubic-bezier(.2, .9, .2, 1.1), opacity .5s ease; }
+.ar-portal.abierto { transform: scale(1); opacity: 1; }
+.ar-portal i { position: absolute; inset: 0; border-radius: 50%; }
+.ar-portal i:nth-child(1) { background: radial-gradient(circle, rgba(191, 246, 255, .95) 0 8%, rgba(0, 196, 224, .55) 30%, rgba(0, 86, 255, .25) 55%, transparent 70%); filter: blur(4px); }
+.ar-portal i:nth-child(2) { border: 3px solid #00C4E0; box-shadow: 0 0 30px #00C4E0, inset 0 0 30px #00C4E0; animation: ar-gira 3s linear infinite; border-style: dashed; }
+.ar-portal i:nth-child(3) { inset: 26px; border: 2px solid rgba(191, 246, 255, .8); animation: ar-gira 2s linear infinite reverse; border-top-color: transparent; border-bottom-color: transparent; }
+@keyframes ar-gira { to { transform: rotate(360deg); } }
+
+/* El robot */
+.ar-robot { position: absolute; left: 0; top: 0; width: 190px; transform-origin: 50% 60%; will-change: transform; pointer-events: none; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .45)); }
+.ar-robot img { display: block; width: 100%; height: auto; }
+.ar-robot .ar-fuego { position: absolute; left: 50%; bottom: -26px; width: 70px; height: 70px; margin-left: -35px; opacity: 0; transition: opacity .3s ease; }
+.ar-robot.volando .ar-fuego { opacity: 1; }
+.ar-fuego i { position: absolute; bottom: 0; width: 18px; height: 60px; border-radius: 50% 50% 40% 40%; background: linear-gradient(180deg, #fff, #BFF6FF 20%, #00C4E0 55%, rgba(0, 86, 255, 0)); filter: blur(1px); transform-origin: top; animation: ar-llama .09s ease-in-out infinite alternate; }
+.ar-fuego i:first-child { left: 10px; } .ar-fuego i:last-child { right: 10px; animation-delay: .05s; }
+@keyframes ar-llama { to { transform: scaleY(.7) scaleX(.85); opacity: .8; } }
+.ar-robot.flota img { animation: ar-flota 3s ease-in-out infinite; }
+@keyframes ar-flota { 50% { transform: translateY(-8px) rotate(-2deg); } }
+.ar-robot.gesto img { animation: ar-gesto .6s ease-in-out 2; }
+@keyframes ar-gesto { 30% { transform: rotate(-8deg) scale(1.04); } 70% { transform: rotate(6deg); } }
+
+/* Gorro navideño dibujado sobre la cabeza */
+.ar-gorro { position: absolute; left: 22%; top: -12%; width: 62%; display: none; transform: rotate(-12deg); pointer-events: none; }
+.navidad .ar-gorro { display: block; }
+
+/* Globo de diálogo */
+.ar-globo { position: absolute; max-width: min(340px, calc(100vw - 32px)); padding: 16px 18px 14px; border-radius: 22px; background: #fff; color: #001F40; font: 600 1.02rem/1.45 "AX Texto", system-ui, sans-serif; box-shadow: 0 20px 50px rgba(0, 20, 50, .35), 0 0 0 2px rgba(0, 196, 224, .5); opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1); pointer-events: auto; }
+.ar-globo.visible { opacity: 1; transform: none; }
+.ar-globo b.ar-nombre { display: block; font: 800 .78rem "AX Titulos", system-ui, sans-serif; letter-spacing: .08em; color: #0056FF; margin-bottom: 4px; }
+.ar-globo .ar-texto { min-height: 1.45em; }
+.ar-globo .ar-cursor { display: inline-block; width: 2px; height: 1em; background: #00C4E0; vertical-align: -2px; margin-left: 2px; animation: ar-parpadeo .8s steps(1) infinite; }
+@keyframes ar-parpadeo { 50% { opacity: 0; } }
+.ar-saltar { position: fixed; right: 18px; top: 84px; z-index: 92; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); background: rgba(0, 20, 45, .6); color: #fff; font: 600 .85rem "AX Texto", system-ui, sans-serif; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.ar-escena.activa ~ .ar-saltar, .ar-saltar.visible { opacity: 1; pointer-events: auto; }
+
+/* Resaltado de lo que Arandu señala */
+.ar-resalta { position: relative; z-index: 91; border-radius: 14px; box-shadow: 0 0 0 4px rgba(0, 196, 224, .85), 0 0 40px rgba(0, 196, 224, .6); transition: box-shadow .3s ease; }
+
+/* Pixeles del teletransporte */
+.ar-pixeles { position: fixed; inset: 0; z-index: 93; pointer-events: none; }
+
+/* ===== El chat de la esquina ===== */
+.ar-chat-boton { position: fixed; right: 18px; bottom: 18px; z-index: 89; display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 0; background: linear-gradient(120deg, #001F40, #0A3A6B); color: #fff; font: 700 .95rem "AX Titulos", system-ui, sans-serif; cursor: pointer; box-shadow: 0 14px 34px rgba(0, 31, 64, .4), 0 0 0 2px rgba(0, 196, 224, .55); transform: translateY(120px); transition: transform .6s cubic-bezier(.2, .9, .2, 1.1); }
+.ar-chat-boton.visible { transform: none; }
+.ar-chat-boton .ar-cara { position: relative; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #E8F6FF, #9FC9F2); display: grid; place-items: center; overflow: visible; }
+.ar-chat-boton .ar-cara img { width: 46px; height: auto; animation: ar-flota 3s ease-in-out infinite; }
+.ar-chat-boton .ar-punto { position: absolute; right: 0; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #2EE59D; border: 2px solid #001F40; }
+.ar-chat-boton.llama { animation: ar-llamado 1s ease-in-out 3; }
+@keyframes ar-llamado { 50% { box-shadow: 0 14px 34px rgba(0, 31, 64, .4), 0 0 0 8px rgba(0, 196, 224, .5); transform: scale(1.06); } }
+.ar-chat-boton .ar-arbol { position: absolute; left: -30px; bottom: -4px; width: 34px; display: none; }
+.navidad .ar-chat-boton .ar-arbol { display: block; }
+.ar-chat-boton .ar-gorro-mini { position: absolute; left: 10px; top: -12px; width: 32px; display: none; transform: rotate(-14deg); }
+.navidad .ar-chat-boton .ar-gorro-mini { display: block; }
+
+.ar-chat { position: fixed; right: 18px; bottom: 90px; z-index: 95; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #F4F8FC; box-shadow: 0 30px 70px rgba(0, 20, 50, .4), 0 0 0 1px rgba(0, 86, 255, .2); transform: translateY(20px) scale(.97); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s ease; font-family: "AX Texto", system-ui, sans-serif; }
+.ar-chat.abierto { transform: none; opacity: 1; pointer-events: auto; }
+.ar-chat-cab { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: linear-gradient(120deg, #001F40, #0A3A6B); color: #fff; }
+.ar-chat-cab img { width: 40px; height: 40px; object-fit: contain; border-radius: 50%; background: #E8F6FF; padding: 3px; }
+.ar-chat-cab b { display: block; font: 800 1rem "AX Titulos", system-ui, sans-serif; }
+.ar-chat-cab small { color: #8FE3F2; font-size: .78rem; }
+.ar-chat-cab button { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.ar-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ar-msg { max-width: 86%; padding: 10px 13px; border-radius: 16px; line-height: 1.45; font-size: .95rem; animation: ar-msg .3s ease; }
+@keyframes ar-msg { from { opacity: 0; transform: translateY(6px); } }
+.ar-msg.bot { align-self: flex-start; background: #fff; color: #001F40; border: 1px solid #DCE6F2; border-bottom-left-radius: 6px; }
+.ar-msg.yo { align-self: flex-end; background: linear-gradient(120deg, #0056FF, #00A8D8); color: #fff; border-bottom-right-radius: 6px; }
+.ar-msg a { color: #0056FF; font-weight: 700; }
+.ar-msg.escribe { display: flex; gap: 4px; }
+.ar-msg.escribe i { width: 7px; height: 7px; border-radius: 50%; background: #8FA6C2; animation: ar-pts 1s infinite; }
+.ar-msg.escribe i:nth-child(2) { animation-delay: .15s; } .ar-msg.escribe i:nth-child(3) { animation-delay: .3s; }
+@keyframes ar-pts { 50% { transform: translateY(-4px); opacity: .4; } }
+.ar-opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.ar-opciones button, .ar-opciones a { padding: 7px 12px; border-radius: 999px; border: 1px solid #B9CDE6; background: #fff; color: #0A3A6B; font: 600 .85rem "AX Texto", system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+.ar-opciones button:hover, .ar-opciones a:hover { border-color: #00C4E0; background: #EAF9FD; }
+.ar-opciones .wa { background: #1FAF62; border-color: #1FAF62; color: #fff; }
+.ar-escribir { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #DCE6F2; background: #fff; }
+.ar-escribir input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid #C9D7E8; font: 500 .95rem "AX Texto", system-ui, sans-serif; }
+.ar-escribir button { padding: 0 16px; border-radius: 999px; border: 0; background: linear-gradient(120deg, #0056FF, #00C4E0); color: #fff; font: 700 .9rem "AX Titulos", system-ui, sans-serif; cursor: pointer; }
+.ar-chat-pie { padding: 0 12px 8px; background: #fff; font-size: .72rem; color: #8FA6C2; text-align: center; }
+
+@media (max-width: 640px) {
+  .ar-robot { width: 140px; }
+  .ar-chat-boton span.ar-txt { display: none; }
+  .ar-chat-boton { padding: 6px; }
+  .ar-chat { right: 12px; bottom: 84px; }
+  .ar-saltar { top: 74px; }
+}
+.ar-escena:not(.activa) .ar-robot { visibility: hidden; }
+/* Accesorios del calendario temático: se muestran si el tema los trae */
+.ar-gorro, .ar-chat-boton .ar-arbol, .ar-chat-boton .ar-gorro-mini { display: block; }
+.tema-corona .ar-gorro, .tema-reyes .ar-gorro { top: -8%; left: 24%; width: 56%; transform: rotate(-6deg); }
+.tema-sanjuan .ar-gorro { top: -6%; left: 10%; width: 82%; transform: rotate(-6deg); }
+.tema-anionuevo .ar-gorro { top: -24%; left: 30%; width: 42%; transform: rotate(-14deg); }
+.tema-anionuevo .ar-gorro { top: -14%; }
+
+/* ===== Vida con poses nuevas ===== */
+.ar-robot { width: 240px; }
+.ar-cuerpo { position: relative; }
+.ar-capa { display: block; width: 100%; height: auto; transition: opacity .16s ease; }
+.ar-capa-b { position: absolute; left: 0; top: 0; opacity: 0; }
+.ar-robot .ar-fuego { display: none; } /* las poses de vuelo ya traen sus propulsores */
+.ar-robot.sin-gorro .ar-gorro { display: none; }
+/* Respira: se estira y se encoge apenas, como un ser vivo */
+.ar-robot.flota .ar-cuerpo { animation: ar-respira 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes ar-respira { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, .985) translateY(1px); } }
+/* En el aire: se balancea y tiembla un poco por los propulsores */
+.ar-robot.en-aire .ar-cuerpo { animation: ar-aire .5s ease-in-out infinite alternate; }
+@keyframes ar-aire { from { transform: translateY(-3px) rotate(-1.5deg); } to { transform: translateY(3px) rotate(1.5deg); } }
+/* Al aterrizar: se aplasta y rebota (como en los dibujos animados) */
+.ar-robot.aterriza .ar-cuerpo { animation: ar-aterriza .6s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
+@keyframes ar-aterriza { 0% { transform: scale(1.06, .86); } 45% { transform: scale(.96, 1.06); } 100% { transform: none; } }
+/* Al hablar: la cabeza acompaña cada frase */
+.ar-robot.habla .ar-cuerpo { animation: ar-habla .34s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes ar-habla { from { transform: rotate(-1.6deg) translateY(0); } to { transform: rotate(1.6deg) translateY(-2px); } }
+/* Sombra en el piso: se achica cuando está en el aire */
+.ar-sombra { position: absolute; left: 18%; right: 18%; bottom: -6px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 10, 30, .45), transparent); transition: transform .4s ease, opacity .4s ease; }
+.ar-robot.en-aire .ar-sombra { transform: scale(.5) translateY(40px); opacity: .25; }
+@media (max-width: 640px) { .ar-robot { width: 180px; } }
