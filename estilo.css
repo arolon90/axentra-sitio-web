@@ -902,7 +902,7 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .roga-lista li { display: grid; grid-template-columns: 20px 1fr; column-gap: 4px; font-size: .7rem; color: #DCEBFA; }
 .roga-lista span { grid-row: span 2; } .roga-lista b { font-weight: 700; line-height: 1.2; } .roga-lista small { color: #8FA6C2; }
 @media (prefers-reduced-motion: reduce) { .roga *, .roga *::before { animation: none !important; } .roga-navidad .roga-luces circle { opacity: 1; } }
-@media (max-width: 1280px) {
+@media (max-width: 1399px) {
   .portada2 .ancho.p2 { padding-top: 330px; }
   .roga-lugar { top: 76px; left: 50%; right: auto; translate: -50% 0; }
   .roga { width: min(340px, calc(100vw - 28px)); display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 8px; align-items: end; }
@@ -917,8 +917,8 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .roga-ico[hidden] { display: none; }
 /* Arandu Róga flotante (computadora): bien a la derecha, se puede minimizar; la hora va arriba */
 .roga-min, .roga-pildora, .roga-hora { display: none; }
-@media (min-width: 1281px) {
-  .roga-lugar { position: fixed; top: 92px; right: 18px; z-index: 45; }
+@media (min-width: 1400px) {
+  .roga-lugar { position: fixed; top: 92px; right: 64px; z-index: 45; }
   .roga-min { display: grid; place-items: center; position: absolute; top: 34px; right: -6px; z-index: 3; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0, 196, 224, .6); background: #061830; color: #fff; font: 800 1rem/1 var(--titulos); cursor: pointer; }
   .roga-min:hover { background: #0A3A6B; }
   .roga-pie .roga-reloj { visibility: hidden; }
