@@ -211,7 +211,9 @@
     pose('hola-grande'); poner({ x: W * .5, y: H * .45, s: 1.1, r: 0 }); aterrizar(); gesto();
     await decir('¡Vamos a ' + nombre + '! Agarrate fuerte 🚀');
     callar(); pose('teletransporte'); await espera(450); await desarmar();
-    guardar('ar-llegada', nombre); location.href = url;
+    // La llegada se anuncia solo si el destino es de este mismo sitio (no al ir a BalantIA u otro dominio)
+    var mismoSitio = true; try { mismoSitio = new URL(url, location.href).origin === location.origin; } catch (e) {}
+    if (mismoSitio) guardar('ar-llegada', nombre); location.href = url;
   }
   async function llegar(nombre) {
     abrirEscena(false); mostrarBoton(false);
