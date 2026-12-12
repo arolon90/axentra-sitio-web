@@ -924,3 +924,16 @@ html, body { scroll-behavior: auto; }
 @media (max-width: 420px) { .barra .ancho { gap: 14px; } .barra .boton.mini { padding: 8px 12px; } }
 @media (max-width: 374px) { .barra .ancho { gap: 8px; } .barra .boton.mini { padding: 7px 10px; font-size: .8rem; } .marca img { height: 24px; } .marca span { width: 111px; padding: 0 8px 0 27px; } .marca span::after { font-size: .64rem; } }
 @media (max-width: 350px) { .pausa { display: none; } .barra .ancho { gap: 12px; } }
+
+/* Cátedras: lo básico, lo más avanzado y las buenas prácticas de cada nivel */
+.nq-panel.activa { grid-template-columns: 1fr; }
+.cat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cat-col { padding: 20px 20px 22px; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+.cat-eti { font: 800 1.02rem var(--titulos); color: #fff; display: flex; align-items: center; gap: 8px; }
+.cat-col ul { margin-top: 12px; display: grid; gap: 10px; list-style: none; padding: 0; }
+.cat-col li { position: relative; padding-left: 18px; font-size: .95rem; line-height: 1.45; color: #C9D7E8; }
+.cat-col li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: #5FD6EC; }
+.cat-avanzado { background: linear-gradient(160deg, rgba(0, 86, 255, .22), rgba(0, 196, 224, .08)); border-color: rgba(0, 196, 224, .35); }
+.cat-bp { background: rgba(95, 214, 236, .08); border-style: dashed; border-color: rgba(95, 214, 236, .45); }
+.cat-bp li::before { content: "✓"; width: auto; height: auto; background: none; top: 0; color: #5FD6EC; font-weight: 800; font-size: .9rem; }
+@media (max-width: 900px) { .cat { grid-template-columns: 1fr; } }
