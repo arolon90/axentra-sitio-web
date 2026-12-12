@@ -667,3 +667,9 @@ html { scroll-padding-top: 130px; }
 @media (max-width: 980px) { .areas, .etapas { grid-template-columns: 1fr 1fr; } .flujo { grid-template-columns: 1fr; } .flujo li + li::before { content: "↓"; left: 50%; top: -14px; } .ents, .normas { grid-template-columns: 1fr 1fr; } .pant, .pant.inv { grid-template-columns: 1fr; } .pant.inv img { order: 0; } .antes-desp { grid-template-columns: 1fr; } .flecha { transform: rotate(90deg); justify-self: center; } }
 @media (max-width: 560px) { .areas, .etapas, .ents, .normas { grid-template-columns: 1fr; } .subnav { top: 58px; } }
 footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-links a { color: #8FA6C2; text-decoration: none; } footer .pie-links a:hover { color: #fff; }
+
+/* Celular (Safari del iPhone): sin filtros sobre el texto con degradado */
+@media (max-width: 900px), (hover: none) {
+  .p2-grande { filter: none !important; animation: p2-entra-cel .9s ease both, p2-brillo 6s ease-in-out 1.6s infinite; }
+}
+@keyframes p2-entra-cel { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
