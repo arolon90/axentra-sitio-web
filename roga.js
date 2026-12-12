@@ -101,7 +101,7 @@
     // El día de la fecha: pulgar arriba todo el día. Preparándola: sus poses. Si no: cambia entre todas sus poses.
     var poses = esHoy ? ['robot-pulgar'] : prepara ? p.e.img : POSES;
     if (cuentaPose++ % 6 === 0) { $('.roga-bot').src = IMG(poses[pose % poses.length]); pose++; }
-    $('.roga-globo').textContent = esHoy ? p.e.hoy : prepara ? p.e.hace + '…' : 'En casa, esperando ' + (p.e.n.indexOf('Día') === 0 ? 'el ' : '') + p.e.n + ' ' + p.e.ico;
+    $('.roga-globo').textContent = esHoy ? p.e.hoy : prepara ? p.e.hace + '…' : 'En casa, esperando la próxima fecha: ' + p.e.n + ' ' + p.e.ico;
     var cartel = esHoy && p.e.c ? p.e.c : 'ARANDU RÓGA', ct = $('.roga-cartel');
     if (ct.textContent !== cartel) { ct.textContent = cartel; ct.setAttribute('textLength', Math.min(118, cartel.length * 9)); }
     casa.classList.toggle('roga-fiesta', esHoy);
