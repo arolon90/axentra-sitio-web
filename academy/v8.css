@@ -906,3 +906,8 @@ html, body { scroll-behavior: auto; }
   .portada h1 .academy { filter: none !important; animation: academy-entra-cel .9s ease both, academy-brillo 6s ease-in-out 1.6s infinite; text-shadow: none; }
 }
 @keyframes academy-entra-cel { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Botón para volver al sitio de AXENTRA */
+.barra nav a.volver-ax { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--marino); color: #fff; font-weight: 700; margin-right: 6px; }
+.barra nav a.volver-ax:hover { background: var(--azul); color: #fff; }
+@media (max-width: 1000px) { .barra nav a.volver-ax { justify-content: center; margin: 0 0 6px; padding: 12px 14px; } }
