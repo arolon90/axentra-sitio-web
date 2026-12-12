@@ -1,136 +1,91 @@
 <!doctype html>
-<html lang="es-PY">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXENTRA AI · Implementación de Odoo en Paraguay</title>
-<meta name="description" content="AXENTRA AI implementa Odoo en empresas paraguayas de todos los rubros: diagnóstico, normativa DNIT, facturación electrónica SIFEN, nómina con IPS, inteligencia de negocios y soporte.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="AXENTRA AI">
-<meta property="og:locale" content="es_PY">
-<meta property="og:title" content="AXENTRA AI · Implementación de Odoo en Paraguay">
-<meta property="og:description" content="AXENTRA AI implementa Odoo en empresas paraguayas de todos los rubros: diagnóstico, normativa DNIT, facturación electrónica SIFEN, nómina con IPS, inteligencia de negocios y soporte.">
-<meta property="og:url" content="https://www.axentra-ai.com.py/">
-<meta property="og:image" content="https://www.axentra-ai.com.py/assets/arandu/arandu-ai-poster.jpg">
-<link rel="icon" href="assets/axentra-x.png">
-<link rel="stylesheet" href="css/01-base.css">
-<link rel="stylesheet" href="css/02-efectos.css">
-<link rel="stylesheet" href="css/03-carruseles-consultoria-asistente.css">
-<link rel="stylesheet" href="css/04-ajustes-experiencia.css">
-<link rel="stylesheet" href="css/05-iconos-servicios-dnit-entregables.css">
-<link rel="stylesheet" href="css/06-odoo-equipo-preguntas.css">
-<link rel="stylesheet" href="css/07-automatizacion-y-bi.css">
-<link rel="stylesheet" href="css/08-dnit-y-metodo.css">
-<link rel="stylesheet" href="css/09-equipo-contacto-pie.css">
-<link rel="stylesheet" href="css/10-arandu-pantallas.css">
-<link rel="stylesheet" href="css/11-automatizacion-visor.css">
-<link rel="stylesheet" href="css/12-arandu-grafo.css">
-<link rel="stylesheet" href="css/13-partners.css">
-<link rel="stylesheet" href="css/14-equipo-arandu-video.css">
-<link rel="stylesheet" href="css/15-pasos-contacto-pie-base.css">
-<link rel="stylesheet" href="css/16-marco-paginas.css">
-<script>/* enlaces viejos de la página única (ej. /#contacto) llevan a su página nueva */
-(function () { var m = { odoo: 'odoo.html', 'en-accion': 'odoo.html#en-accion', asistente: 'arandu-ai.html', caminos: 'consultoria.html', 'como-trabajamos': 'consultoria.html',
-  automatizacion: 'automatizacion.html', servicios: 'implementacion.html', normativa: 'implementacion.html#normativa', equipo: 'equipo.html',
-  preguntas: 'preguntas.html', contacto: 'contacto.html' }; var h = location.hash.slice(1); if (m[h]) { location.replace(m[h]); } })();</script>
+<title>AXENTRA AI Paraguay</title>
+<meta name="description" content="AXENTRA AI Paraguay: inteligencia artificial, sistemas de gestión con Odoo y formación en IA para empresas paraguayas.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="anfitrion.css">
 </head>
-<body data-pagina="inicio">
+<body data-ar-portada>
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="index.html" aria-label="AXENTRA AI Paraguay, inicio"><img src="img/axentra-logo-blanco.png" alt="AXENTRA" width="180" height="40"></a>
+    <input class="menu-toggle" type="checkbox" id="menu" aria-label="Abrir el menú"><label class="menu-boton" for="menu" aria-hidden="true">☰</label>
+    <nav aria-label="Secciones" data-ar-menu><div class="sub"><button type="button" class="sub-boton" aria-expanded="false">Productos <span aria-hidden="true">▾</span></button><div class="sub-panel"><a href="academy/index.html" data-teleporte="AXENTRA AI Academy"><b>AXENTRA AI Academy</b><small>Aprendé a usar la IA</small></a><a href="balantia.html" data-teleporte="BalantIA"><b>BalantIA</b><small>Agentes contables para estudios</small></a><a href="odoo.html" data-teleporte="Gestión con Odoo"><b>Gestión con Odoo</b><small>Official Partner</small></a><a href="#" onclick="window.Arandu && Arandu.abrirChat(); return false;"><b>Arandu AI</b><small>Nuestra IA: hablale</small></a></div></div><div class="sub"><button type="button" class="sub-boton" aria-expanded="false">Nosotros <span aria-hidden="true">▾</span></button><div class="sub-panel"><a href="nosotros.html#que-hacemos"><b>Qué hacemos</b><small>IA, sistemas y formación</small></a><a href="nosotros.html#como"><b>Cómo trabajamos</b><small>Primero entendemos tu empresa</small></a><a href="nosotros.html#paraguay"><b>Hecho para Paraguay</b><small>DNIT, SIFEN e IPS</small></a><a href="nosotros.html#clientes"><b>Clientes y partners</b><small>Quiénes confían en nosotros</small></a></div></div><a href="equipo.html">Equipo</a></nav>
+    <a class="boton lleno" href="https://wa.me/595985407809?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20AXENTRA" target="_blank" rel="noopener">Hablemos</a>
+  </div>
+</header>
 
-<main id="contenido">
-<section class="portada" id="inicio">
-  <div class="contenedor">
-    <div>
-      <span class="etiqueta" style="color: var(--celeste)">Odoo ERP en Paraguay · Implementación y soporte</span>
-      <h1>Gestioná toda tu empresa <span>desde un solo sistema</span></h1>
-      <p>Odoo, implementado por AXENTRA AI: contabilidad con la normativa DNIT, facturación electrónica SIFEN, firma digital, nómina con IPS, ventas e inventario. Sencillo, integrado y hecho para Paraguay.</p>
-      <div class="acciones">
-        <a href="contacto.html?motivo=diagnostico" class="boton primario">Pedir un diagnóstico</a>
-        <a href="odoo.html" class="boton secundario">Conocé Odoo</a>
-      </div>
-      <div class="nota-mano">
-        <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M70 6 C 40 4, 18 18, 12 46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M4 36 L12 48 L22 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>¡con DNIT, SIFEN e IPS incluidos!</span>
-      </div>
-      <ul class="modulos" id="lista-modulos"></ul>
-    </div>
-    <div class="visual-portada">
-      <div class="notebook">
-        <div class="pantalla-notebook">
-          <div class="home-odoo">
-            <div class="home-barra"><span></span><b>Empresa</b></div>
-            <div class="home-apps" id="apps-portada"></div>
-          </div>
-        </div>
-        <div class="base-notebook"></div>
-      </div>
-      <img class="x-sello" src="assets/axentra-x.png" alt="AXENTRA AI">
+<main>
+<section class="portada portada2" id="inicio">
+  <canvas class="red" aria-hidden="true"></canvas>
+  <div class="ancho p2">
+    <h1><small>AXENTRA AI</small><span class="p2-grande">PARAGUAY</span></h1>
+    <p class="p2-lema">Inteligencia artificial que <b class="grad">trabaja con tu empresa.</b></p>
+    <p class="p2-bajada">Creamos soluciones con IA, implementamos sistemas con Odoo y enseñamos a usar la IA. Hecho en Paraguay.</p>
+    <ul class="cred"><li><span class="cred-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="12" width="8" height="8" rx="1.5" fill="currentColor"/><path d="M11 3v4M16 3v4M21 3v4M11 25v4M16 25v4M21 25v4M3 11h4M3 16h4M3 21h4M25 11h4M25 16h4M25 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="cred-tx"><b>Inteligencia artificial</b><small>Con nuestra propia IA</small></span></li><li><span class="cred-ic"><img src="img/partners/odoo.svg" alt="" width="46" height="16"></span><span class="cred-tx"><b>Official Partner</b><small>Sistemas de gestión</small></span></li><li><span class="cred-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12 16 5l14 7-14 7z" fill="currentColor"/><path d="M8 15v7c0 2 4 4 8 4s8-2 8-4v-7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M28 13v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="cred-tx"><b>AI Academy</b><small>Formación en IA</small></span></li><li><span class="cred-ic"><span class="cred-bandera" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="cred-tx"><b>Hecho en Paraguay</b><small>DNIT · SIFEN · IPS</small></span></li></ul>
+    <a class="bajar2" href="#universo">Ingresá al AXENTRAVERSO <span aria-hidden="true">↓</span></a>
+  </div>
+  <img class="p2-bot izq" src="img/arandu/senala-arriba.webp" alt="" width="718" height="720">
+  <button class="p2-bot der" type="button" onclick="window.Arandu && Arandu.abrirChat()" aria-label="Hablar con Arandu AI"><img src="img/arandu/hola-grande.webp" alt="" width="698" height="720"></button>
+</section>
+
+<section class="zoom historia" id="universo" aria-label="El AXENTRAVERSO: así trabajamos">
+  <div class="zoom-fijo">
+    <i class="zoom-tunel" aria-hidden="true"></i>
+    <div class="h-cab"><p class="eti" style="color:#5FD6EC">AXENTRAVERSO</p><h2>Así trabajamos <span class="grad">con tu empresa.</span></h2><p class="h-sub">Seis pasos, de punta a punta. Pasá el mouse o tocá cualquiera para verlo.</p></div>
+    <div class="h-mapa"><i class="h-linea"><i class="h-linea-luz"></i></i><button type="button" class="h-nodo" data-i="0"><span class="h-nodo-img"><img src="img/arandu/arandu-auricular.webp" alt=""></span><span class="h-nodo-n">1</span><b>Te escuchamos</b></button><button type="button" class="h-nodo" data-i="1"><span class="h-nodo-img"><img src="img/arandu/arandu-lupa.webp" alt=""></span><span class="h-nodo-n">2</span><b>Entendemos tu empresa</b></button><button type="button" class="h-nodo" data-i="2"><span class="h-nodo-img"><img src="img/arandu/arandu-maestro.webp" alt=""></span><span class="h-nodo-n">3</span><b>Elegimos la tecnología justa</b></button><button type="button" class="h-nodo" data-i="3"><span class="h-nodo-img"><img src="img/arandu/arandu-casco.webp" alt=""></span><span class="h-nodo-n">4</span><b>Construimos tu solución</b></button><button type="button" class="h-nodo" data-i="4"><span class="h-nodo-img"><img src="img/arandu/arandu-profesor-diploma.webp" alt=""></span><span class="h-nodo-n">5</span><b>Te enseñamos a usarla</b></button><button type="button" class="h-nodo" data-i="5"><span class="h-nodo-img"><img src="img/arandu/hola-grande.webp" alt=""></span><span class="h-nodo-n">6</span><b>Te acompañamos</b></button></div>
+    <div class="h-tiempo" aria-hidden="true"><i></i></div>
+    <div class="h-caps"><article class="h-cap" data-i="0"><div class="h-bot"><img src="img/arandu/arandu-auricular.webp" alt="" loading="lazy"></div><div class="h-txt"><p class="h-num">Capítulo 1 de 6</p><h3>Te escuchamos</h3><p>Nos contás qué te pasa y qué querés lograr. Arandu AI escucha las entrevistas, las transcribe y ordena lo que cuenta tu equipo.</p></div></article><article class="h-cap" data-i="1"><div class="h-bot"><img src="img/arandu/arandu-lupa.webp" alt="" loading="lazy"></div><div class="h-txt"><p class="h-num">Capítulo 2 de 6</p><h3>Entendemos tu empresa</h3><p>Relevamos cada área con quien hace el trabajo. Circuitos, responsables y permisos quedan por escrito y firmados: nada queda de palabra.</p></div></article><article class="h-cap" data-i="2"><div class="h-bot"><img src="img/arandu/arandu-maestro.webp" alt="" loading="lazy"></div><div class="h-txt"><p class="h-num">Capítulo 3 de 6</p><h3>Elegimos la tecnología justa</h3><p>Usamos las mejores IA y herramientas, sin casarnos con ninguna: elegimos la que mejor resuelve tu caso.</p><div class="h-tec"><div class="z-grupo" style="--d:-1"><p class="z-grupo-t">Inteligencia artificial</p><div class="z-tiles"><span class="z-tile chatgpt"><span class="z-ic"><img src="img/ia/chatgpt.svg" alt="" width="44" height="44"></span><b>ChatGPT</b></span><span class="z-tile "><span class="z-ic"><img src="img/ia/claude.svg" alt="" width="44" height="44"></span><b>Claude</b></span><span class="z-tile "><span class="z-ic"><img src="img/ia/gemini.svg" alt="" width="44" height="44"></span><b>Gemini</b></span><span class="z-tile "><span class="z-ic"><img src="img/ia/microsoft-copilot.svg" alt="" width="44" height="44"></span><b>Copilot</b></span></div></div><div class="z-grupo" style="--d:0"><p class="z-grupo-t">Gestión y diseño</p><div class="z-tiles"><span class="z-tile ancho"><span class="z-ic"><img src="img/partners/odoo.svg" alt="" width="44" height="44"></span><b>Odoo</b></span><span class="z-tile "><span class="z-ic"><img src="img/ia/canva.svg" alt="" width="44" height="44"></span><b>Canva</b></span></div></div><div class="z-grupo" style="--d:1"><p class="z-grupo-t">Desarrollo y conexión</p><div class="z-tiles"><span class="z-tile "><span class="z-ic"><svg viewBox="0 0 40 40"><path d="M14 4h10a4 4 0 0 1 4 4v8H16a4 4 0 0 0-4 4v4H8a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4h6z" fill="#3B82F6"/><path d="M26 36H16a4 4 0 0 1-4-4v-8h12a4 4 0 0 0 4-4v-4h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6z" fill="#FACC15"/><circle cx="17" cy="9" r="1.8" fill="#fff"/><circle cx="23" cy="31" r="1.8" fill="#fff"/></svg></span><b>Python</b></span><span class="z-tile "><span class="z-ic"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="9" rx="12" ry="4.5" fill="#60A5FA"/><path d="M8 9v22c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5V9" fill="#2563EB"/><path d="M8 17c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5M8 25c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5" fill="none" stroke="#93C5FD" stroke-width="1.6"/></svg></span><b>PostgreSQL</b></span><span class="z-tile "><span class="z-ic"><svg viewBox="0 0 40 40"><g fill="#38BDF8"><rect x="6" y="18" width="6" height="5" rx="1"/><rect x="13" y="18" width="6" height="5" rx="1"/><rect x="20" y="18" width="6" height="5" rx="1"/><rect x="13" y="12" width="6" height="5" rx="1"/><rect x="20" y="12" width="6" height="5" rx="1"/><rect x="20" y="6" width="6" height="5" rx="1"/></g><path d="M3 24h30c2 0 3-1.5 4-3 0 8-7 14-17 14C10 35 4 30 3 24z" fill="#0EA5E9"/></svg></span><b>Docker</b></span><span class="z-tile "><span class="z-ic"><svg viewBox="0 0 40 40"><circle cx="11" cy="10" r="4" fill="none" stroke="#E5E7EB" stroke-width="2.4"/><circle cx="11" cy="30" r="4" fill="none" stroke="#E5E7EB" stroke-width="2.4"/><circle cx="29" cy="14" r="4" fill="none" stroke="#E5E7EB" stroke-width="2.4"/><path d="M11 14v12M29 18c0 6-8 6-15 10" fill="none" stroke="#E5E7EB" stroke-width="2.4"/></svg></span><b>GitHub</b></span><span class="z-tile "><span class="z-ic"><svg viewBox="0 0 40 40"><path d="M14 4v8M26 4v8" stroke="#5FE6FF" stroke-width="3" stroke-linecap="round"/><path d="M9 12h22v6a11 11 0 0 1-22 0z" fill="#5FE6FF"/><path d="M20 29v7" stroke="#5FE6FF" stroke-width="3" stroke-linecap="round"/></svg></span><b>MCP</b></span></div></div></div></div></article><article class="h-cap" data-i="3"><div class="h-bot"><img src="img/arandu/arandu-casco.webp" alt="" loading="lazy"></div><div class="h-txt"><p class="h-num">Capítulo 4 de 6</p><h3>Construimos tu solución</h3><p>Recién ahí, la tecnología: implementamos Odoo con lo de Paraguay, creamos agentes con IA como BalantIA o una solución a tu medida, y probamos antes de cada cambio.</p><div class="h-prods"><a href="odoo.html" data-teleporte="Gestión con Odoo"><b>Gestión con Odoo</b><small>Official Partner</small></a><a href="balantia.html" data-teleporte="BalantIA"><b>BalantIA</b><small>Agentes contables</small></a><a href="#" onclick="window.Arandu && Arandu.abrirChat(); return false;"><b>IA a tu medida</b><small>Contanos tu caso</small></a></div></div></article><article class="h-cap" data-i="4"><div class="h-bot"><img src="img/arandu/arandu-profesor-diploma.webp" alt="" loading="lazy"></div><div class="h-txt"><p class="h-num">Capítulo 5 de 6</p><h3>Te enseñamos a usarla</h3><p>Con AXENTRA AI Academy tu equipo aprende a usar la IA y el sistema en su día a día. Sin miedo y sin vueltas.</p><div class="h-prods"><a href="academy/index.html" data-teleporte="AXENTRA AI Academy"><b>AXENTRA AI Academy</b><small>Conocé los cursos</small></a></div></div></article><article class="h-cap" data-i="5"><div class="h-bot"><img src="img/arandu/hola-grande.webp" alt="" loading="lazy"></div><div class="h-txt"><p class="h-num">Capítulo 6 de 6</p><h3>Te acompañamos</h3><p>Soporte mensual y mejoras para que la tecnología crezca con tu empresa. Y Arandu, siempre a un mensaje de distancia.</p><div class="h-prods"><a class="h-cta" href="#" onclick="window.Arandu && Arandu.abrirChat(); return false;"><b>Hablá con Arandu</b><small>Empezá tu historia con AXENTRA</small></a></div></div></article></div>
+    
+  </div>
+</section>
+
+<section class="bloque productos-sec" id="productos">
+  <div class="ancho">
+    <div class="cab entra"><p class="eti" style="color:#5FD6EC">Productos y servicios</p><h2>Lo que hacemos <span class="grad">por tu empresa.</span></h2><p class="b">Elegí uno y Arandu te lleva. Cada producto tiene su página con todo el detalle.</p></div>
+    <div class="productos">
+      <article class="producto entra" style="--c2:#0B4C8F">
+        <div class="vis vis-carr" aria-label="AXENTRA AI Academy">
+  <div class="slide on medallas"><img src="img/medalla-essential.webp" alt="Medalla Essential"><img src="img/medalla-actions.webp" alt="Medalla Actions"><img src="img/medalla-strategy.webp" alt="Medalla Strategy"><em class="slide-eti">Medallas para tu LinkedIn</em></div>
+  <div class="slide aula"><div class="pizarra"><span>Prompt =</span><span>rol + tarea + formato</span><i></i></div><img class="profe" src="img/arandu/senala-arriba.webp" alt="Arandu profesor señalando la pizarra"><span class="pupitre atras p0"><img src="img/arandu/robot-sentado.webp" alt=""><i></i></span><span class="pupitre atras p1"><img src="img/arandu/robot-sentado.webp" alt=""><i></i></span><span class="pupitre atras p2"><img src="img/arandu/robot-sentado.webp" alt=""><i></i></span><span class="pupitre atras p3"><img src="img/arandu/robot-sentado.webp" alt=""><i></i></span><span class="pupitre adelante p0"><img src="img/arandu/robot-hoja.webp" alt=""><i></i></span><span class="pupitre adelante p1"><img src="img/arandu/robot-hoja.webp" alt=""><i></i></span><span class="pupitre adelante p2"><img src="img/arandu/robot-hoja.webp" alt=""><i></i></span><em class="slide-eti">Clases prácticas</em></div>
+  <div class="slide birrete"><img src="img/arandu/arandu-profesor-diploma.webp" alt="Arandu con birrete"><em class="slide-eti">AI Roadmap · 6 meses</em></div>
+  <div class="carr-puntos"><button type="button" class="on" aria-label="Las medallas"></button><button type="button" aria-label="La clase"></button><button type="button" aria-label="El Roadmap"></button></div>
+</div>
+        <div class="info"><span class="tag">FORMACIÓN</span><h3>AXENTRA AI Academy</h3><p>La IA no es difícil: nadie te la explicó. Aprendé a usarla en tu día a día y en tu empresa, con clases prácticas.</p><ul><li>AI Roadmap</li><li>AI for Industries</li><li>AI Quick Solution</li><li>AI for You</li></ul>
+        <a class="mas" href="academy/index.html" data-teleporte="AXENTRA AI Academy">¿Conocer más? <b>Clic aquí</b> <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="producto entra" style="--c2:#0D5A4A">
+        <div class="vis vis-bal"><div class="bal-pantalla"><img src="img/balantia/inicio-zoom.webp" alt="Pantalla de inicio de BalantIA"></div><img class="bal-bot" src="img/arandu/orgulloso.webp" alt=""><span class="bal-chip">✦ Agente Fiscal: 3 comprobantes para revisar</span></div>
+        <div class="info"><span class="tag">PRODUCTO PROPIO</span><h3>Balant<span class="ia">IA</span></h3><p>Agentes contables para estudios: todos tus clientes en un solo lugar, con comprobantes, impuestos, contabilidad y vencimientos de la DNIT. El agente hace lo repetitivo; el contador revisa y firma.</p><ul><li>Agente Fiscal</li><li>Libros IVA y RG 90</li><li>Vencimientos DNIT</li></ul>
+        <a class="mas" href="balantia.html" data-teleporte="BalantIA">¿Conocer más? <b>Clic aquí</b> <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="producto entra" style="--c2:#4B2A6B">
+        <div class="vis vis-odoo"><span class="mod m0"><img src="img/odoo/contabilidad.svg" alt=""><b>Contabilidad</b></span><span class="mod m1"><img src="img/odoo/ventas.svg" alt=""><b>Ventas</b></span><span class="mod m2"><img src="img/odoo/inventario.svg" alt=""><b>Inventario</b></span><span class="mod m3"><img src="img/odoo/rrhh.svg" alt=""><b>Empleados</b></span><span class="mod m4"><img src="img/odoo/crm.svg" alt=""><b>CRM</b></span><span class="mod m5"><img src="img/odoo/compras.svg" alt=""><b>Compras</b></span><span class="mod m6"><img src="img/odoo/punto-de-venta.svg" alt=""><b>Punto de venta</b></span><span class="mod m7"><img src="img/odoo/proyectos.svg" alt=""><b>Proyectos</b></span><img class="odoo-bot" src="img/arandu/senala-arriba.webp" alt="Arandu usando los módulos de Odoo"><img class="odoo-logo" src="img/partners/odoo.svg" alt="Odoo"></div>
+        <div class="info"><span class="tag">ODOO OFFICIAL PARTNER</span><h3>Gestión empresarial <span class="odoo-txt">con Odoo</span></h3><p>Un solo sistema para todas las áreas: contabilidad, ventas, inventario, RRHH y más. Con la factura electrónica SIFEN y la nómina paraguaya.</p><ul><li>Consultoría y procesos</li><li>Implementación</li><li>Desarrollos</li><li>Soporte</li></ul>
+        <a class="mas" href="odoo.html" data-teleporte="Gestión con Odoo">¿Conocer más? <b>Clic aquí</b> <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="producto entra" style="--c2:#0A3A6B">
+        <div class="vis"><img src="img/arandu/arandu-auricular.webp" alt="" width="502" height="760"></div>
+        <div class="info"><span class="tag">NUESTRA IA</span><h3>Arandu AI</h3><p>Nuestra propia inteligencia artificial. En los proyectos escucha las entrevistas, las transcribe y ordena lo que cuenta tu equipo. Y en esta página te atiende.</p><ul><li>Transcribe entrevistas</li><li>Ordena procesos</li><li>Te guía en la página</li></ul>
+        <a class="mas" href="#" onclick="window.Arandu && Arandu.abrirChat(); return false;">¿Querés probarlo? <b>Hablale</b> <span aria-hidden="true">→</span></a></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="confianza">
-  <div class="contenedor">
-    <div class="confianza-tarjeta">
-      <div class="confianza-texto">
-        <h2 class="confianza-titulo" id="socios-titulo">Nuestros partners</h2>
-        <p id="socios-texto"></p>
-      </div>
-      <div class="socios" id="lista-socios"></div>
-    </div>
-  </div>
-</section>
-
-<section class="seccion gris" id="que-hacemos-seccion">
-  <div class="contenedor">
-    <span class="etiqueta">¿Qué hacemos?</span>
-    <h2 id="qh-titulo"></h2>
-    <p class="intro" id="qh-texto"></p>
-    <div class="que-hacemos" id="que-hacemos"></div>
-  </div>
-</section>
-
-<section class="seccion" id="clientes">
-  <div class="contenedor">
-    <span class="etiqueta" id="clientes-etiqueta">Clientes</span>
-    <h2 id="clientes-titulo">Confían en <em>nosotros</em></h2>
-    <p class="intro" id="clientes-subtitulo">Empresas de distintos rubros que ya trabajan con Odoo de la mano de AXENTRA.</p>
-    <div class="pestanas">
-      <div class="pestanas-lista" role="tablist" aria-label="Clientes y testimonios">
-        <button type="button" class="pestana" role="tab" id="tab-clientes" aria-controls="panel-clientes">Nuestros clientes</button>
-        <button type="button" class="pestana" role="tab" id="tab-testimonios" aria-controls="testimonios">Lo que dicen</button>
-      </div>
-      <div class="pestana-panel" role="tabpanel" id="panel-clientes" aria-labelledby="tab-clientes">
-        <div class="carrusel" aria-label="Clientes"><div class="pista" id="pista-clientes"></div></div>
-      </div>
-      <div class="pestana-panel" role="tabpanel" id="testimonios" aria-labelledby="tab-testimonios">
-        <div class="carrusel" aria-label="Testimonios"><div class="pista" id="pista-testimonios"></div></div>
-      </div>
-    </div>
+<section class="bloque cierre">
+  <div class="ancho">
+    <h2>¿Hablamos de <span class="grad">tu empresa?</span></h2>
+    <p>Contanos qué necesitás. Te responde una persona del equipo, o empezá charlando con Arandu.</p>
+    <div class="acciones"><a class="boton lleno" href="https://wa.me/595985407809?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20AXENTRA" target="_blank" rel="noopener">Escribinos por WhatsApp</a><a class="boton linea" href="#" onclick="window.Arandu && Arandu.abrirChat(); return false;">Hablar con Arandu</a></div>
   </div>
 </section>
 </main>
-
-<script src="assets/iconos.js"></script>
-<script src="datos/general.js"></script>
-<script src="datos/menu.js"></script>
-<script src="datos/inicio.js"></script>
-<script src="datos/portada.js"></script>
-<script src="datos/odoo.js"></script>
-<script src="datos/consultoria.js"></script>
-<script src="datos/asistente.js"></script>
-<script src="datos/automatizacion.js"></script>
-<script src="datos/servicios.js"></script>
-<script src="datos/normativa.js"></script>
-<script src="datos/clientes.js"></script>
-<script src="datos/equipo.js"></script>
-<script src="datos/preguntas.js"></script>
-<script src="js/base.js"></script>
-<script src="js/marco.js"></script>
-<script src="js/secciones/portada.js"></script>
-<script src="js/secciones/inicio.js"></script>
-<script src="js/secciones/clientes.js"></script>
-<script src="js/whatsapp-flotante.js"></script>
-<script src="js/pestanas.js"></script>
-<script src="js/efectos.js"></script>
+<footer><div class="ancho"><span>© AXENTRA AI Paraguay · IA · Sistemas · Formación</span><span class="pie-links"><a href="contacto.html">Contacto</a><a href="preguntas.html">Preguntas frecuentes</a><a href="arandu-ai.html">Arandu AI</a><a href="admin/">Ingresar</a></span></div></footer>
+<script src="sitio.js"></script>
+<script src="anfitrion.js"></script>
 </body>
 </html>
