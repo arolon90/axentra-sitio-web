@@ -89,6 +89,15 @@
     var sl = [].slice.call(v.querySelectorAll('.slide')), bs = [].slice.call(v.querySelectorAll('.carr-puntos button')), k = 0, t;
     function ir(i) { k = (i + sl.length) % sl.length; sl.forEach(function (s, j) { s.classList.toggle('on', j === k); }); bs.forEach(function (b, j) { b.classList.toggle('on', j === k); }); clearTimeout(t); t = setTimeout(function () { ir(k + 1); }, 4000); }
     bs.forEach(function (b, j) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); ir(j); }); });
+    // Deslizar con el dedo (o arrastrar con el mouse) cambia de imagen
+    var x0 = null, y0 = 0;
+    v.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+    v.addEventListener('pointerup', function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) ir(k + (dx < 0 ? 1 : -1));
+    });
+    v.addEventListener('pointercancel', function () { x0 = null; });
+    v.addEventListener('dragstart', function (e) { e.preventDefault(); });
     ir(0);
   });
 })();

@@ -682,3 +682,4 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 
 /* Menú: solo el texto de cada opción es enlace, no toda la fila */
 .barra nav .sub-panel a { justify-self: start; width: fit-content; max-width: 100%; }
+.vis-carr { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
