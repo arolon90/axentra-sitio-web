@@ -228,6 +228,9 @@ footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; 
 .socio-cv li { position: relative; padding-left: 18px; font-size: .92rem; line-height: 1.5; color: #3B4B60; }
 .socio-cv li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 2px; background: var(--c); transform: rotate(45deg); }
 .socio-esp { margin-top: 12px; font-weight: 700; font-size: .92rem; color: var(--marino); }
+.socio-cert { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(0, 86, 255, .08); border: 1px solid rgba(0, 86, 255, .25); font-size: .86rem; font-weight: 600; color: var(--marino); }
+.socio-cert::before { content: "🏅"; }
+.socio-cert a { color: #0056FF; font-weight: 800; }
 @media (max-width: 1000px) { .socios { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .socio { grid-template-columns: 1fr; } .socio-foto { width: 140px; } }
 .producto .vis { display: block; }
