@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="anfitrion.css">
 </head>
-<body>
+<body class="au-pag">
 <header class="barra">
   <div class="ancho">
     <a class="marca" href="index.html" aria-label="AXENTRA AI Paraguay, inicio"><img src="img/axentra-logo-blanco.png" alt="AXENTRA" width="180" height="40"></a>
@@ -19,46 +19,68 @@
 </header>
 
 <main>
-<section class="interior-cab"><div class="ancho"><p class="eti" style="color:#5FD6EC">Automatización de procesos</p><h1>Menos tareas repetitivas, <span class="grad">más tiempo para tu negocio.</span></h1><p>Con robots de software (RPA), flujos en n8n y agentes de IA, el trabajo pasa solo de un sistema a otro: sin copiar y pegar, sin descargar y volver a cargar. Una persona de tu equipo revisa lo importante.</p></div></section>
+<section class="au-hero">
+  <canvas class="red" aria-hidden="true"></canvas>
+  <div class="ancho au-cab-grid">
+    <div class="au-hero-txt"><p class="au-eti-luz">Automatización de procesos</p><h1>Que el trabajo <span class="grad">pase solo.</span></h1><p>Copiar datos de un sistema a otro, descargar archivos de un portal, responder lo mismo, armar el mismo reporte… Eso lo puede hacer un robot. Lo armamos con <b>RPA</b>, con <b>n8n</b> o con <b>agentes de IA</b>, y una persona de tu equipo revisa lo importante.</p>
+      <div class="au-chips"><a href="#rpa">🤖 RPA</a><a href="#n8n">🔗 n8n</a><a href="#agentes">✨ Agentes de IA</a></div>
+      <div class="acciones"><a class="boton lleno" href="https://wa.me/595985407809?text=Hola%2C%20quiero%20automatizar%20un%20proceso" target="_blank" rel="noopener">Quiero automatizar un proceso</a><a class="boton linea" href="#rpa">Ver cómo funciona</a></div></div>
+    <div class="au-hero-bot"><i class="au-halo" aria-hidden="true"></i><i class="au-orbita" aria-hidden="true"><b>⚡</b><b>📄</b><b>🔗</b></i><img src="img/arandu/arandu-rayo.webp" alt="Arandu AI corriendo, con un rayo" width="520" height="760"></div>
+  </div>
+</section>
 
-<section class="bloque"><div class="ancho">
+<section class="au-blk" id="rpa"><div class="ancho au-dos">
+  <div class="au-texto entra"><p class="eti">Herramienta 1 · RPA</p><h2>Un robot que usa la computadora <span class="grad">como una persona.</span></h2>
+    <p class="b">RPA son robots de software. Entran a un sistema o a un portal web, hacen clic, escriben, descargan y cargan datos, igual que lo haría alguien de tu equipo, pero sin cansarse y sin errores de tipeo.</p>
+    <ul class="au-lista"><li><b>Ideal para</b> sistemas viejos o portales que no se pueden conectar de otra forma.</li><li><b>Ejemplo:</b> cada mañana descarga los extractos del banco y los deja ordenados en una carpeta, cuando el portal lo permite.</li><li><b>Ejemplo:</b> pasa los datos de un sistema a otro cuando no se hablan entre sí.</li></ul></div>
+  <div class="au-rpa entra" aria-hidden="true">
+    <div class="au-ventana"><div class="au-barra"><i></i><i></i><i></i><span>Portal del banco</span></div>
+      <div class="au-cuerpo"><p class="au-tit">Extractos del mes</p><div class="au-fila"><span>Cuenta corriente</span><small>diciembre</small></div><div class="au-fila"><span>Caja de ahorro</span><small>diciembre</small></div><span class="au-btn">Descargar</span></div>
+      <svg class="au-cursor" viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l16 10-7 2-3 7z" fill="#fff" stroke="#001F40" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="au-clic"></span><span class="au-archivo">📄</span>
+    </div>
+    <div class="au-carpeta"><span>📁</span><div><b>Extractos</b><small>2 archivos nuevos</small></div><em class="au-check">✓</em></div>
+    <p class="au-robot-eti"><span class="au-punto"></span> Robot trabajando</p>
+  </div>
+</div></section>
+
+<section class="au-blk au-blk-n8n" id="n8n"><div class="ancho">
+  <div class="cab entra"><p class="eti">Herramienta 2 · n8n</p><h2>Flujos que conectan <span class="grad">tus aplicaciones.</span></h2><p class="b">n8n es una plataforma de flujos de trabajo. Cuando algo pasa en una aplicación, dispara la tarea en otra: WhatsApp, correo, planillas, formularios y tu sistema de gestión, conectados. Se puede instalar en un servidor propio, así tus datos quedan bajo tu control.</p></div>
+  <div class="au-flujo" aria-hidden="true">
+      <div class="au-nodo" style="--k:0"><span>📩</span><b>Llega un correo</b><small>con la factura</small></div><i class="au-con" style="--k:0"><i></i></i>
+      <div class="au-nodo" style="--k:1"><span>🧠</span><b>La IA la lee</b><small>proveedor, monto y fecha</small></div><i class="au-con" style="--k:1"><i></i></i>
+      <div class="au-nodo" style="--k:2"><span>🗂️</span><b>Se carga sola</b><small>en tu sistema, como borrador</small></div><i class="au-con" style="--k:2"><i></i></i>
+      <div class="au-nodo" style="--k:3"><span>✅</span><b>Alguien aprueba</b><small>con un clic</small></div>
+    </div>
+  <div class="servicios au-mini">
+    <div class="servicio entra"><h3>Pedidos por WhatsApp</h3><p>El cliente escribe, la IA arma el pedido y queda cargado para que ventas lo confirme.</p></div>
+    <div class="servicio entra"><h3>Reportes que llegan solos</h3><p>Cada lunes, el resumen de ventas, cobranzas o stock en tu correo o tu WhatsApp.</p></div>
+    <div class="servicio entra"><h3>Formularios que se cargan</h3><p>Lo que entra por un formulario web pasa a tu planilla o a tu sistema, sin copiar.</p></div>
+  </div>
+</div></section>
+
+<section class="au-blk" id="agentes"><div class="ancho au-dos au-inv">
+  <div class="au-agente entra" aria-hidden="true">
+    <div class="au-msg au-yo">Completá los formularios de inscripción con los datos de la planilla.</div>
+    <ul class="au-pasos"><li style="--k:0">Abro la planilla <em>✓</em></li><li style="--k:1">Entro al formulario web <em>✓</em></li><li style="--k:2">Completo 12 de 12 <em>✓</em></li></ul>
+    <div class="au-msg au-ag"><b>Agente de IA</b>Listo. ¿Envío los 12 formularios?<span class="au-bts"><span class="au-ok">Aprobar</span><span class="au-no">Revisar</span></span></div>
+  </div>
+  <div class="au-texto entra"><p class="eti">Herramienta 3 · Agentes de IA</p><h2>Asistentes que no solo responden: <span class="grad">hacen.</span></h2>
+    <p class="b">Los nuevos agentes autónomos de Claude y ChatGPT navegan la web, completan formularios, trabajan con tus archivos y resuelven tareas de varios pasos por su cuenta. Antes de lo importante, te piden permiso.</p>
+    <ul class="au-lista"><li><b>Ideal para</b> tareas que cambian un poco cada vez y necesitan "entender" lo que leen.</li><li><b>Siempre</b> con una persona que aprueba antes de enviar o pagar.</li></ul></div>
+</div></section>
+
+<section class="au-blk"><div class="ancho">
   <div class="cab entra"><p class="eti">Cómo lo hacemos</p><h2>Primero el proceso, <span class="grad">después la herramienta.</span></h2></div>
-  <div class="servicios">
-    <div class="servicio entra"><h3>1 · Detectamos</h3><p>En el relevamiento encontramos las tareas que se repiten: copiar datos, avisar, responder lo mismo, armar el mismo reporte.</p></div>
-    <div class="servicio entra"><h3>2 · Automatizamos</h3><p>Elegimos la herramienta justa para cada tarea: un robot RPA, un flujo en n8n o un agente de IA.</p></div>
-    <div class="servicio entra"><h3>3 · Medimos</h3><p>Vemos con tu equipo cuánto tiempo se ahorra y ajustamos hasta que funcione bien.</p></div>
+  <ol class="au-linea">
+    <li class="entra"><span>1</span><h3>Detectamos</h3><p>Encontramos con tu equipo las tareas que se repiten y cuánto tiempo se llevan.</p></li>
+    <li class="entra"><span>2</span><h3>Automatizamos</h3><p>Elegimos la herramienta justa para cada tarea: un robot RPA, un flujo en n8n o un agente de IA.</p></li>
+    <li class="entra"><span>3</span><h3>Medimos</h3><p>Vemos cuánto tiempo se ahorra y ajustamos hasta que funcione bien.</p></li>
+  </ol>
+  <div class="au-bp">
+    <div class="entra"><b>👀</b><h3>Una persona revisa</h3><p>Lo que sale hacia un cliente o mueve dinero lo aprueba alguien de tu equipo.</p></div>
+    <div class="entra"><b>🔒</b><h3>Tus datos, protegidos</h3><p>Cada robot, flujo o agente tiene solo los permisos que necesita, y nada más.</p></div>
+    <div class="entra"><b>🎯</b><h3>Empezar por uno</h3><p>Arrancamos con un proceso chico y medible; si funciona, sumamos el siguiente.</p></div>
   </div>
-</div></section>
-
-<section class="bloque"><div class="ancho">
-  <div class="cab entra"><p class="eti">Las herramientas</p><h2>Tres formas de <span class="grad">automatizar.</span></h2></div>
-  <div class="servicios auto-herr">
-    <div class="servicio entra"><h3>RPA · robots de software</h3><p>Un robot hace en la computadora lo mismo que haría una persona: entra a un sistema o a un portal web, hace clic, descarga, copia y carga datos. Sirve sobre todo para los sistemas que no se pueden conectar de otra forma.</p></div>
-    <div class="servicio entra"><h3>n8n</h3><p>Una plataforma de flujos de trabajo que conecta cientos de aplicaciones: WhatsApp, correo, planillas, formularios y tu sistema de gestión. Cuando algo pasa en una, dispara la tarea en la otra. Se puede instalar en un servidor propio, así tus datos quedan bajo tu control.</p></div>
-    <div class="servicio entra"><h3>Agentes autónomos</h3><p>Los nuevos asistentes de Claude y ChatGPT ya no solo responden: hacen. Navegan la web, completan formularios, trabajan con tus archivos y resuelven tareas de varios pasos por su cuenta, y te piden permiso antes de lo importante.</p></div>
-  </div>
-</div></section>
-
-<section class="bloque"><div class="ancho">
-  <div class="cab entra"><p class="eti">Ejemplos</p><h2>Lo que hoy se hace a mano, <span class="grad">mañana pasa solo.</span></h2></div>
-  <div class="servicios">
-    <div class="servicio entra"><h3>Descargas de portales, sin manos</h3><p>Cuando el portal lo permite, un robot RPA entra cada mañana al sitio del banco o de un proveedor, descarga los extractos o comprobantes y los deja ordenados en una carpeta.</p></div>
-    <div class="servicio entra"><h3>Pedidos por WhatsApp</h3><p>Un flujo en n8n recibe el pedido por WhatsApp, lo ordena con IA y lo carga en tu sistema para que ventas lo confirme.</p></div>
-    <div class="servicio entra"><h3>Facturas sin tipear</h3><p>La IA lee el PDF o la foto de la factura que llega por correo y n8n la carga en tu sistema, lista para revisar.</p></div>
-    <div class="servicio entra"><h3>Carga entre sistemas viejos</h3><p>Cuando dos sistemas no se hablan, un robot RPA pasa los datos de uno al otro, sin errores de tipeo.</p></div>
-    <div class="servicio entra"><h3>Formularios que se completan solos</h3><p>Un agente de IA toma los datos de una planilla y completa los formularios web uno por uno; vos revisás antes de enviar.</p></div>
-    <div class="servicio entra"><h3>Reportes que llegan solos</h3><p>Un flujo en n8n junta los datos cada lunes y te manda el resumen de ventas, cobranzas o stock por correo o por WhatsApp.</p></div>
-  </div>
-</div></section>
-
-<section class="bloque"><div class="ancho">
-  <div class="cab entra"><p class="eti">Buenas prácticas</p><h2>Automatizar <span class="grad">con cuidado.</span></h2></div>
-  <div class="servicios">
-    <div class="servicio entra"><h3>Una persona revisa</h3><p>Lo que sale hacia un cliente o mueve dinero lo aprueba alguien de tu equipo.</p></div>
-    <div class="servicio entra"><h3>Tus datos, protegidos</h3><p>Cada automatización y cada agente tiene solo los permisos que necesita, y nada más.</p></div>
-    <div class="servicio entra"><h3>Empezar por uno</h3><p>Arrancamos con un proceso chico y medible; si funciona, sumamos el siguiente.</p></div>
-  </div>
-  <p class="aviso entra">Cada caso se define con tu empresa: según la tarea usamos RPA, n8n, agentes de IA o un desarrollo de AXENTRA.</p>
 </div></section>
 <section class="bloque cierre">
   <div class="ancho">
