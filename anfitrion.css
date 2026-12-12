@@ -130,3 +130,9 @@
 .menu-toggle:checked + .menu-boton { animation: none; }
 @keyframes ar-menu-pulso { 0% { box-shadow: 0 0 0 0 rgba(0, 196, 224, .75); } 70% { box-shadow: 0 0 0 12px rgba(0, 196, 224, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 196, 224, 0); } }
 .ar-sobre { z-index: 92 !important; }
+
+/* Botón ☰ del celular: naranja cálido que late, para que se vea sí o sí (sitio y Academy) */
+.menu-boton { background: linear-gradient(140deg, #FFB300, #FF7A00) !important; border: 2px solid #FFD54F !important; color: #1A0E00 !important; font-weight: 800; animation: ar-menu-naranja 1.6s ease-in-out infinite; }
+.menu-toggle:checked + .menu-boton { animation: none; filter: brightness(.9); }
+@keyframes ar-menu-naranja { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 140, 0, .75), 0 0 12px rgba(255, 179, 0, .6); filter: brightness(1); } 50% { box-shadow: 0 0 0 10px rgba(255, 140, 0, 0), 0 0 22px rgba(255, 179, 0, .9); filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { .menu-boton { animation: none; } }
