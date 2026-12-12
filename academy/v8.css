@@ -922,4 +922,5 @@ html, body { scroll-behavior: auto; }
   .barra .boton.mini { padding: 9px 14px; font-size: .86rem; flex-shrink: 0; }
 }
 @media (max-width: 420px) { .barra .ancho { gap: 14px; } .barra .boton.mini { padding: 8px 12px; } }
-@media (max-width: 360px) { .barra .ancho { gap: 12px; } .pausa { display: none; } .barra .boton.mini { padding: 7px 10px; font-size: .8rem; } .marca img { height: 24px; } .marca span { width: 111px; padding: 0 8px 0 27px; } .marca span::after { font-size: .64rem; } }
+@media (max-width: 374px) { .barra .ancho { gap: 8px; } .barra .boton.mini { padding: 7px 10px; font-size: .8rem; } .marca img { height: 24px; } .marca span { width: 111px; padding: 0 8px 0 27px; } .marca span::after { font-size: .64rem; } }
+@media (max-width: 350px) { .pausa { display: none; } .barra .ancho { gap: 12px; } }
