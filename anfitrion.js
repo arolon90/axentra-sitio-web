@@ -95,8 +95,18 @@
     if (cortado) return Promise.resolve();
     var W = innerWidth, gw = Math.min(340, W - 32), x, y = pos.y - robot.offsetHeight * pos.s / 2 - 10;
     x = lado === 'izq' ? pos.x - robot.offsetWidth * pos.s / 2 - gw - 10 : pos.x + robot.offsetWidth * pos.s / 2 + 6;
-    if (x < 16 || x + gw > W - 16) { x = Math.max(16, Math.min(W - gw - 16, pos.x - gw / 2)); y = pos.y + robot.offsetHeight * pos.s / 2 + 8; }
-    globo.style.left = x + 'px'; globo.style.top = Math.max(76, Math.min(innerHeight - 160, y)) + 'px';
+    var arriba = false;
+    if (x < 16 || x + gw > W - 16) { x = Math.max(16, Math.min(W - gw - 16, pos.x - gw / 2)); arriba = true; }
+    if (arriba) {
+      // Pantalla angosta: el globo va arriba o abajo de Arandu, sin taparlo.
+      // Se mide con el texto completo para saber cuánto va a ocupar.
+      gtexto.textContent = txt; var gh = globo.offsetHeight, rr = robot.getBoundingClientRect(), H = innerHeight;
+      var abajo = rr.bottom + 8, encima = rr.top - gh - 8;
+      if (abajo + gh <= H - 12) y = abajo; else if (encima >= 70) y = encima; else y = Math.max(70, Math.min(H - gh - 12, abajo));
+      globo.style.left = x + 'px'; globo.style.top = y + 'px';
+    } else {
+      globo.style.left = x + 'px'; globo.style.top = Math.max(76, Math.min(innerHeight - 160, y)) + 'px';
+    }
     hablar(true); globo.classList.add('visible'); gtexto.innerHTML = '<span></span><i class="ar-cursor"></i>';
     var span = gtexto.firstChild, i = 0;
     return new Promise(function (ok) {

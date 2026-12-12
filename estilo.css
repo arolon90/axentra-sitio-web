@@ -106,7 +106,8 @@ section { position: relative; }
 .producto .mas b { color: #5FD6EC; }
 .producto .mas span { transition: transform .25s ease; }
 .producto:hover .mas span { transform: translateX(6px); }
-.producto .mas::after { content: ""; position: absolute; inset: 0; }
+.producto .producto-titulo { color: inherit; text-decoration: none; }
+.producto .producto-titulo:hover { text-decoration: underline; text-decoration-color: #5FD6EC; text-underline-offset: 4px; }
 
 /* Hecho para Paraguay */
 .py { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
