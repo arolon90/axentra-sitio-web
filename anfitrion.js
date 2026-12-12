@@ -246,7 +246,7 @@
     inicio: { t: '¡Hola! Soy Arandu AI 👋 ¿En qué te ayudo?', o: ['axentra', 'odoo', 'balantia', 'academy', 'urgente', 'persona'] },
     axentra: { t: 'Bienvenido al AXENTRAVERSO 😄 AXENTRA AI Paraguay es una empresa de inteligencia artificial y sistemas. Creamos soluciones con IA, implementamos Odoo como Official Partner y enseñamos a usar la IA en AXENTRA AI Academy.', o: ['odoo', 'balantia', 'academy', 'arandu'] },
     odoo: { t: 'Implementamos Odoo, el sistema que une todas las áreas de tu empresa. Primero entendemos cómo trabajás y dejamos tus procesos por escrito; después configuramos Odoo, con la contabilidad y la factura electrónica SIFEN para la DNIT, y la nómina con IPS.', l: ['odoo.html', 'Gestión con Odoo'], o: ['persona', 'balantia'] },
-    balantia: { t: 'BalantIA son agentes contables para estudios: todos tus clientes en un solo lugar, con comprobantes, impuestos, contabilidad y vencimientos de la DNIT. El agente hace lo repetitivo; el contador revisa y firma.', l: ['balantia.html', 'BalantIA'], o: ['persona', 'academy'] },
+    balantia: { t: 'BalantIA son agentes contables para estudios: todos tus clientes en un solo lugar, con comprobantes, impuestos, contabilidad y vencimientos de la DNIT. El agente hace lo repetitivo; el contador revisa y firma.', l: ['https://balantia.axentra-ai.com.py', 'BalantIA'], o: ['persona', 'academy'] },
     academy: { t: 'En AXENTRA AI Academy aprendés a usar la IA en tu día a día y en tu empresa: el AI Roadmap (3 niveles, 6 meses), AI for Industries (2 meses por rubro), AI Quick Solution y AI for You.', l: ['academy/index.html', 'AXENTRA AI Academy'], o: ['persona', 'urgente'] },
     urgente: { t: 'Para lo urgente está AI Quick Solution: nos contás el problema, lo bajamos a tierra y lo resolvemos con IA, rápido.', o: ['persona'] },
     arandu: { t: 'Soy la IA de AXENTRA. En los proyectos escucho las entrevistas, las transcribo y ordeno lo que cuenta tu equipo. Y acá en la página te guío 😊', o: ['presentacion', 'axentra'] },
@@ -259,7 +259,7 @@
   async function responder(k, consulta) {
     var tema = TEMAS[k], e = burbuja('<i></i><i></i><i></i>', 'bot escribe'); await espera(700); e.remove();
     var html = esc(tema.t), ops = document.createElement('div'); ops.className = 'ar-opciones';
-    if (tema.l) { var a = document.createElement('a'); a.href = R + tema.l[0]; a.textContent = 'Ver ' + tema.l[1] + ' →'; a.setAttribute('data-teleporte', tema.l[1]); ops.appendChild(a); }
+    if (tema.l) { var a = document.createElement('a'); a.href = /^https?:/.test(tema.l[0]) ? tema.l[0] : R + tema.l[0]; a.textContent = 'Ver ' + tema.l[1] + ' →'; a.setAttribute('data-teleporte', tema.l[1]); ops.appendChild(a); }
     var wa = tema.wa || (k === 'fuera' && consulta ? 'Hola, vengo de la página de AXENTRA. Mi consulta: ' + consulta : null);
     if (wa || k === 'urgente') { var w = document.createElement('a'); w.className = 'wa'; w.href = WA + '?text=' + encodeURIComponent(wa || 'Hola, necesito algo urgente con IA (AI Quick Solution).'); w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Escribir por WhatsApp'; ops.appendChild(w); }
     (tema.o || []).forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.textContent = ETIQ[o]; b.dataset.tema = o; ops.appendChild(b); });
