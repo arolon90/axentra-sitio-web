@@ -945,3 +945,6 @@ html, body { scroll-behavior: auto; }
 .ind3-pronto { border: 1px dashed rgba(95, 214, 236, .45); }
 .ind3-pronto h3 { color: #5FD6EC; }
 @media (max-width: 560px) { .ind3-pronto .ind3-vis { aspect-ratio: 16 / 9; } }
+.socio-cert { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(0, 86, 255, .08); border: 1px solid rgba(0, 86, 255, .25); font-size: .86rem; font-weight: 600; color: var(--marino); }
+.socio-cert::before { content: "🏅"; }
+.socio-cert a { color: #0056FF; font-weight: 800; }
