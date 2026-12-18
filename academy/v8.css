@@ -948,3 +948,11 @@ html, body { scroll-behavior: auto; }
 .socio-cert { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(0, 86, 255, .08); border: 1px solid rgba(0, 86, 255, .25); font-size: .86rem; font-weight: 600; color: var(--marino); }
 .socio-cert::before { content: "🏅"; }
 .socio-cert a { color: #0056FF; font-weight: 800; }
+
+/* Pie de la tarjeta del socio: certificado y LinkedIn */
+.socio-pie { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.socio-pie .socio-cert { margin-top: 0; }
+.socio-in { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #0A66C2; color: #fff !important; font-size: .86rem; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; }
+.socio-in:hover, .socio-in:focus-visible { background: #004182; transform: translateY(-1px); }
+.socio-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .socio-in { transition: none; } .socio-in:hover { transform: none; } }
