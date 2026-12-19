@@ -1181,15 +1181,7 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .nos .nx-g-cab { text-align: center; }
 .nos .nx-g-cab .nx-eti { color: #0056FF; }
 .nos .nx-g-cab h2 { margin-top: 10px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.1; letter-spacing: -.02em; color: var(--marino); }
-.nos .nx-g { margin-top: 34px; }
-.nos .nx-cinta { margin-top: 40px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.nos .nx-cinta-pista { display: flex; align-items: center; gap: 72px; width: max-content; margin: 0; padding: 14px 0; list-style: none; animation: cinta-corre 38s linear infinite; }
-.nos .nx-cinta:hover .nx-cinta-pista { animation-play-state: paused; }
-.nos .nx-cinta li { flex: none; display: grid; place-items: center; height: 64px; }
-.nos .nx-cinta img { max-height: 56px; max-width: 150px; object-fit: contain; }
-@keyframes cinta-corre { to { transform: translateX(calc(-50% - 36px)); } }
-@media (max-width: 560px) { .nos .nx-cinta-pista { gap: 44px; animation-duration: 28s; } .nos .nx-cinta li { height: 48px; } .nos .nx-cinta img { max-height: 42px; max-width: 110px; } @keyframes cinta-corre { to { transform: translateX(calc(-50% - 22px)); } } }
-@media (prefers-reduced-motion: reduce) { .nos .nx-cinta-pista { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .nos .nx-cinta-pista li:nth-child(n+9) { display: none; } .nos .nx-cinta { -webkit-mask-image: none; mask-image: none; } }
+.nos .nx-g { margin-top: 46px; }
 .nos .nx-g-tabs { display: grid; gap: 14px; }
 .nos .nx-g-fila { display: grid; gap: 14px; }
 .nos .nx-g-5 { grid-template-columns: repeat(5, 1fr); }
