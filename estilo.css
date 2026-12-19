@@ -1349,3 +1349,44 @@ html:not(.js) .nos .nx-linea .nx-fila { opacity: 1; }
 .js .nos .nx-mv2-txt.listo .pal.on { opacity: 1; }
 @media (max-width: 800px) { .nos .nx-mv2 { padding: 80px 0; } .nos .nx-mv2-fila { grid-template-columns: 1fr; gap: 14px; padding: 40px 0; } .nos .nx-mv2-eti { padding-top: 0; } }
 @media (prefers-reduced-motion: reduce) { .js .nos .nx-mv2-txt.listo .pal { opacity: 1; transition: none; } }
+
+/* Nuestro camino en modo pasos (con JS): eje con todos los hitos y uno abierto abajo */
+.nos .nx-linea.modo-paso::after, .nos .nx-linea.modo-paso .nx-linea-progreso { display: none; }
+.nos .nx-eje { position: relative; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); margin: 6px 0 0; }
+.nos .nx-eje-linea { position: absolute; left: calc(100% / 22); right: calc(100% / 22); top: 11px; height: 2px; background: repeating-linear-gradient(90deg, #cfc6b4 0 6px, transparent 6px 11px); }
+.nos .nx-eje-linea span { display: block; height: 100%; background: linear-gradient(90deg, #00C4E0, #0056FF); transform-origin: left; transform: scaleX(0); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.nos .nx-eje-p { position: relative; display: grid; justify-items: center; gap: 10px; padding: 0 2px 4px; border: 0; background: none; font: inherit; cursor: pointer; }
+.nos .nx-eje-punto { width: 24px; height: 24px; border-radius: 50%; border: 3px solid #0056FF; background: #fbf9f5; box-sizing: border-box; transition: transform .3s, background .3s, box-shadow .3s; }
+.nos .nx-eje-p.futuro .nx-eje-punto { border-color: #7C5CFF; }
+.nos .nx-eje-p.pasado .nx-eje-punto { background: #0056FF; }
+.nos .nx-eje-p[aria-selected="true"] .nx-eje-punto { background: #0056FF; transform: scale(1.25); box-shadow: 0 0 0 6px rgba(0, 86, 255, .16); }
+.nos .nx-eje-p.futuro[aria-selected="true"] .nx-eje-punto { background: #7C5CFF; box-shadow: 0 0 0 6px rgba(124, 92, 255, .18); }
+.nos .nx-eje-txt { font-size: .78rem; font-weight: 700; color: #6b7487; white-space: nowrap; transition: color .3s; }
+.nos .nx-eje-p[aria-selected="true"] .nx-eje-txt { color: var(--marino); }
+.nos .nx-eje-p.futuro .nx-eje-txt { color: #9a8be0; }
+.nos .nx-eje-p:hover .nx-eje-punto { transform: scale(1.15); }
+.nos .nx-eje-p:focus-visible { outline: none; }
+.nos .nx-eje-p:focus-visible .nx-eje-punto { outline: 2px solid #0056FF; outline-offset: 4px; }
+.nos .nx-linea.modo-paso .nx-camino { display: block; overflow: visible; margin-top: 28px; padding: 0; min-height: 230px; }
+.nos .nx-linea.modo-paso .nx-fila { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; padding: 34px 40px; border: 1px solid #e6e0d4 !important; border-radius: 24px; background: #fff; opacity: 1; }
+.nos .nx-linea.modo-paso .nx-fila[hidden] { display: none; }
+.nos .nx-linea.modo-paso .nx-fila::before, .nos .nx-linea.modo-paso .nx-fila::after { display: none; }
+.nos .nx-linea.modo-paso .nx-fecha { margin: 0; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; }
+.nos .nx-linea.modo-paso .nx-viene { display: block; margin: 8px 0 0; }
+.nos .nx-linea.modo-paso .nx-fila h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.2; }
+.nos .nx-linea.modo-paso .nx-fila p:not(.nx-fecha) { margin-top: 10px; max-width: 640px; font-size: 1.05rem; line-height: 1.65; }
+.nos .nx-linea.modo-paso .nx-futuro { background: linear-gradient(135deg, #fff, #f6f3ff); border-color: #e3dcff !important; }
+.nos .entra-hito { animation: hito-entra .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes hito-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .nos .nx-eje-txt { display: none; }
+  .nos .nx-eje-p[aria-selected="true"] .nx-eje-txt { display: none; }
+  .nos .nx-eje-punto { width: 18px; height: 18px; border-width: 2.5px; }
+  .nos .nx-eje-linea { top: 8px; }
+  .nos .nx-linea.modo-paso .nx-fila { grid-template-columns: 1fr; gap: 10px; padding: 24px 20px; }
+  .nos .nx-linea.modo-paso .nx-fecha { font-size: 1.1rem; }
+  .nos .nx-linea.modo-paso .nx-camino { min-height: 330px; }
+  .nos .nx-linea .nx-linea-nav { display: flex; }
+  .nos .nx-linea-flechas { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { .nos .nx-eje-linea span, .nos .nx-eje-punto { transition: none; } }
