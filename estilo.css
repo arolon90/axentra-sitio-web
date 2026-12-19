@@ -1107,3 +1107,5 @@ body.zoom-abierto { overflow: hidden; }
 @media (max-width: 560px) { .nos .nx-linea .nx-fila { flex-basis: 78%; } .nos .nx-linea-flechas { display: none; } }
 .nos .nx-linea .nx-fila:not(.nx-futuro)::before { background: #0056FF; }
 .nos .nx-linea .nx-fila:first-child::after { border-color: #00C4E0; }
+.nos .nx-historia.sin-foto { grid-template-columns: 1fr; }
+.nos .nx-historia.sin-foto .nx-relato { max-width: 820px; }
