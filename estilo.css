@@ -974,3 +974,21 @@ body.zoom-abierto { overflow: hidden; }
 @keyframes zoom-img { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (max-width: 560px) { .caso { flex-basis: 100%; } .par { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { .caso, .caso-logo img { transition: none; } .caso:hover, .caso-logo:hover img { transform: none; } .zoom-logo, .zoom-logo img { animation: none; } }
+
+/* Carrusel de casos de clientes */
+.cc { position: relative; }
+.casos.cc-pista { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px 4px 22px; outline: none; }
+.casos.cc-pista::-webkit-scrollbar { display: none; }
+.cc-pista .caso { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+.cc-flecha { position: absolute; top: 40%; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; color: var(--marino); font-size: 1.8rem; line-height: 1; box-shadow: 0 10px 24px rgba(0, 31, 64, .14); cursor: pointer; transition: transform .2s, background .2s; }
+.cc-flecha:hover { background: #0056FF; color: #fff; transform: scale(1.06); }
+.cc-flecha:focus-visible { outline: 2px solid #0056FF; outline-offset: 3px; }
+.cc-ant { left: -22px; } .cc-sig { right: -22px; }
+.cc.sin-flechas .cc-flecha, .cc.sin-flechas .cc-puntos { display: none; }
+.cc-puntos { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.cc-puntos button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(0, 31, 64, .2); cursor: pointer; transition: width .25s, background .25s; }
+.cc-puntos button[aria-selected="true"] { width: 26px; background: #0056FF; }
+.cc-pista:focus-visible { outline: 2px solid #0056FF; outline-offset: 4px; border-radius: 22px; }
+@media (max-width: 1000px) { .cc-pista .caso { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 700px) { .cc-pista .caso { flex-basis: 86%; } .cc-flecha { display: none; } }
+@media (max-width: 1240px) and (min-width: 701px) { .cc-ant { left: -6px; } .cc-sig { right: -6px; } }
