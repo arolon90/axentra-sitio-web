@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nosotros · AXENTRA</title>
 <meta name="description" content="AXENTRA AI Paraguay: inteligencia artificial, sistemas de gestión con Odoo y formación en IA para empresas paraguayas.">
-<link rel="stylesheet" href="estilo.css?v=20261219x">
-<link rel="stylesheet" href="anfitrion.css?v=20261219x">
+<link rel="stylesheet" href="estilo.css?v=20261219z">
+<link rel="stylesheet" href="anfitrion.css?v=20261219z">
 </head>
 <body class="nos">
 <header class="barra">
@@ -87,15 +87,30 @@
   </div>
 </div></section>
 
-<section class="nx-bloque nx-como" id="como" data-pasos><div class="ancho">
+<section class="nx-bloque nx-como" id="como"><div class="ancho">
   <div class="nx-rev"><p class="nx-eti">Cómo trabajamos</p><h2>Primero entendemos. Después, la tecnología.</h2></div>
-  <div class="nx-ruta-caja"><div class="nx-ruta-linea" aria-hidden="true"><span></span></div>
-  <ol class="nx-ruta">
-    <li><span class="nx-ruta-n">1</span><h3>Entendemos tu empresa</h3><p>Relevamos cada área con quien hace el trabajo, para saber cómo funciona de verdad.</p></li>
-    <li><span class="nx-ruta-n">2</span><h3>Definimos procesos y estructura</h3><p>Circuitos, responsables, organigrama y permisos, claros y acordados con cada gerencia.</p></li>
-    <li><span class="nx-ruta-n">3</span><h3>Todo por escrito y firmado</h3><p>Fichas de procesos, bitácora de criterios y actas: nada queda de palabra.</p></li>
-    <li><span class="nx-ruta-n">4</span><h3>Recién ahí, la tecnología</h3><p>Configuramos Odoo y sumamos IA sobre procesos ya definidos, y probamos antes de cada cambio.</p></li>
-  </ol></div>
+  <ol class="nx-pasos nx-rev" data-pasos2>
+    <li class="nx-paso activo" style="--c:#00C4E0">
+      <button type="button" class="nx-paso-cab" aria-expanded="true" aria-controls="nx-paso-1"><span class="nx-paso-n">01</span><span class="nx-paso-t">Entendemos tu empresa</span></button>
+      <div class="nx-paso-det" id="nx-paso-1"><p>Relevamos cada área con quien hace el trabajo, para saber cómo funciona de verdad.</p><ul class="nx-paso-chips"><li>Entrevistas por área</li><li>Cómo se trabaja hoy</li><li>Qué duele y qué falta</li></ul></div>
+      <span class="nx-paso-num" aria-hidden="true">1</span>
+    </li>
+    <li class="nx-paso" style="--c:#14a3e6">
+      <button type="button" class="nx-paso-cab" aria-expanded="false" aria-controls="nx-paso-2"><span class="nx-paso-n">02</span><span class="nx-paso-t">Definimos procesos y estructura</span></button>
+      <div class="nx-paso-det" id="nx-paso-2"><p>Circuitos, responsables, organigrama y permisos, claros y acordados con cada gerencia.</p><ul class="nx-paso-chips"><li>Circuitos</li><li>Responsables</li><li>Organigrama</li><li>Permisos</li></ul></div>
+      <span class="nx-paso-num" aria-hidden="true">2</span>
+    </li>
+    <li class="nx-paso" style="--c:#2a7cf5">
+      <button type="button" class="nx-paso-cab" aria-expanded="false" aria-controls="nx-paso-3"><span class="nx-paso-n">03</span><span class="nx-paso-t">Todo por escrito y firmado</span></button>
+      <div class="nx-paso-det" id="nx-paso-3"><p>Fichas de procesos, bitácora de criterios y actas: nada queda de palabra.</p><ul class="nx-paso-chips"><li>Fichas de procesos</li><li>Bitácora de criterios</li><li>Actas firmadas</li></ul></div>
+      <span class="nx-paso-num" aria-hidden="true">3</span>
+    </li>
+    <li class="nx-paso" style="--c:#0056FF">
+      <button type="button" class="nx-paso-cab" aria-expanded="false" aria-controls="nx-paso-4"><span class="nx-paso-n">04</span><span class="nx-paso-t">Recién ahí, la tecnología</span></button>
+      <div class="nx-paso-det" id="nx-paso-4"><p>Configuramos Odoo y sumamos IA sobre procesos ya definidos, y probamos antes de cada cambio.</p><ul class="nx-paso-chips"><li>Odoo configurado</li><li>Inteligencia artificial</li><li>Pruebas antes de cada cambio</li></ul></div>
+      <span class="nx-paso-num" aria-hidden="true">4</span>
+    </li>
+  </ol>
 </div></section>
 
 <section class="nx-py2" id="paraguay"><div class="ancho nx-py2-fila">
@@ -157,8 +172,8 @@
 </section>
 </main>
 <footer><div class="ancho"><span>© AXENTRA AI Paraguay · IA · Sistemas · Formación</span><span class="pie-links"><a href="contacto.html">Contacto</a><a href="preguntas.html">Preguntas frecuentes</a><a href="arandu-ai.html">Arandu AI</a><a href="admin/">Ingresar</a></span></div></footer>
-<script src="sitio.js?v=20261219x"></script>
-<script src="anfitrion.js?v=20261219x"></script>
+<script src="sitio.js?v=20261219z"></script>
+<script src="anfitrion.js?v=20261219z"></script>
 <script>
 (function(){var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('[data-linea]').forEach(function(c){var l=c.querySelector('.nx-camino');
 c.querySelectorAll('.nx-lf').forEach(function(b){b.addEventListener('click',function(){var f=l.querySelector('.nx-fila');l.scrollBy({left:(f?f.offsetWidth+24:260)*2*Number(b.dataset.dir),behavior:quieto?'auto':'smooth'});});});
@@ -181,10 +196,10 @@ d.addEventListener('keydown',function(e){if(e.key==='ArrowRight')pon(act+1);else
 d.querySelector('.nx-pop-cerrar').addEventListener('click',function(){d.close();});
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
 d.addEventListener('close',function(){if(volver)volver.focus();});})();
-/* cómo trabajamos: la línea se llena al bajar */
-document.querySelectorAll('[data-pasos]').forEach(function(s){var pasos=[].slice.call(s.querySelectorAll('.nx-ruta li')),barra=s.querySelector('.nx-ruta-linea span');
-function upd(){var r=s.getBoundingClientRect(),h=window.innerHeight,p=Math.min(1,Math.max(0,(h*.75-r.top)/(r.height*.8)));if(quieto)p=1;barra.style.transform='scaleX('+p+')';pasos.forEach(function(li,k){li.classList.toggle('llego',p>=(k+.5)/pasos.length);});}
-var pend=false;window.addEventListener('scroll',function(){if(!pend){pend=true;window.requestAnimationFrame(function(){pend=false;upd();});}},{passive:true});window.addEventListener('resize',upd);upd();});
+/* cómo trabajamos: la tarjeta activa se agranda */
+document.querySelectorAll('[data-pasos2]').forEach(function(ol){var ps=[].slice.call(ol.querySelectorAll('.nx-paso')),fino=window.matchMedia('(hover: hover) and (min-width: 1181px)');
+function activar(p){ps.forEach(function(x){var on=x===p;x.classList.toggle('activo',on);x.querySelector('.nx-paso-cab').setAttribute('aria-expanded',on?'true':'false');});}
+ps.forEach(function(p){p.querySelector('.nx-paso-cab').addEventListener('click',function(){activar(p);});p.addEventListener('mouseenter',function(){if(fino.matches)activar(p);});});});
 })();
 </script>
 <script>
