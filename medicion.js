@@ -133,9 +133,20 @@
     '.ax-cookies-pref{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}' +
     '@media (max-width:480px){.ax-cookies-botones button{flex:1}}';
 
-  var aviso = null;
+  var aviso = null, paddingOriginal = null;
+  /* Mientras el aviso está abierto, se deja lugar abajo para que no tape el final de la página */
+  function hacerLugar() {
+    if (!aviso || aviso.hidden) return;
+    if (paddingOriginal === null) paddingOriginal = doc.body.style.paddingBottom;
+    doc.body.style.paddingBottom = (aviso.offsetHeight + 32) + 'px';
+  }
+  function cerrarAviso() {
+    aviso.hidden = true;
+    if (paddingOriginal !== null) { doc.body.style.paddingBottom = paddingOriginal; paddingOriginal = null; }
+  }
+  w.addEventListener('resize', hacerLugar);
   function mostrarAviso() {
-    if (aviso) { aviso.hidden = false; return; }
+    if (aviso) { aviso.hidden = false; hacerLugar(); return; }
     if (!doc.getElementById('ax-cookies-css')) {
       var st = doc.createElement('style'); st.id = 'ax-cookies-css'; st.textContent = CSS; doc.head.appendChild(st);
     }
@@ -148,14 +159,15 @@
       '<div class="ax-cookies-botones"><button type="button" class="ax-no">Rechazar</button>' +
       '<button type="button" class="ax-si">Aceptar</button></div>';
     aviso.querySelector('.ax-si').addEventListener('click', function () {
-      guardar('si'); aviso.hidden = true; activar(true);
+      guardar('si'); cerrarAviso(); activar(true);
     });
     aviso.querySelector('.ax-no').addEventListener('click', function () {
       var antes = leer();
-      guardar('no'); aviso.hidden = true;
+      guardar('no'); cerrarAviso();
       if (antes === 'si') location.reload(); // para apagar lo que ya estaba cargado
     });
     doc.body.appendChild(aviso);
+    hacerLugar();
   }
 
   /* Enlaces "Privacidad · Preferencias de cookies" en el pie de cada página */
