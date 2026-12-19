@@ -1338,3 +1338,19 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 html:not(.js) .nos .nx-linea .nx-fila { opacity: 1; }
 @media (max-width: 560px) { .nos .nx-linea-nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nos .nx-linea .nx-fila, .nos .nx-linea-progreso span { transition: none; } }
+
+/* Nosotros · Misión y visión: banda oscura, texto grande y palabras que se encienden */
+.nos .nx-mv2 { position: relative; overflow: hidden; padding: 120px 0; background: #04162e; color: #fff; }
+.nos .nx-mv2::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 60% at 85% 10%, rgba(0, 86, 255, .28), transparent 70%), radial-gradient(40% 50% at 5% 95%, rgba(0, 196, 224, .18), transparent 70%); pointer-events: none; }
+.nos .nx-mv2 .ancho { position: relative; }
+.nos .nx-mv2-fila { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 56px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.nos .nx-mv2-fila:first-child { padding-top: 0; border-top: 0; }
+.nos .nx-mv2-fila:last-child { padding-bottom: 0; }
+.nos .nx-mv2-eti { align-self: start; display: flex; align-items: center; gap: 12px; padding-top: 12px; font-size: .82rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #5FD6EC; }
+.nos .nx-mv2-eti span { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(95, 214, 236, .4); border-radius: 50%; font-size: .72rem; letter-spacing: 0; color: #fff; }
+.nos .nx-mv2-txt { max-width: 900px; font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 600; line-height: 1.32; letter-spacing: -.02em; color: #fff; }
+.nos .nx-mv2-txt em { font-style: normal; color: #5FD6EC; }
+.js .nos .nx-mv2-txt.listo .pal { opacity: .22; transition: opacity .35s ease; }
+.js .nos .nx-mv2-txt.listo .pal.on { opacity: 1; }
+@media (max-width: 800px) { .nos .nx-mv2 { padding: 80px 0; } .nos .nx-mv2-fila { grid-template-columns: 1fr; gap: 14px; padding: 40px 0; } .nos .nx-mv2-eti { padding-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .js .nos .nx-mv2-txt.listo .pal { opacity: 1; transition: none; } }
