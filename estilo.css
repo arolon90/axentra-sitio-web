@@ -1011,3 +1011,4 @@ body.zoom-abierto { overflow: hidden; }
 .mv-tarjeta .n { margin-bottom: 8px; font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: var(--c); }
 .mv-tarjeta p:last-child { font-size: 1.02rem; line-height: 1.6; color: var(--marino); }
 @media (max-width: 900px) { .historia, .mv { grid-template-columns: 1fr; gap: 28px; } }
+@media (min-width: 901px) { .historia-relato { position: sticky; top: 110px; } }
