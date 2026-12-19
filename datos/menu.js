@@ -13,7 +13,7 @@ Object.assign(window.SITIO, {
     { id: "consultoria",    url: "consultoria.html",    nombre: "Consultoría y procesos" },
     { id: "implementacion", url: "implementacion.html", nombre: "Implementaciones y soporte" },
     { id: "automatizacion", url: "automatizacion.html", nombre: "IA y automatización" },
-    { id: "equipo",         url: "equipo.html",         nombre: "Nuestro equipo" },
+    { id: "equipo",         url: "nosotros.html#equipo",         nombre: "Nuestro equipo" },
     { id: "preguntas",      url: "preguntas.html",      nombre: "Preguntas frecuentes" },
     { id: "contacto",       url: "contacto.html",       nombre: "Contacto" }
   ],
