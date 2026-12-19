@@ -977,7 +977,7 @@ body.zoom-abierto { overflow: hidden; }
 
 /* Carrusel de casos de clientes */
 .cc { position: relative; }
-.casos.cc-pista { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px 4px 22px; outline: none; }
+.casos.cc-pista { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px 4px 40px; margin-bottom: -18px; outline: none; }
 .casos.cc-pista::-webkit-scrollbar { display: none; }
 .cc-pista .caso { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
 .cc-flecha { position: absolute; top: 40%; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; color: var(--marino); font-size: 1.8rem; line-height: 1; box-shadow: 0 10px 24px rgba(0, 31, 64, .14); cursor: pointer; transition: transform .2s, background .2s; }
