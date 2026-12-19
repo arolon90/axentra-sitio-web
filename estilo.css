@@ -1189,10 +1189,10 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .nos .nx-g-frase { display: flex; align-items: center; gap: 14px; margin: 18px 0 2px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b7487; }
 .nos .nx-g-frase-1 { margin-top: 0; }
 .nos .nx-g-frase::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #dfe3ea, transparent); }
-.nos .nx-g-celda { --c: #0056FF; position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; height: 178px; padding: 26px 18px 16px; border: 1px solid #e6e9ef; border-radius: 20px; background: #fff; cursor: pointer; overflow: hidden; transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .35s; }
+.nos .nx-g-celda { --c: #0056FF; position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; height: 164px; padding: 26px 16px 14px; border: 1px solid #e6e9ef; border-radius: 20px; background: #fff; cursor: pointer; overflow: hidden; transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .35s; }
 .nos .nx-g-celda::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 62%); opacity: 0; transition: opacity .35s; }
 .nos .nx-g-celda img { max-width: 72%; max-height: 78px; object-fit: contain; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
-.nos .nx-g-ver { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding-top: 12px; border-top: 1px dashed #e9ecf1; font-size: .78rem; font-weight: 600; color: #5b6578; }
+.nos .nx-g-ver { display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; padding-top: 6px; font-size: .78rem; font-weight: 600; color: #5b6578; }
 .nos .nx-g-flecha { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f1f3f7; color: var(--marino); font-size: .85rem; transition: background .3s, color .3s, transform .3s; }
 .nos .nx-g-celda:hover, .nos .nx-g-celda:focus-visible { transform: translateY(-5px); border-color: color-mix(in srgb, var(--c) 45%, #fff); box-shadow: 0 24px 48px -22px color-mix(in srgb, var(--c) 60%, transparent); }
 .nos .nx-g-celda:hover::before, .nos .nx-g-celda:focus-visible::before { opacity: 1; }
