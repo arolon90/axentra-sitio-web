@@ -941,3 +941,54 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .socio-datos { align-self: stretch; display: flex; flex-direction: column; }
 .socio-datos .socio-pie { margin-top: auto; padding-top: 12px; }
 .socio-datos > .socio-chip, .socio-datos > .socio-cert { align-self: flex-start; }
+
+/* Clientes: casos (qué hicimos con cada uno) y partners */
+.casos-sub { margin: 34px 0 14px; text-align: center; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gris, #5b6b85); }
+.casos { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.caso { flex: 0 1 340px; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 22px; border-radius: 22px; background: #fff; border: 1px solid var(--linea); box-shadow: 0 14px 32px rgba(0, 31, 64, .06); transition: transform .25s ease, box-shadow .25s ease; }
+.caso:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0, 31, 64, .1); }
+.caso-logo { display: grid; place-items: center; width: 100%; height: 150px; margin-bottom: 12px; padding: 16px; border: 0; border-radius: 16px; background: #f4f7fc; cursor: zoom-in; transition: background .2s; }
+.caso-logo:hover { background: #eaf0fa; }
+.caso-logo:focus-visible { outline: 2px solid #0056FF; outline-offset: 2px; }
+.caso-logo img { max-width: 100%; max-height: 118px; object-fit: contain; transition: transform .3s ease; }
+.caso-logo:hover img { transform: scale(1.05); }
+.caso h3 { font-size: 1.12rem; padding: 0 4px; }
+.caso-rubro { padding: 0 4px; font-size: .84rem; font-weight: 700; color: #0891b2; }
+.caso-tec { padding: 0 4px; font-size: .8rem; color: var(--gris, #5b6b85); }
+.caso-texto { padding: 0 4px; margin-top: 4px; font-size: .94rem; line-height: 1.55; color: var(--texto, #33415c); }
+.pars { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.par { flex: 0 1 520px; display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--linea); }
+.par-logo { flex: none; display: grid; place-items: center; width: 92px; height: 56px; padding: 6px; border-radius: 12px; background: #f4f7fc; }
+.par-logo img { max-width: 100%; max-height: 44px; object-fit: contain; }
+.par-info { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+.par-info b { font-size: 1rem; color: var(--marino); }
+.par-info small { font-size: .8rem; font-weight: 700; color: #0891b2; }
+.par-texto { margin-top: 4px; font-size: .9rem; line-height: 1.5; color: var(--texto, #33415c); }
+.zoom-logo { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 24px; background: rgba(0, 20, 45, .78); backdrop-filter: blur(4px); cursor: zoom-out; animation: zoom-entra .25s ease; }
+.zoom-logo[hidden] { display: none; }
+.zoom-logo img { max-width: min(520px, 90vw); max-height: 70vh; padding: 28px; border-radius: 24px; background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); cursor: default; animation: zoom-img .3s cubic-bezier(.2, .8, .2, 1); }
+.zoom-cerrar { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--marino); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.zoom-cerrar:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body.zoom-abierto { overflow: hidden; }
+@keyframes zoom-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoom-img { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 560px) { .caso { flex-basis: 100%; } .par { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .caso, .caso-logo img { transition: none; } .caso:hover, .caso-logo:hover img { transform: none; } .zoom-logo, .zoom-logo img { animation: none; } }
+
+/* Carrusel de casos de clientes */
+.cc { position: relative; }
+.casos.cc-pista { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px 4px 40px; margin-bottom: -18px; outline: none; }
+.casos.cc-pista::-webkit-scrollbar { display: none; }
+.cc-pista .caso { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+.cc-flecha { position: absolute; top: 40%; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; color: var(--marino); font-size: 1.8rem; line-height: 1; box-shadow: 0 10px 24px rgba(0, 31, 64, .14); cursor: pointer; transition: transform .2s, background .2s; }
+.cc-flecha:hover { background: #0056FF; color: #fff; transform: scale(1.06); }
+.cc-flecha:focus-visible { outline: 2px solid #0056FF; outline-offset: 3px; }
+.cc-ant { left: -22px; } .cc-sig { right: -22px; }
+.cc.sin-flechas .cc-flecha, .cc.sin-flechas .cc-puntos { display: none; }
+.cc-puntos { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.cc-puntos button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(0, 31, 64, .2); cursor: pointer; transition: width .25s, background .25s; }
+.cc-puntos button[aria-selected="true"] { width: 26px; background: #0056FF; }
+.cc-pista:focus-visible { outline: 2px solid #0056FF; outline-offset: 4px; border-radius: 22px; }
+@media (max-width: 1000px) { .cc-pista .caso { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 700px) { .cc-pista .caso { flex-basis: 86%; } .cc-flecha { display: none; } }
+@media (max-width: 1240px) and (min-width: 701px) { .cc-ant { left: -6px; } .cc-sig { right: -6px; } }

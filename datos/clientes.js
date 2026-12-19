@@ -29,6 +29,16 @@ Object.assign(window.SITIO, {
       visible: true
     },
     {
+      nombre: "Dino Labs",
+      etiqueta: "Meta Tech Provider",
+      descripcion: "WhatsApp Business API e inteligencia artificial para empresas",
+      color: "#0056ff",
+      logo: "assets/clientes/dino-labs.png",
+      enlace: "",
+      visible: true,
+      orden: 2
+    },
+    {
       nombre: "BG Abogados",
       etiqueta: "Partner",
       descripcion: "Asesoría Jurídica",
@@ -36,10 +46,10 @@ Object.assign(window.SITIO, {
       logo: "assets/partners/bg-abogados.png",
       enlace: "https://www.bgabogados.com.py",
       visible: true,
-      orden: 2
+      orden: 3
     },
     {
-      orden: 3,
+      orden: 4,
       nombre: "Code100",
       etiqueta: "Partner de firma digital",
       descripcion: "Firma digital y electrónica para la facturación electrónica",
