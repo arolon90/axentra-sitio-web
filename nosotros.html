@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nosotros · AXENTRA</title>
 <meta name="description" content="AXENTRA AI Paraguay: inteligencia artificial, sistemas de gestión con Odoo y formación en IA para empresas paraguayas.">
-<link rel="stylesheet" href="estilo.css?v=20261219r">
-<link rel="stylesheet" href="anfitrion.css?v=20261219r">
+<link rel="stylesheet" href="estilo.css?v=20261219s">
+<link rel="stylesheet" href="anfitrion.css?v=20261219s">
 </head>
 <body class="nos">
 <header class="barra">
@@ -121,6 +121,7 @@
 
 <section class="nx-clientes" id="clientes"><div class="ancho">
   <div class="nx-g-cab nx-rev"><p class="nx-eti">Clientes y partners</p><h2>Empresas que confían en nosotros.</h2></div>
+  <div class="nx-cinta nx-rev" aria-hidden="true"><ul class="nx-cinta-pista"><li><img src="img/clientes/roy-trigo.png" alt="" loading="lazy"></li><li><img src="img/partners/odoo.svg" alt="" loading="lazy"></li><li><img src="img/clientes/odonto-excellence.png" alt="" loading="lazy"></li><li><img src="img/partners/bg-abogados.png" alt="" loading="lazy"></li><li><img src="img/clientes/roy-comercial.png" alt="" loading="lazy"></li><li><img src="img/clientes/dino-labs.png" alt="" loading="lazy"></li><li><img src="img/clientes/veterinaria-pw.png" alt="" loading="lazy"></li><li><img src="img/partners/code100.png" alt="" loading="lazy"></li><li><img src="img/clientes/roy-trigo.png" alt="" loading="lazy"></li><li><img src="img/partners/odoo.svg" alt="" loading="lazy"></li><li><img src="img/clientes/odonto-excellence.png" alt="" loading="lazy"></li><li><img src="img/partners/bg-abogados.png" alt="" loading="lazy"></li><li><img src="img/clientes/roy-comercial.png" alt="" loading="lazy"></li><li><img src="img/clientes/dino-labs.png" alt="" loading="lazy"></li><li><img src="img/clientes/veterinaria-pw.png" alt="" loading="lazy"></li><li><img src="img/partners/code100.png" alt="" loading="lazy"></li></ul></div>
   <div class="nx-g nx-rev" data-grilla>
     <div class="nx-g-tabs">
       <p class="nx-g-frase nx-g-frase-1"><span>Clientes de distintos rubros</span></p>
@@ -148,8 +149,8 @@
 </section>
 </main>
 <footer><div class="ancho"><span>© AXENTRA AI Paraguay · IA · Sistemas · Formación</span><span class="pie-links"><a href="contacto.html">Contacto</a><a href="preguntas.html">Preguntas frecuentes</a><a href="arandu-ai.html">Arandu AI</a><a href="admin/">Ingresar</a></span></div></footer>
-<script src="sitio.js?v=20261219r"></script>
-<script src="anfitrion.js?v=20261219r"></script>
+<script src="sitio.js?v=20261219s"></script>
+<script src="anfitrion.js?v=20261219s"></script>
 <script>
 (function(){var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('[data-linea]').forEach(function(c){var l=c.querySelector('.nx-camino');
 c.querySelectorAll('.nx-lf').forEach(function(b){b.addEventListener('click',function(){var f=l.querySelector('.nx-fila');l.scrollBy({left:(f?f.offsetWidth+24:260)*2*Number(b.dataset.dir),behavior:quieto?'auto':'smooth'});});});
@@ -164,7 +165,7 @@ var rev=document.querySelectorAll('.nx-rev');if(quieto||!('IntersectionObserver'
 (function(){var d=document.getElementById('nx-pop');if(!d||!d.showModal)return;var img=d.querySelector('.nx-pop-logo img'),cuerpo=d.querySelector('.nx-pop-cuerpo'),num=d.querySelector('.nx-pop-num'),clase=d.querySelector('.nx-pop-clase'),cta=d.querySelector('.nx-pop-cta'),bs=[].slice.call(document.querySelectorAll('[data-ficha]')),act=0,volver=null;
 function pon(k){act=(k+bs.length)%bs.length;var b=bs[act],f=document.getElementById(b.dataset.ficha),i=b.querySelector('img');d.style.setProperty('--c',b.style.getPropertyValue('--c'));img.src=i.src;img.alt='';cuerpo.innerHTML=f.innerHTML;var h=cuerpo.querySelector('h3');if(h)h.id='nx-pop-titulo';
 var con=cuerpo.querySelector('.nx-g-con');if(con){var ul=document.createElement('ul');ul.className='nx-pop-chips';con.textContent.replace(/^Con /,'').split(' · ').forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});con.replaceWith(ul);}
-var t=cuerpo.querySelector('.nx-g-tipo');var esP=t&&/^Partner/.test(t.textContent);clase.textContent=esP?'Partner':'Cliente';cta.hidden=!!esP;num.textContent=String(act+1).padStart(2,'0')+' / '+String(bs.length).padStart(2,'0');
+var t=cuerpo.querySelector('.nx-g-tipo');var esP=t&&/^Partner/.test(t.textContent);clase.textContent=esP?'Partner':'Cliente';if(esP&&document.activeElement===cta)d.querySelector('[data-ir="1"]').focus();cta.hidden=!!esP;num.textContent=String(act+1).padStart(2,'0')+' / '+String(bs.length).padStart(2,'0');
 d.classList.remove('cambia');void d.offsetWidth;d.classList.add('cambia');}
 bs.forEach(function(b,k){b.addEventListener('click',function(){volver=b;pon(k);d.showModal();});});
 d.querySelectorAll('[data-ir]').forEach(function(x){x.addEventListener('click',function(){pon(act+Number(x.dataset.ir));});});
