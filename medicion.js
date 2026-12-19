@@ -131,21 +131,42 @@
     '.ax-cookies button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
     '.ax-cookies-pie a{color:inherit}' +
     '.ax-cookies-pref{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}' +
+    'html.ax-cookies-abierto .ar-chat-boton,html.ax-cookies-abierto .wa-flotante{bottom:calc(var(--ax-cookies-alto,0px) + 28px)}' +
     '@media (max-width:480px){.ax-cookies-botones button{flex:1}}';
 
-  var aviso = null, paddingOriginal = null;
+  var aviso = null, paddingOriginal = null, focoAnterior = null;
   /* Mientras el aviso está abierto, se deja lugar abajo para que no tape el final de la página */
   function hacerLugar() {
     if (!aviso || aviso.hidden) return;
     if (paddingOriginal === null) paddingOriginal = doc.body.style.paddingBottom;
     doc.body.style.paddingBottom = (aviso.offsetHeight + 32) + 'px';
+    doc.documentElement.style.setProperty('--ax-cookies-alto', aviso.offsetHeight + 'px');
+    doc.documentElement.classList.add('ax-cookies-abierto');
   }
   function cerrarAviso() {
     aviso.hidden = true;
     if (paddingOriginal !== null) { doc.body.style.paddingBottom = paddingOriginal; paddingOriginal = null; }
+    doc.documentElement.classList.remove('ax-cookies-abierto');
+    /* El foco vuelve a donde estaba (por ejemplo, al enlace "Preferencias de cookies") */
+    if (focoAnterior && doc.contains(focoAnterior) && focoAnterior.focus) focoAnterior.focus();
+    focoAnterior = null;
+  }
+
+  /* Borra las cookies de Google Analytics y Clarity cuando la persona pasa de Aceptar a Rechazar */
+  function borrarCookies() {
+    var nombres = doc.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+      .filter(function (n) { return /^(_ga|_ga_.+|_gid|_gat.*|_clck|_clsk|CLID|MUID)$/.test(n); });
+    var partes = location.hostname.split('.'), dominios = [''];
+    for (var i = 0; i < partes.length - 1; i++) dominios.push('.' + partes.slice(i).join('.'));
+    nombres.forEach(function (n) {
+      dominios.forEach(function (d) {
+        doc.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
   }
   w.addEventListener('resize', hacerLugar);
   function mostrarAviso() {
+    if (doc.activeElement && doc.activeElement !== doc.body) focoAnterior = doc.activeElement;
     if (aviso) { aviso.hidden = false; hacerLugar(); return; }
     if (!doc.getElementById('ax-cookies-css')) {
       var st = doc.createElement('style'); st.id = 'ax-cookies-css'; st.textContent = CSS; doc.head.appendChild(st);
@@ -164,9 +185,9 @@
     aviso.querySelector('.ax-no').addEventListener('click', function () {
       var antes = leer();
       guardar('no'); cerrarAviso();
-      if (antes === 'si') location.reload(); // para apagar lo que ya estaba cargado
+      if (antes === 'si') { borrarCookies(); location.reload(); } // para apagar lo que ya estaba cargado
     });
-    doc.body.appendChild(aviso);
+    doc.body.insertBefore(aviso, doc.body.firstChild); // primero en el orden del teclado
     hacerLugar();
   }
 
