@@ -992,3 +992,22 @@ body.zoom-abierto { overflow: hidden; }
 @media (max-width: 1000px) { .cc-pista .caso { flex-basis: calc((100% - 18px) / 2); } }
 @media (max-width: 700px) { .cc-pista .caso { flex-basis: 86%; } .cc-flecha { display: none; } }
 @media (max-width: 1240px) and (min-width: 701px) { .cc-ant { left: -6px; } .cc-sig { right: -6px; } }
+
+/* Nosotros: nuestra historia, línea de tiempo, misión y visión */
+.historia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.historia-relato h2 { margin-bottom: 14px; }
+.historia-relato .b + .b { margin-top: 12px; }
+.hitos { position: relative; list-style: none; margin: 0; padding: 4px 0 0 30px; }
+.hitos::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: linear-gradient(#00C4E0, #0056FF); }
+.hito { position: relative; padding: 0 0 26px; }
+.hito:last-child { padding-bottom: 0; }
+.hito-punto { position: absolute; left: -30px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid #0056FF; box-shadow: 0 0 0 4px rgba(0, 86, 255, .12); }
+.hito:first-child .hito-punto { border-color: #00C4E0; box-shadow: 0 0 0 4px rgba(0, 196, 224, .18); }
+.hito-fecha { font-size: .82rem; font-weight: 800; letter-spacing: .03em; color: #0056FF; }
+.hito h3 { margin: 2px 0 4px; font-size: 1.1rem; }
+.hito p:last-child { font-size: .95rem; line-height: 1.55; color: var(--texto, #33415c); }
+.mv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+.mv-tarjeta { padding: 24px 26px; border-radius: 22px; background: #fff; border: 1px solid var(--linea); border-top: 4px solid var(--c); box-shadow: 0 14px 32px rgba(0, 31, 64, .06); }
+.mv-tarjeta .n { margin-bottom: 8px; font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: var(--c); }
+.mv-tarjeta p:last-child { font-size: 1.02rem; line-height: 1.6; color: var(--marino); }
+@media (max-width: 900px) { .historia, .mv { grid-template-columns: 1fr; gap: 28px; } }
