@@ -1324,3 +1324,17 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 @media (max-width: 1000px) { .nos .nx-haces { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; } .nos .nx-hace-vis { height: 200px; } }
 @media (prefers-reduced-motion: reduce) { .nos .nx-hace, .nos .nx-hace-robot, .nos .nx-hace-apps img, .nos .nx-hace-medallas img, .nos .nx-hace-ir span { transition: none; } .nos .nx-hace:hover { transform: none; } .nos .nx-hace:hover .nx-hace-robot { transform: translateX(-50%); } }
 .nos #que-hacemos .nx-eti { color: #0056FF; }
+
+/* Nuestro camino: contador, barra de avance y hitos ya vistos */
+.nos .nx-linea-nav { display: flex; align-items: center; gap: 14px; }
+.nos .nx-linea-cuenta { font-size: .85rem; font-weight: 700; color: #6b7487; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nos .nx-linea-progreso { height: 4px; margin-top: 22px; border-radius: 4px; background: #e9e4da; overflow: hidden; }
+.nos .nx-linea-progreso span { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #00C4E0, #0056FF 70%, #7C5CFF); transform-origin: left; transform: scaleX(0); transition: transform .35s ease; }
+.nos .nx-linea .nx-fila { opacity: .55; transition: opacity .4s; }
+.nos .nx-linea .nx-fila.leido { opacity: 1; }
+.nos .nx-linea .nx-fila.leido::after { background: #0056FF; box-shadow: 0 0 0 4px rgba(0, 86, 255, .15); }
+.nos .nx-linea .nx-fila.nx-futuro.leido::after { background: #7C5CFF; box-shadow: 0 0 0 4px rgba(124, 92, 255, .15); }
+.nos .nx-linea .nx-fila:first-child.leido::after { background: #00C4E0; box-shadow: 0 0 0 4px rgba(0, 196, 224, .18); }
+html:not(.js) .nos .nx-linea .nx-fila { opacity: 1; }
+@media (max-width: 560px) { .nos .nx-linea-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nos .nx-linea .nx-fila, .nos .nx-linea-progreso span { transition: none; } }
