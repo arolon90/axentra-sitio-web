@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nosotros · AXENTRA</title>
 <meta name="description" content="AXENTRA AI Paraguay: inteligencia artificial, sistemas de gestión con Odoo y formación en IA para empresas paraguayas.">
-<link rel="stylesheet" href="estilo.css?v=20261219y">
-<link rel="stylesheet" href="anfitrion.css?v=20261219y">
+<link rel="stylesheet" href="estilo.css?v=20261219z">
+<link rel="stylesheet" href="anfitrion.css?v=20261219z">
 </head>
 <body class="nos">
 <header class="barra">
@@ -172,8 +172,8 @@
 </section>
 </main>
 <footer><div class="ancho"><span>© AXENTRA AI Paraguay · IA · Sistemas · Formación</span><span class="pie-links"><a href="contacto.html">Contacto</a><a href="preguntas.html">Preguntas frecuentes</a><a href="arandu-ai.html">Arandu AI</a><a href="admin/">Ingresar</a></span></div></footer>
-<script src="sitio.js?v=20261219y"></script>
-<script src="anfitrion.js?v=20261219y"></script>
+<script src="sitio.js?v=20261219z"></script>
+<script src="anfitrion.js?v=20261219z"></script>
 <script>
 (function(){var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('[data-linea]').forEach(function(c){var l=c.querySelector('.nx-camino');
 c.querySelectorAll('.nx-lf').forEach(function(b){b.addEventListener('click',function(){var f=l.querySelector('.nx-fila');l.scrollBy({left:(f?f.offsetWidth+24:260)*2*Number(b.dataset.dir),behavior:quieto?'auto':'smooth'});});});
@@ -197,7 +197,7 @@ d.querySelector('.nx-pop-cerrar').addEventListener('click',function(){d.close();
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
 d.addEventListener('close',function(){if(volver)volver.focus();});})();
 /* cómo trabajamos: la tarjeta activa se agranda */
-document.querySelectorAll('[data-pasos2]').forEach(function(ol){var ps=[].slice.call(ol.querySelectorAll('.nx-paso')),fino=window.matchMedia('(hover: hover) and (min-width: 901px)');
+document.querySelectorAll('[data-pasos2]').forEach(function(ol){var ps=[].slice.call(ol.querySelectorAll('.nx-paso')),fino=window.matchMedia('(hover: hover) and (min-width: 1181px)');
 function activar(p){ps.forEach(function(x){var on=x===p;x.classList.toggle('activo',on);x.querySelector('.nx-paso-cab').setAttribute('aria-expanded',on?'true':'false');});}
 ps.forEach(function(p){p.querySelector('.nx-paso-cab').addEventListener('click',function(){activar(p);});p.addEventListener('mouseenter',function(){if(fino.matches)activar(p);});});});
 })();
