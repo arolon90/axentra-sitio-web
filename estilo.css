@@ -1030,7 +1030,7 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .nos .nx-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 .nos .nx-relato h2 { margin: 10px 0 22px; }
 .nos .nx-relato p:not(.nx-eti) { margin-top: 14px; font-size: 1.05rem; line-height: 1.75; color: #3a4459; }
-.nos .nx-relato .nx-eti, .nos .nx-mv .nx-eti { color: #0056FF; }
+.nos .nx-relato .nx-eti { color: #0056FF; }
 .nos .nx-cita { margin: 70px auto 0; max-width: 860px; text-align: center; }
 .nos .nx-cita p { font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; color: var(--marino); }
 .nos .nx-cita p::before { content: "“"; display: block; font-size: 4rem; line-height: .6; color: #00C4E0; }
@@ -1046,9 +1046,6 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .nos .nx-fila p:not(.nx-fecha) { margin-top: 4px; font-size: .96rem; line-height: 1.6; color: #4a5468; }
 .nos .nx-futuro .nx-fecha, .nos .nx-futuro h3 { color: #7C5CFF; }
 .nos .nx-viene { display: block; margin-top: 2px; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9a8be0; }
-.nos .nx-mv { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-.nos .nx-mv > div { padding: 0 48px; }
-.nos .nx-mv > div:first-child { padding-left: 0; border-right: 1px solid #e3ddd1; }
 .nos .nx-grande { margin-top: 14px; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.5; color: var(--marino); }
 .nos .nx-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .nos .nx-cols > div { padding-top: 18px; border-top: 2px solid var(--marino); }
@@ -1068,8 +1065,7 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .nos .nx-py dd { margin: 4px 0 0; font-size: .94rem; color: #4a5468; }
 .nos #clientes .grad { background: none; -webkit-text-fill-color: currentColor; color: var(--marino); }
 @media (max-width: 900px) {
-  .nos .nx-historia, .nos .nx-dos, .nos .nx-mv, .nos .nx-cols, .nos .nx-pasos { grid-template-columns: 1fr; gap: 32px; }
-  .nos .nx-mv > div { padding: 0; } .nos .nx-mv > div:first-child { border-right: 0; padding-bottom: 32px; border-bottom: 1px solid #e3ddd1; }
+  .nos .nx-historia, .nos .nx-dos, .nos .nx-cols, .nos .nx-pasos { grid-template-columns: 1fr; gap: 32px; }
   .nos .nx-foto { aspect-ratio: 4 / 3; }
   .nos .nx-bloque { padding: 64px 0; } .nos .nx-cab { padding: 120px 0 54px; }
 }
