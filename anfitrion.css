@@ -80,6 +80,7 @@
 .ar-opciones button, .ar-opciones a { padding: 7px 12px; border-radius: 999px; border: 1px solid #B9CDE6; background: #fff; color: #0A3A6B; font: 600 .85rem "AX Texto", system-ui, sans-serif; cursor: pointer; text-decoration: none; }
 .ar-opciones button:hover, .ar-opciones a:hover { border-color: #00C4E0; background: #EAF9FD; }
 .ar-opciones .wa { background: #1FAF62; border-color: #1FAF62; color: #fff; }
+.ar-opciones .wa:hover, .ar-opciones .wa:focus-visible { background: #178F50; border-color: #178F50; color: #fff; }
 .ar-escribir { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #DCE6F2; background: #fff; }
 .ar-escribir input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid #C9D7E8; font: 500 .95rem "AX Texto", system-ui, sans-serif; }
 .ar-escribir button { padding: 0 16px; border-radius: 999px; border: 0; background: linear-gradient(120deg, #0056FF, #00C4E0); color: #fff; font: 700 .9rem "AX Titulos", system-ui, sans-serif; cursor: pointer; }
