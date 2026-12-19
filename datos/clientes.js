@@ -8,7 +8,10 @@ Object.assign(window.SITIO, {
      Si "logo" se deja "", se muestran las iniciales con el color indicado. visible: false lo oculta sin borrarlo. */
   clientes: [
     { orden: 1, nombre: "Dino Labs EAS", rubro: "Tecnología · WhatsApp API e IA", detalle: "", iniciales: "DL", color: "#0056ff", logo: "assets/clientes/dino-labs.png", visible: true },
-    { orden: 2, nombre: "Veterinaria Petlliwood", rubro: "Salud animal", detalle: "", iniciales: "PW", color: "#111111", logo: "assets/clientes/veterinaria-pw.png", visible: true }
+    { orden: 2, nombre: "Veterinaria Petlliwood", rubro: "Salud animal", detalle: "", iniciales: "PW", color: "#111111", logo: "assets/clientes/veterinaria-pw.png", visible: true },
+    { orden: 3, nombre: "Roy Trigo", rubro: "Arquitectura, ingeniería y construcción", detalle: "", iniciales: "RT", color: "#111111", logo: "assets/clientes/roy-trigo.png", visible: true },
+    { orden: 4, nombre: "Roy Comercial", rubro: "Muebles y accesorios", detalle: "", iniciales: "RC", color: "#f2a93b", logo: "assets/clientes/roy-comercial.png", visible: true },
+    { orden: 5, nombre: "Odonto Excellence Tobatí", rubro: "Clínica dental", detalle: "", iniciales: "OE", color: "#e30613", logo: "assets/clientes/odonto-excellence.png", visible: true }
   ],
 
   /* PARTNERS: se muestran en la tarjeta de abajo de la portada, en este orden.
