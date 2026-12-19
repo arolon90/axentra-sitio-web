@@ -1145,22 +1145,8 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .js .nos .nx-rev.on { opacity: 1; transform: none; }
 /* Cómo trabajamos: ruta que se llena */
 .nos .nx-como { position: relative; }
-.nos .nx-ruta { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 56px 0 0; padding: 0; list-style: none; }
-.nos .nx-ruta-linea { position: absolute; left: 0; right: 0; height: 3px; margin-top: -1px; background: #e3ddd1; }
 .nos .nx-como .ancho { position: relative; }
-.nos .nx-como .nx-ruta-linea { top: auto; }
-.nos .nx-ruta-linea span { display: block; height: 100%; background: linear-gradient(90deg, #00C4E0, #0056FF); transform: scaleX(0); transform-origin: left; transition: transform .2s linear; }
-.nos .nx-ruta-n { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 50%; background: #fff; border: 3px solid #e3ddd1; font-size: 1.3rem; font-weight: 800; color: #b5ab99; transition: border-color .4s, color .4s, background .4s, transform .4s; }
-.nos .nx-ruta li.llego .nx-ruta-n { border-color: #0056FF; background: #0056FF; color: #fff; transform: scale(1.08); box-shadow: 0 0 0 8px rgba(0, 86, 255, .12); }
-.nos .nx-ruta h3 { font-size: 1.12rem; color: var(--marino); transition: color .4s; }
-.nos .nx-ruta li:not(.llego) h3 { color: #8a8f9c; }
-.nos .nx-ruta p { margin-top: 6px; font-size: .96rem; line-height: 1.6; color: #4a5468; }
-@media (max-width: 900px) { .nos .nx-ruta { grid-template-columns: 1fr 1fr; } .nos .nx-ruta-linea { display: none; } }
-@media (max-width: 560px) { .nos .nx-ruta { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .nos .nx-rev { opacity: 1; transform: none; transition: none; } }
-.nos .nx-ruta-caja { position: relative; margin-top: 56px; }
-.nos .nx-ruta-caja .nx-ruta { margin-top: 0; }
-.nos .nx-ruta-caja .nx-ruta-linea { top: 28px; left: 28px; right: 28px; }
 .nos .nx-como .nx-eti { color: #0056FF; }
 /* Hecho para Paraguay, estilo «panel con tarjeta flotante» */
 .nos .nx-py2 { padding: 110px 0; background: #fbf9f5; overflow: hidden; }
@@ -1267,3 +1253,35 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 
 .nos .nx-camino a { color: #0056FF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .nos .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Nosotros · Cómo trabajamos: pasos en tarjetas, la activa se agranda */
+.nos .nx-pasos { display: flex; gap: 14px; height: 380px; margin: 48px 0 0; padding: 0; list-style: none; }
+.nos .nx-paso { --c: #0056FF; position: relative; isolation: isolate; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 26px; border: 1px solid #e3e7ee; border-radius: 26px; background: #fff; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1), border-color .4s, box-shadow .4s; }
+.nos .nx-paso.activo { flex-grow: 2.6; border-color: color-mix(in srgb, var(--c) 45%, #fff); box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--c) 80%, transparent); }
+.nos .nx-paso::before { content: ""; position: absolute; inset: auto -20% -40% -20%; z-index: -1; height: 75%; background: radial-gradient(60% 60% at 50% 60%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%); opacity: .5; transition: opacity .5s; }
+.nos .nx-paso.activo::before { opacity: 1; }
+.nos .nx-paso-cab { display: grid; gap: 14px; justify-items: start; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.nos .nx-paso-n { font-size: .8rem; font-weight: 800; letter-spacing: .14em; color: color-mix(in srgb, var(--c) 75%, #001F40); font-variant-numeric: tabular-nums; }
+.nos .nx-paso-t { font-size: 1.28rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--marino); }
+.nos .nx-paso-cab:focus-visible { outline: 2px solid #0056FF; outline-offset: 6px; border-radius: 8px; }
+.nos .nx-paso-det { margin-top: 16px; max-width: 420px; }
+.nos .nx-paso-det p { font-size: 1.02rem; line-height: 1.65; color: #3a4459; }
+.nos .nx-paso-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.nos .nx-paso-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid #e3e7ee; border-radius: 10px; background: rgba(255, 255, 255, .8); font-size: .82rem; font-weight: 600; color: var(--marino); }
+.nos .nx-paso-chips li::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--c); }
+.nos .nx-paso-num { position: absolute; right: -6px; bottom: -40px; z-index: -1; font-size: 220px; font-weight: 800; line-height: 1; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--c) 35%, transparent); transition: -webkit-text-stroke-color .5s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.nos .nx-paso.activo .nx-paso-num { -webkit-text-stroke-color: color-mix(in srgb, var(--c) 70%, transparent); transform: translateY(-10px); }
+@media (min-width: 901px) {
+  .js .nos .nx-paso:not(.activo) .nx-paso-det { opacity: 0; visibility: hidden; transform: translateY(10px); }
+  .js .nos .nx-paso .nx-paso-det { width: 420px; max-width: none; transition: opacity .4s .15s, transform .5s .15s, visibility 0s .15s; }
+  .js .nos .nx-paso:not(.activo) .nx-paso-det { transition: opacity .2s, transform .2s, visibility 0s .2s; }
+  .nos .nx-paso:not(.activo) .nx-paso-t { font-size: 1.08rem; }
+}
+@media (max-width: 900px) {
+  .nos .nx-pasos { flex-direction: column; height: auto; }
+  .nos .nx-paso, .nos .nx-paso.activo { flex: none; padding: 22px; }
+  .nos .nx-paso-cab { grid-template-columns: auto 1fr; align-items: baseline; width: 100%; }
+  .js .nos .nx-paso:not(.activo) .nx-paso-det { display: none; }
+  .nos .nx-paso-num { font-size: 140px; bottom: -28px; }
+}
+@media (prefers-reduced-motion: reduce) { .nos .nx-paso, .nos .nx-paso-num, .js .nos .nx-paso .nx-paso-det { transition: none !important; } .nos .nx-paso.activo .nx-paso-num { transform: none; } }
