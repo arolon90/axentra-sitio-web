@@ -263,7 +263,17 @@
     var html = esc(tema.t), ops = document.createElement('div'); ops.className = 'ar-opciones';
     if (tema.l) { var a = document.createElement('a'); a.href = /^https?:/.test(tema.l[0]) ? tema.l[0] : R + tema.l[0]; a.textContent = 'Ver ' + tema.l[1] + ' →'; a.setAttribute('data-teleporte', tema.l[1]); ops.appendChild(a); }
     var wa = tema.wa || (k === 'fuera' && consulta ? 'Hola, vengo de la página de AXENTRA. Mi consulta: ' + consulta : null);
-    if (wa || k === 'urgente') { var w = document.createElement('a'); w.className = 'wa'; w.href = WA + '?text=' + encodeURIComponent(wa || 'Hola, necesito algo urgente con IA (AI Quick Solution).'); w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Escribir por WhatsApp'; ops.appendChild(w); }
+    if (wa || k === 'urgente') {
+      var w = document.createElement('a'); w.className = 'wa'; w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Escribir por WhatsApp';
+      if (k === 'fuera' && consulta) {
+        /* La consulta escrita no va en el enlace (las estadísticas registran los enlaces): se agrega recién al abrir WhatsApp */
+        w.href = WA + '?text=' + encodeURIComponent('Hola, vengo de la página de AXENTRA y quiero hacer una consulta.');
+        w.addEventListener('click', function (ev) { ev.preventDefault(); window.open(WA + '?text=' + encodeURIComponent(wa), '_blank', 'noopener'); });
+      } else {
+        w.href = WA + '?text=' + encodeURIComponent(wa || 'Hola, necesito algo urgente con IA (AI Quick Solution).');
+      }
+      ops.appendChild(w);
+    }
     (tema.o || []).forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.textContent = ETIQ[o]; b.dataset.tema = o; ops.appendChild(b); });
     var m = burbuja(html, 'bot'); if (ops.childNodes.length) m.appendChild(ops);
     msgs.scrollTop = msgs.scrollHeight;
