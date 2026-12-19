@@ -14,7 +14,7 @@
 
   var GA4 = 'G-XQ487SLLDM';
   var CLARITY = 'zvbqes9921';
-  var CLOUDFLARE = ''; // token público de Cloudflare Web Analytics (vacío = no se carga)
+  var CLOUDFLARE = 'bf985cb871664aef9432412d44992693'; // token público de Cloudflare Web Analytics
   var CLAVE = 'axentra-cookies'; // 'si' | 'no', en el navegador de cada visitante
 
   var w = window, doc = document;
@@ -36,7 +36,7 @@
 
   /* ---------- Cloudflare: contador sin cookies, para todos ---------- */
   if (produccion && CLOUDFLARE) {
-    cargar('https://static.cloudflareinsights.com/beacon.min.js', { defer: '', 'data-cf-beacon': '{"token": "' + CLOUDFLARE + '"}' });
+    cargar('https://static.cloudflareinsights.com/beacon.min.js', { type: 'module', 'data-cf-beacon': '{"token": "' + CLOUDFLARE + '"}' });
   }
 
   /* ---------- Google Analytics y Clarity: solo con permiso ---------- */
