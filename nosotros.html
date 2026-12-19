@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nosotros · AXENTRA</title>
 <meta name="description" content="AXENTRA AI Paraguay: inteligencia artificial, sistemas de gestión con Odoo y formación en IA para empresas paraguayas.">
-<link rel="stylesheet" href="estilo.css?v=20261219m">
-<link rel="stylesheet" href="anfitrion.css?v=20261219m">
+<link rel="stylesheet" href="estilo.css?v=20261219n">
+<link rel="stylesheet" href="anfitrion.css?v=20261219n">
 </head>
 <body class="nos">
 <header class="barra">
@@ -89,14 +89,34 @@
   </ol></div>
 </div></section>
 
-<section class="nx-py-sec" id="paraguay"><div class="ancho">
-  <div class="nx-py-cab nx-rev"><p class="nx-eti">Hecho para Paraguay</p><h2>Lo que un sistema extranjero no trae.</h2><p>Odoo no trae la localización de Paraguay. Nosotros sí la trabajamos: impuestos, factura electrónica y nómina, con las reglas de acá.</p><span class="nx-py-bandera" aria-hidden="true"><i></i><i></i><i></i></span></div>
-  <ul class="nx-py-lista">
-    <li class="nx-rev" style="--d:0ms"><b>DNIT</b><span>Contabilidad e impuestos paraguayos</span></li>
-    <li class="nx-rev" style="--d:120ms"><b>SIFEN</b><span>Factura electrónica</span></li>
-    <li class="nx-rev" style="--d:240ms"><b>IPS</b><span>Nómina y recibos de sueldo</span></li>
-    <li class="nx-rev" style="--d:360ms"><b>Guaraníes</b><span>Moneda, bancos y pagos locales</span></li>
-  </ul>
+<section class="nx-py2" id="paraguay"><div class="ancho nx-py2-fila">
+  <div class="nx-py2-texto nx-rev">
+    <p class="nx-eti">Hecho para Paraguay</p>
+    <h2>Lo que un sistema extranjero no trae.</h2>
+    <p>Odoo no trae la localización de Paraguay. Nosotros sí la trabajamos: impuestos, factura electrónica y nómina, con las reglas de acá.</p>
+    <ul class="nx-py2-lista">
+      <li><b>DNIT</b> Contabilidad e impuestos paraguayos</li>
+      <li><b>SIFEN</b> Factura electrónica</li>
+      <li><b>IPS</b> Nómina y recibos de sueldo</li>
+      <li><b>Guaraníes</b> Moneda, bancos y pagos locales</li>
+    </ul>
+  </div>
+  <div class="nx-py2-grafico" data-paralaje aria-hidden="true">
+    <div class="nx-py2-tarjeta">
+      <div class="nx-py2-t-cab"><span class="nx-py2-ico">₲</span><div><b>Factura electrónica</b><small>Documento SIFEN</small></div></div>
+      <dl class="nx-py2-datos">
+        <div><dt>N.º</dt><dd>001-001-0004512</dd></div>
+        <div><dt>Timbrado</dt><dd>16990123</dd></div>
+        <div><dt>IVA 10 %</dt><dd>₲ 62.636</dd></div>
+        <div><dt>Total</dt><dd>₲ 689.000</dd></div>
+      </dl>
+      <div class="nx-py2-estado"><span class="nx-py2-check">✓</span>Aprobada por la DNIT</div>
+      <div class="nx-py2-barra"><span></span></div>
+      <p class="nx-py2-nota">Ejemplo ilustrativo</p>
+    </div>
+    <div class="nx-py2-insignia nx-py2-i1"><span>DNIT</span></div>
+    <div class="nx-py2-insignia nx-py2-i2"><span>IPS</span></div>
+  </div>
 </div></section>
 
 <section class="nx-clientes" id="clientes"><div class="ancho">
@@ -119,8 +139,8 @@
 </section>
 </main>
 <footer><div class="ancho"><span>© AXENTRA AI Paraguay · IA · Sistemas · Formación</span><span class="pie-links"><a href="contacto.html">Contacto</a><a href="preguntas.html">Preguntas frecuentes</a><a href="arandu-ai.html">Arandu AI</a><a href="admin/">Ingresar</a></span></div></footer>
-<script src="sitio.js?v=20261219m"></script>
-<script src="anfitrion.js?v=20261219m"></script>
+<script src="sitio.js?v=20261219n"></script>
+<script src="anfitrion.js?v=20261219n"></script>
 <script>
 (function(){var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('[data-linea]').forEach(function(c){var l=c.querySelector('.nx-camino');
 c.querySelectorAll('.nx-lf').forEach(function(b){b.addEventListener('click',function(){var f=l.querySelector('.nx-fila');l.scrollBy({left:(f?f.offsetWidth+24:260)*2*Number(b.dataset.dir),behavior:quieto?'auto':'smooth'});});});
@@ -144,6 +164,13 @@ document.querySelectorAll('[data-pasos]').forEach(function(s){var pasos=[].slice
 function upd(){var r=s.getBoundingClientRect(),h=window.innerHeight,p=Math.min(1,Math.max(0,(h*.75-r.top)/(r.height*.8)));if(quieto)p=1;barra.style.transform='scaleX('+p+')';pasos.forEach(function(li,k){li.classList.toggle('llego',p>=(k+.5)/pasos.length);});}
 window.addEventListener('scroll',function(){window.requestAnimationFrame(upd);},{passive:true});window.addEventListener('resize',upd);upd();});
 })();
+</script>
+<script>
+(function(){var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('[data-paralaje]').forEach(function(g){var prog=.5,obj=.5,activo=true;
+function calc(){var r=g.getBoundingClientRect(),h=window.innerHeight;obj=Math.max(0,Math.min(1,(h*.9-r.top)/(h*.9+r.height)));}
+function tick(){if(quieto){g.style.setProperty('--y-t','0%');g.style.setProperty('--y-i','0%');return;}prog+=(obj-prog)*.07;g.style.setProperty('--y-t',(-4+16*prog)+'%');g.style.setProperty('--y-i',(18-36*prog)+'%');if(Math.abs(obj-prog)>.001){requestAnimationFrame(tick);}else{activo=false;}}
+function mover(){calc();if(!activo){activo=true;requestAnimationFrame(tick);}}
+window.addEventListener('scroll',mover,{passive:true});window.addEventListener('resize',mover);calc();prog=obj;tick();});})();
 </script>
 </body>
 </html>

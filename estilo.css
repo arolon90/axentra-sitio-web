@@ -1198,3 +1198,34 @@ body.zoom-abierto { overflow: hidden; }
 .nos .nx-ruta-caja .nx-ruta { margin-top: 0; }
 .nos .nx-ruta-caja .nx-ruta-linea { top: 28px; left: 28px; right: 28px; }
 .nos .nx-como .nx-eti { color: #0056FF; }
+/* Hecho para Paraguay, estilo «panel con tarjeta flotante» */
+.nos .nx-py2 { padding: 110px 0; background: #fbf9f5; overflow: hidden; }
+.nos .nx-py2-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.nos .nx-py2-texto .nx-eti { color: #0056FF; }
+.nos .nx-py2-texto h2 { margin: 10px 0 18px; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing: -.02em; color: var(--marino); }
+.nos .nx-py2-texto > p:not(.nx-eti) { font-size: 1.08rem; line-height: 1.7; color: #3a4459; }
+.nos .nx-py2-lista { margin: 26px 0 0; padding: 0; list-style: none; }
+.nos .nx-py2-lista li { display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid #e3ddd1; font-size: .98rem; color: #4a5468; }
+.nos .nx-py2-lista li:last-child { border-bottom: 1px solid #e3ddd1; }
+.nos .nx-py2-lista b { min-width: 96px; color: var(--marino); }
+.nos .nx-py2-grafico { --y-t: 0%; --y-i: 0%; position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin-left: auto; padding: 11%; border-radius: 13%; background: #def5f8; }
+.nos .nx-py2-tarjeta { position: relative; z-index: 1; padding: 26px; border-radius: 18px; background: #fff; box-shadow: 0 30px 60px rgba(0, 31, 64, .14); transform: translateY(var(--y-t)); }
+.nos .nx-py2-t-cab { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid #eef0f4; }
+.nos .nx-py2-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #0056FF; color: #fff; font-size: 1.3rem; font-weight: 800; }
+.nos .nx-py2-t-cab b { display: block; font-size: 1.05rem; color: var(--marino); }
+.nos .nx-py2-t-cab small { font-size: .82rem; color: #7a8194; }
+.nos .nx-py2-datos { margin: 14px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.nos .nx-py2-datos dt { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9aa0ad; }
+.nos .nx-py2-datos dd { margin: 2px 0 0; font-size: .98rem; font-weight: 700; color: var(--marino); }
+.nos .nx-py2-estado { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #e9f9f1; font-size: .92rem; font-weight: 700; color: #137a4b; }
+.nos .nx-py2-check { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #16a36a; color: #fff; font-size: .8rem; }
+.nos .nx-py2-barra { height: 6px; margin-top: 14px; border-radius: 6px; background: #eef0f4; overflow: hidden; }
+.nos .nx-py2-barra span { display: block; height: 100%; width: 100%; border-radius: 6px; background: linear-gradient(90deg, #00C4E0, #16a36a); transform-origin: left; animation: py2-barra 2.4s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes py2-barra { from { transform: scaleX(.12); } to { transform: scaleX(1); } }
+.nos .nx-py2-nota { margin-top: 10px; font-size: .72rem; color: #b0b5c0; text-align: right; }
+.nos .nx-py2-insignia { position: absolute; z-index: 2; display: grid; place-items: center; width: 19%; aspect-ratio: 1; border-radius: 30%; background: #0056FF; color: #fff; font-weight: 800; font-size: clamp(.85rem, 1.6vw, 1.15rem); box-shadow: 0 16px 30px rgba(0, 86, 255, .3); }
+.nos .nx-py2-i1 { top: 7%; right: -7%; transform: translateY(var(--y-i)) rotate(18deg); }
+.nos .nx-py2-i2 { bottom: 20%; left: -7%; background: #00C4E0; box-shadow: 0 16px 30px rgba(0, 196, 224, .35); transform: translateY(calc(var(--y-i) * -1)) rotate(-16deg); }
+.nos .nx-py2-insignia span { transform: rotate(0); }
+@media (max-width: 900px) { .nos .nx-py2-fila { grid-template-columns: 1fr; gap: 48px; } .nos .nx-py2-grafico { order: -1; margin: 0 auto; max-width: 440px; } }
+@media (prefers-reduced-motion: reduce) { .nos .nx-py2-barra span { animation: none; } }
