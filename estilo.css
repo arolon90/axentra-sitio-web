@@ -1236,6 +1236,7 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .nos .nx-pop-ir { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #dfe3ea; border-radius: 50%; background: #fff; color: var(--marino); font-size: 1.05rem; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
 .nos .nx-pop-ir:hover { background: var(--marino); border-color: var(--marino); color: #fff; }
 .nos .nx-pop-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--marino); color: #fff; font-weight: 700; font-size: .92rem; text-decoration: none; transition: background .25s, transform .25s; }
+.nos .nx-pop-cta[hidden] { display: none; }
 .nos .nx-pop-cta:hover { background: #0056FF; transform: translateY(-2px); }
 .nos .nx-pop-cerrar { position: absolute; z-index: 2; top: 16px; right: 16px; width: 42px; height: 42px; border: 1px solid #e3e7ee; border-radius: 50%; background: #fff; color: var(--marino); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: transform .25s; }
 .nos .nx-pop-cerrar:hover { transform: rotate(90deg); }
