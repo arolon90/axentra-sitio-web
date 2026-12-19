@@ -937,3 +937,7 @@ footer .pie-links { display: flex; flex-wrap: wrap; gap: 16px; } footer .pie-lin
 .socio-in:hover, .socio-in:focus-visible { background: #004182; transform: translateY(-1px); }
 .socio-in:focus-visible { outline: 2px solid #0A66C2; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .socio-in { transition: none; } .socio-in:hover { transform: none; } }
+/* Tarjetas de socios: el pie (certificado y LinkedIn) queda abajo, alineado en las dos */
+.socio-datos { align-self: stretch; display: flex; flex-direction: column; }
+.socio-datos .socio-pie { margin-top: auto; padding-top: 12px; }
+.socio-datos > .socio-chip, .socio-datos > .socio-cert { align-self: flex-start; }
