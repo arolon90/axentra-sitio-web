@@ -1121,3 +1121,12 @@ body.zoom-abierto { overflow: hidden; }
 @keyframes duo-chispa { 0%, 100% { opacity: .5; transform: translateX(-50%) scale(.85); } 50% { opacity: 1; transform: translateX(-50%) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .nos .nx-duo img, .nos .nx-duo-chispa { animation: none; } }
 @media (max-width: 900px) { .nos .nx-duo { max-width: 360px; margin: 0 auto; } }
+/* Historia: los dos fundadores */
+.nos .nx-fundadores { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
+.nos .nx-fundador { padding-top: 22px; border-top: 2px solid var(--marino); }
+.nos .nx-f-rol { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #0056FF; }
+.nos .nx-fundador h3 { margin: 8px 0 4px; font-size: 1.45rem; color: var(--marino); }
+.nos .nx-f-titulo { font-size: .9rem; font-weight: 600; color: #0891b2; }
+.nos .nx-fundador p:not(.nx-f-rol):not(.nx-f-titulo):not(.nx-f-areas) { margin-top: 14px; font-size: 1.02rem; line-height: 1.7; color: #3a4459; }
+.nos .nx-f-areas { margin-top: 14px; font-size: .85rem; font-weight: 700; color: var(--marino); }
+@media (max-width: 900px) { .nos .nx-fundadores { grid-template-columns: 1fr; gap: 32px; } }
