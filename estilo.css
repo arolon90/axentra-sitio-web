@@ -1109,3 +1109,15 @@ body.zoom-abierto { overflow: hidden; }
 .nos .nx-linea .nx-fila:first-child::after { border-color: #00C4E0; }
 .nos .nx-historia.sin-foto { grid-template-columns: 1fr; }
 .nos .nx-historia.sin-foto .nx-relato { max-width: 820px; }
+/* Historia: dos Arandu, como dos amigos que arrancan algo juntos */
+.nos .nx-duo { position: relative; margin: 0; aspect-ratio: 1 / 1; display: flex; align-items: flex-end; justify-content: center; }
+.nos .nx-duo-fondo { position: absolute; inset: 8% 4% 4%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #e3f6fb, #eef3ff 60%, rgba(238, 243, 255, 0) 72%); }
+.nos .nx-duo img { position: relative; width: 46%; height: auto; filter: drop-shadow(0 18px 22px rgba(0, 31, 64, .18)); }
+.nos .nx-duo-a { margin-right: -6%; transform: rotate(-4deg); animation: duo-a 5s ease-in-out infinite; }
+.nos .nx-duo-b { transform: rotate(3deg); animation: duo-b 5s ease-in-out infinite; }
+.nos .nx-duo-chispa { position: absolute; top: 14%; left: 50%; transform: translateX(-50%); font-size: 2.2rem; color: #00C4E0; animation: duo-chispa 2.6s ease-in-out infinite; }
+@keyframes duo-a { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(-4deg) translateY(-8px); } }
+@keyframes duo-b { 0%, 100% { transform: rotate(3deg) translateY(-6px); } 50% { transform: rotate(3deg) translateY(2px); } }
+@keyframes duo-chispa { 0%, 100% { opacity: .5; transform: translateX(-50%) scale(.85); } 50% { opacity: 1; transform: translateX(-50%) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .nos .nx-duo img, .nos .nx-duo-chispa { animation: none; } }
+@media (max-width: 900px) { .nos .nx-duo { max-width: 360px; margin: 0 auto; } }
