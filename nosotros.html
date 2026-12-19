@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nosotros · AXENTRA</title>
 <meta name="description" content="AXENTRA AI Paraguay: inteligencia artificial, sistemas de gestión con Odoo y formación en IA para empresas paraguayas.">
-<link rel="stylesheet" href="estilo.css?v=20261220c">
-<link rel="stylesheet" href="anfitrion.css?v=20261220c">
+<link rel="stylesheet" href="estilo.css?v=20261220d">
+<link rel="stylesheet" href="anfitrion.css?v=20261220d">
 </head>
 <body class="nos">
 <header class="barra">
@@ -196,8 +196,8 @@
 </section>
 </main>
 <footer><div class="ancho"><span>© AXENTRA AI Paraguay · IA · Sistemas · Formación</span><span class="pie-links"><a href="contacto.html">Contacto</a><a href="preguntas.html">Preguntas frecuentes</a><a href="arandu-ai.html">Arandu AI</a><a href="admin/">Ingresar</a></span></div></footer>
-<script src="sitio.js?v=20261220c"></script>
-<script src="anfitrion.js?v=20261220c"></script>
+<script src="sitio.js?v=20261220d"></script>
+<script src="anfitrion.js?v=20261220d"></script>
 <script>
 (function(){var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('[data-linea]').forEach(function(c){var l=c.querySelector('.nx-camino'),fs=[].slice.call(l.querySelectorAll('.nx-fila')),cuenta=c.querySelector('.nx-linea-cuenta'),barra=c.querySelector('.nx-linea-progreso span');
 function visibles(){var r=l.getBoundingClientRect(),v=[];fs.forEach(function(f,k){var b=f.getBoundingClientRect();if(b.left>=r.left-4&&b.right<=r.right+4)v.push(k);});return v;}
@@ -226,7 +226,7 @@ d.addEventListener('close',function(){if(volver)volver.focus();});})();
 /* misión y visión: las palabras se encienden al bajar */
 (function(){var ps=[].slice.call(document.querySelectorAll('[data-palabras]'));if(!ps.length)return;
 ps.forEach(function(p){[].slice.call(p.childNodes).forEach(function(n){var cont=n.nodeType===3?n:null,em=n.nodeType===1?n:null,txt=(cont||em).textContent,frag=document.createDocumentFragment();txt.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return;}var sp=document.createElement('span');sp.className='pal';sp.textContent=w;frag.appendChild(sp);});if(em){em.textContent='';em.appendChild(frag);}else{p.replaceChild(frag,n);}});p.classList.add('listo');});
-function upd(){var h=window.innerHeight;ps.forEach(function(p){var ws=p.querySelectorAll('.pal'),r=p.getBoundingClientRect(),f=quieto?1:Math.min(1,Math.max(0,(h*.85-r.top)/(r.height+h*.3))),n=Math.round(f*ws.length);for(var i=0;i<ws.length;i++)ws[i].classList.toggle('on',i<n);});}
+function upd(){var h=window.innerHeight;ps.forEach(function(p){var ws=p.querySelectorAll('.pal'),r=p.getBoundingClientRect(),f=quieto?1:Math.min(1,Math.max(0,(h*.9-r.top)/(h*.4+r.height/2))),n=Math.round(f*ws.length);for(var i=0;i<ws.length;i++)ws[i].classList.toggle('on',i<n);});}
 var pend=false;window.addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;upd();});}},{passive:true});window.addEventListener('resize',upd);upd();})();
 /* cómo trabajamos: la tarjeta activa se agranda */
 document.querySelectorAll('[data-pasos2]').forEach(function(ol){var ps=[].slice.call(ol.querySelectorAll('.nx-paso')),fino=window.matchMedia('(hover: hover) and (min-width: 1181px)');
