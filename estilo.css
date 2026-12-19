@@ -1012,3 +1012,6 @@ body.zoom-abierto { overflow: hidden; }
 .mv-tarjeta p:last-child { font-size: 1.02rem; line-height: 1.6; color: var(--marino); }
 @media (max-width: 900px) { .historia, .mv { grid-template-columns: 1fr; gap: 28px; } }
 @media (min-width: 901px) { .historia-relato { position: sticky; top: 110px; } }
+.hito-futuro .hito-punto { background: #fff; border-style: dashed; border-color: #7C5CFF; box-shadow: 0 0 0 4px rgba(124, 92, 255, .12); }
+.hito-futuro .hito-fecha { color: #7C5CFF; }
+.hitos:has(.hito-futuro)::before { background: linear-gradient(#00C4E0, #0056FF 75%, #7C5CFF); }
